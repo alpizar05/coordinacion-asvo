@@ -122,3 +122,5 @@ El grupo `brief-contracts` usa acciones, políticas y SQL reales con un contexto
 ## Crear serie manual
 
 [Contratos y límites](../docs/contratos-serie-manual.md). Grupo manual-series-contracts con el runner protegido: `npm run test:integration:ci -- --only=manual-series-contracts`, usando CI_DATABASE_URL loopback de PostgreSQL 18.7 desechable UTF-8. Errores múltiples, permisos/selección desactualizada, rollback/reintento, miembros sin repetir, payload, adaptador y concurrencia/repetición históricas. No modifica R5 ni envía mensajes. Tipos negativos en tests/types/manual-series-contract.ts mediante ci:typecheck. CUA pendiente.
+
+Importador ampliado: `tests/unit/registry-extended.test.mjs` (puro) y grupo `extended-registry` (PostgreSQL desechable). `node tests/registry-import/run-local.mjs` prepara un clúster local propio 18.7 y verifica importador, regresión, migraciones y autorización, retirándolo al terminar. Usa datos ficticios, nunca el ZIP real. Ver `docs/importacion-ampliada-voluntariado.md`.

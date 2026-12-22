@@ -34,7 +34,7 @@ test('CSV validates runtime types, header structure, rows, duplicate keys and co
  for(const csv of [null,{},new File(['x'],'a.csv'),'','x'.repeat(150001),'identificacion,nombre\n1,a','identificacion,nombre,primer_apellido,correo,correo\n1,a,b,c,d'])assert.ok(parseRegistryCsv(csv,'volunteers').message);
  assert.ok(parseRegistryCsv('a','unknown').message);
  const csv='identificacion,nombre,primer_apellido,correo\n102340567,Persona,Ficticia,a@example.test\n102340567,Otra,Ficticia,mal\n?,,,';
- const {rows}=parseRegistryCsv(csv,'volunteers');assert.equal(rows[0].valid,true);assert.equal(rows[1].valid,false);assert.equal(rows[1].line,3);assert.deepEqual(rows[1].issues.map(i=>i.column),['correo','identificacion']);assert.ok(rows[2].issues.length>=3);
+ const {rows}=parseRegistryCsv(csv,'volunteers');assert.equal(rows[0].valid,false);assert.ok(rows[0].issues.some(i=>i.column==='identificacion'));assert.equal(rows[1].valid,false);assert.equal(rows[1].line,3);assert.deepEqual(rows[1].issues.map(i=>i.column),['correo','identificacion']);assert.ok(rows[2].issues.length>=3);
  const policies=parseRegistryCsv('identificacion,tipo,numero\n102340567,DEMO,001\n102340568,,','policies').rows;assert.equal(policies[0].valid,true);assert.equal(policies[1].valid,false);
  assert.ok(parseRegistryCsv('identificacion,tipo,numero\n"broken','policies').message);
 });

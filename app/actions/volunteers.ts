@@ -1,4 +1,5 @@
 'use server';
+import type {ImportContext} from '../../lib/registry-import-types';
 import {prepareRegistryImport, applyRegistryImport} from "../../lib/registry-import";
 import {verifyRegistryPolicy, saveRegistryUnits, saveRegistryIncident} from "../../lib/registry-mutations";
 import {type ProfileField} from "../../lib/profile-validation";
@@ -16,9 +17,9 @@ export async function verifyPolicy(form: FormData):Promise<FormResult> {
  if(result.saved)revalidatePath(`/coordinacion/registro/${id}`);return result;
 }
 
-export async function importPreview(csv:string){
+export async function importPreview(csv:string,context:ImportContext={}){
  const user=await staff();if(!user||!allows(user,'volunteers.import'))return {error:'No tenés permiso para importar voluntariado.'};
- return sql.begin(tx=>prepareRegistryImport(tx,csv,'volunteers'));
+ return sql.begin(tx=>prepareRegistryImport(tx,csv,'volunteers',context));
 }
 
 export async function applyImportRows(form:FormData):Promise<FormResult>{
@@ -43,9 +44,9 @@ export async function updateVolunteerUnits(id:string,form:FormData):Promise<Form
  if(result.saved)revalidatePath(`/coordinacion/registro/${id}`);return result;
 }
 
-export async function previewPolicies(csv:string){
+export async function previewPolicies(csv:string,context:ImportContext={}){
  const user=await staff();if(!user||!allows(user,'policies.import'))return {error:'No tenés permiso para importar pólizas.'};
- return sql.begin(tx=>prepareRegistryImport(tx,csv,'policies'));
+ return sql.begin(tx=>prepareRegistryImport(tx,csv,'policies',context));
 }
 
 export async function applyPolicyRows(form:FormData):Promise<FormResult>{

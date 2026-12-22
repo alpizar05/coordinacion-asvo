@@ -408,3 +408,7 @@ La [auditoría del TODO](docs/auditoria-estado-todo.md) aclara que las referenci
 ### Verificación inmediata de identificación en inscripción pública
 
 Al completar los nueve dígitos, el formulario consulta el registro y muestra el nombre debajo del campo o un mensaje si no se encuentra. Las respuestas antiguas se descartan al corregir la cédula. Esta consulta solo verifica identidad: póliza, unidad y cupos se validan al enviar como antes. [Implementación local, controles de consulta y pruebas](docs/consulta-identificacion-inscripcion.md). Pendiente verificación visual desktop/celular por indisponibilidad de CUA; sin publicación.
+
+### Importación ampliada del padrón
+
+El importador administrativo admite ambos apellidos, teléfono principal y adicionales internacionales, nacimiento ISO y pólizas declaradas pendientes. Previsualiza valores actuales/propuestos/fuente, permite elegir filas y campos y evita borrar vacíos sin selección explícita. Los CSV de revisión y exclusiones protegen las reservas y datos dudosos. [Guía, plantillas ficticias, migración 0005 y pruebas](docs/importacion-ampliada-voluntariado.md). Migración 0005 aplicada en Neon por autorización posterior, con respaldo privado, contenido anterior conservado y cero lotes importados. No se cargó el paquete real.

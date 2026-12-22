@@ -15,7 +15,7 @@ try{await sql.begin(async tx=>{
  assert.ok((await applyRegistryImport(tx,form({csv:new File(['data'],'bad.csv')}),'volunteers',actor)).fieldErrors.csv);
  assert.ok((await prepareRegistryImport(tx,'nombre\nPrueba','volunteers')).fieldErrors.csv);
  assert.ok((await prepareRegistryImport(tx,'identificacion,tipo,numero\n"mal','policies')).fieldErrors.csv);
- const csv=`identificacion,nombre,primer_apellido,correo\n${ident},Persona nueva,Ficticia,persona@example.test\nINVALIDA,,Prueba,mal\n${ident},Duplicada,Prueba,correo@example.test\n`;
+ const csv=`identificacion,nombre,primer_apellido,correo\n${ident},Persona nueva,Ficticia,persona@example.test\nINVALIDA,,Prueba,mal\nINVALIDA,Duplicada,Prueba,correo@example.test\n`;
  const preview=await prepareRegistryImport(tx,csv,'volunteers');
  const crlfPreview=await prepareRegistryImport(tx,csv.replace(/\n/g,'\r\n'),'volunteers');assert.equal(crlfPreview.token,preview.token,'La firma no depende de LF/CRLF multipart');
  assert.equal(preview.rows.length,3);assert.equal(preview.rows[1].line,3);assert.ok(preview.rows[1].issues.some(i=>i.column==='nombre'));assert.ok(preview.rows[1].issues.some(i=>i.column==='correo'));assert.equal(preview.rows[2].valid,false);

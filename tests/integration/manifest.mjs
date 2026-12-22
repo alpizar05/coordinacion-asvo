@@ -16,6 +16,7 @@ export const integrationScripts=[
  {name:'registration',file:'scripts/test-registration-workflow.mjs'},
  {name:'public-registration',file:'scripts/test-public-registration.mjs'},
  {name:'staff-forms',file:'scripts/test-staff-form-errors.mjs'},
+ {name:'extended-registry',file:'scripts/test-extended-registry-import.mjs'},
  {name:'registry-forms',file:'scripts/test-registry-form-errors.mjs'},
  {name:'outing-forms',file:'scripts/test-outing-form-errors.mjs'},
  {name:'form-audit',file:'scripts/test-form-audit.mjs'},

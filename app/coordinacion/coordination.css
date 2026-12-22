@@ -512,3 +512,7 @@ body:has(.coordination-modal[open]) { overflow: hidden; }
 /* Control boundaries: scoped contrast correction (UX03). */
 .coordination-content { --coord-control-border: var(--gray); }
 .coordination-content :is(input, select, textarea):not([type=checkbox], [type=radio], [type=hidden], [type=range], [type=color], [aria-invalid=true], :disabled) { border-color: var(--coord-control-border); }
+
+.registry-import-change { margin-block: .75rem; padding: .75rem; border: 1px solid var(--line); border-radius: .4rem; overflow-wrap: anywhere; }
+.registry-import-change dl { display: grid; gap: .5rem; margin-bottom: 0; }
+.registry-import-change dd { margin: 0; white-space: pre-wrap; }

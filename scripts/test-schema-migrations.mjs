@@ -30,8 +30,10 @@ const initial=(await loadSchemaMigrations())[0];
 const manifest=JSON.parse(await readFile(new URL('../migrations/0001_initial.schema.json',import.meta.url),'utf8'));
 const exists=async(sql,name)=>(await sql`select to_regclass(${name}) as object`)[0].object!==null;
 async function businessSnapshot(sql){
-  const tables=['app_migrations','volunteers','requests','outings','registrations','links','demo_mail','registration_mail_outbox','request_outing_photos'];
+  const tables=['app_migrations','policies','volunteers','requests','outings','registrations','links','demo_mail','registration_mail_outbox','request_outing_photos'];
   const result={};for(const table of tables)result[table]=await sql.unsafe(`select * from ${table} order by 1`);
+  for(const policy of result.policies)delete policy.reported_status;
+  for(const person of result.volunteers){delete person.additional_phones;delete person.policy_declaration;delete person.import_metadata;}
   for(const link of result.links)delete link.revoked_at;
   for(const mail of result.registration_mail_outbox){delete mail.delivery_state;delete mail.active_attempt;}
   return JSON.parse(JSON.stringify(result));
@@ -60,6 +62,8 @@ try{
   await legacy`insert into units(name)values('Otros')`;
   const person=randomUUID(),request=randomUUID(),outing=randomUUID(),registration=randomUUID();
   await legacy`insert into volunteers(id,identification,name,surname,email) values(${person},'800000001','Persona','Ficticia','fake@example.test')`;
+  await legacy`update volunteers set whatsapp='+12025550101',birth='1980-02-29',second_surname='Local'where id=${person}`;
+  await legacy`insert into policies(volunteer_id,kind,number,source,starts,ends,verified_at,verified_by)values(${person},'DEMO','000ANTERIOR','Fuente ficticia','2030-01-01','2030-12-31',now(),'fictitious')`;
   await legacy`insert into requests(id,organization,activity)values(${request},'DEMO','Prueba')`;
   await legacy`insert into outings(id,request_id,title,location,unit,starts,ends,flexible,capacity,status)
     values(${outing},${request},'DEMO','Local','Voluntariado General','2030-01-10','2030-01-12',false,1,'abierta')`;
@@ -84,10 +88,13 @@ try{
   console.log('OK: adopción compatible, extensiones históricas, restricción validada y marcas/datos/cola/enlaces intactos.');
 
   // Apply the real additive photo migration to an adopted legacy database, retaining business data.
-  assert.deepEqual((await runMigrations(legacy)).executed,['0002_photo_upload_lifecycle','0003_mail_attempt_outcomes','0004_private_link_revocation']);
+  assert.deepEqual((await runMigrations(legacy)).executed,['0002_photo_upload_lifecycle','0003_mail_attempt_outcomes','0004_private_link_revocation','0005_registry_import_details']);
   assert.deepEqual(await businessSnapshot(legacy),oldData);
   assert.deepEqual((await runMigrations(legacy)).executed,[]);
   assert.equal(await exists(legacy,'photo_upload_items'),true);
+  assert.ok((await legacy`select additional_phones,policy_declaration,import_metadata from volunteers`).every(p=>p.additional_phones.length===0&&p.policy_declaration===null&&JSON.stringify(p.import_metadata)==='{}'));
+  assert.equal((await legacy`select count(*)::int as n from registry_import_batches`)[0].n,0);
+  assert.equal((await legacy`select count(*)::int as n from registry_import_changes`)[0].n,0);
   const [legacyMail]=await legacy`select m.delivery_state,m.attempts,a.state,a.outcome_code from registration_mail_outbox m join registration_mail_attempts a on a.id=m.active_attempt`;
   assert.deepEqual({...legacyMail},{delivery_state:'uncertain',attempts:4,state:'uncertain',outcome_code:'legacy_untracked'});
   assert.equal((await legacy`select count(*)::int as n from registration_mail_attempts`)[0].n,1);

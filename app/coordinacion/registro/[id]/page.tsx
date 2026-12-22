@@ -58,7 +58,8 @@ export default async function VolunteerProfile({ params, searchParams }: {
         <h2>Contacto y datos personales</h2>
         <dl className="profile-facts">
           <div><dt>Correo</dt><dd>{person.email || 'Pendiente'}</dd></div>
-          <div><dt>WhatsApp</dt><dd>{person.whatsapp || 'Pendiente'}</dd></div>
+          <div><dt>Teléfono principal / WhatsApp</dt><dd>{person.whatsapp || 'Pendiente'}</dd></div>
+          <div><dt>Teléfonos adicionales</dt><dd>{person.additional_phones?.join(' · ') || 'Sin datos'}</dd></div>
           <div><dt>Fecha de nacimiento</dt><dd>{person.birth ? displayDate(person.birth) : 'Pendiente'}</dd></div>
           <div><dt>Ubicación</dt><dd>{[person.province, person.canton, person.district].filter(Boolean).join(', ') || 'Pendiente'}</dd></div>
           <div><dt>Voluntariado desde</dt><dd>{person.volunteer_year || 'Año pendiente'}</dd></div>
@@ -84,10 +85,11 @@ export default async function VolunteerProfile({ params, searchParams }: {
       {key:'units',label:'Unidades',content:<section className="card"><h2>Unidades de voluntariado</h2><p>Voluntariado General es obligatorio y no puede removerse.</p><ul>{person.units.map((unit:string)=><li key={unit}>{unit}</li>)}</ul>{coordinates&&<VolunteerUnits volunteerId={id} units={units.map(unit=>unit.name)} selected={person.units}/>}</section>},
       {key:'policies',label:'Pólizas',content:<>    <section className="card">
       <h2>Historial de pólizas</h2>
+      {person.policy_declaration&&<p>Situación declarada: {person.policy_declaration}. No acredita cobertura vigente.</p>}
       {policies.length ? <ul className="profile-history">
         {policies.map(policy => <li key={policy.id}>
           <strong>{policy.kind}</strong> · {policy.number}
-          <p>{policy.verified_at ? `${displayDate(policy.starts)} al ${displayDate(policy.ends)} · ${policy.source}` : 'Vigencia pendiente'}</p>
+          <p>{policy.verified_at ? `${displayDate(policy.starts)} al ${displayDate(policy.ends)} · ${policy.source}` : `Vigencia pendiente · ${policy.reported_status || 'Por verificar'} · ${policy.source || 'Fuente pendiente'}`}</p>
         </li>)}
       </ul> : <p>Todavía no hay pólizas registradas.</p>}
       {admin && <RegistryModal kind="policy" title="Verificar póliza" successMessage="Póliza registrada y verificada." saveLabel="Guardar póliza" action={verifyPolicy}><input type="hidden" name="volunteer" value={person.id}/><div className="grid">
