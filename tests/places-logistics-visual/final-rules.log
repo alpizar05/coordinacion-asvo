@@ -1,0 +1,11 @@
+PostgreSQL local/CI verificado: 18.7
+Integración: place-information (base local desechable).
+{"suite":"place-information","checks":33,"disposable":true,"providers":"blocked"}
+OK: 1 grupos de integración; bases temporales retiradas, sin correos ni cargas reales.
+PostgreSQL local/CI verificado: 18.7
+Integración: legacy-operation-contracts (base local desechable).
+(node:80297) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+OK: contratos legacy explícitos, errores múltiples, redirects compatibles sin confirmaciones falsas, rollback/reintento, no-op, conflictos de unidad/serie, foto idempotente y terminales; sin red real.
+OK: 1 grupos de integración; bases temporales retiradas, sin correos ni cargas reales.
+Clúster desechable retirado; ninguna conexión a beta.

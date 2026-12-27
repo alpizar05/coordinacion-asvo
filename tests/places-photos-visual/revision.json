@@ -1,0 +1,16 @@
+{
+  "recordedAt": "2026-12-27T14:12:22.139041+00:00",
+  "baseCommit": "f8ab3ed9a6df378d5e369626a8858634847de2a8",
+  "sha256": {
+    "migrations/0009_place_photos.sql": "985047b5da7b94e3f0f6f26ae7b41976ae758fe6bdda2c0705ef475f3a602eec",
+    "lib/place-photo-types.ts": "e14e690a16a5a2685b04d1d2a1fe209ffef028ba136238c200784942e38ff8bb",
+    "lib/place-photo-sources.ts": "2bc5474e7571157fc76d83b88936245195207a9aa2af194ecb0989fe99fe041f",
+    "lib/place-photo-management.ts": "12ca6628a2b9ded7689c343268f15d44bb6d28369c92b4ec951495cf0e4e39b9",
+    "app/actions/place-photos.ts": "dcde1b15857617b5be01aded3055b08072e25376f61296469b542b3e7532ffa2",
+    "app/coordinacion/photo-dialog.tsx": "598d57a136c4a496ee11d0d13a1824e940a17ff878da1ba83d7a30848cbaa22e",
+    "lib/photo-metadata.ts": "8763b51a195daaa0c4e3703989fbb07bb157b6ffd83623f6fc354b9796bdfc8a",
+    "scripts/test-place-photos.mjs": "e1eff914de3969f1c97bed4efe0e404a2ab162e72d07f246dd0653f7031b52d0",
+    "tests/unit/place-photos.test.mjs": "58dba71d85e85419ca6956077fa58044986e13696ea3b18cb70cd7373e8a27e6"
+  },
+  "visualEvidenceLimit": "CUA anterior al ajuste final del error de proveedor a general, etiquetas de bloques y ocultación de operaciones sin efecto. Tipos/build y prueba real de acción verifican la revisión final."
+}

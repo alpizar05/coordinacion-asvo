@@ -49,7 +49,7 @@ const optionsFor=(id,f,extra={})=>({sql,principal:actor,scope:'test-photo:'+id,f
 const add=()=>form({action:'agregar',photo:file(),alt:'Foto ficticia',credit:'ASVO DEMO',permission:'on',photoOperation:randomUUID()});
 const countPhotos=async id=>(await sql`select count(*)::int as n from outing_photos where outing_id=${id} and position is not null`)[0].n;
 try{
- assert.deepEqual((await sql`select id from asvo_schema_migrations order by id`).map(r=>r.id),['0001_initial','0002_photo_upload_lifecycle','0003_mail_attempt_outcomes','0004_private_link_revocation']);
+ assert.deepEqual((await sql`select id from asvo_schema_migrations order by id`).map(r=>r.id),['0001_initial','0002_photo_upload_lifecycle','0003_mail_attempt_outcomes','0004_private_link_revocation','0005_registry_import_details','0006_places','0007_outing_place_snapshots','0008_place_information','0009_place_photos']);
  await sql`insert into grants(subject,role,unit)values(${actor.subject},'general','')`;
  const o=await outing();monitored=o.id;
  await sql`insert into grants(subject,role,unit)values(${demoCoordinator},'general','') on conflict do nothing`;
@@ -140,6 +140,15 @@ try{
   authorize:(tx,user)=>authorizeCreationPhotos(tx,create,user),validate:(tx,user)=>saveOutingCreation(tx,create,user,{preflightOnly:true}),commit:(tx,user,uploads,snapshot)=>saveOutingCreation(tx,create,user,{uploads,expectedSnapshot:snapshot.snapshot})};
  const beforePuts=puts;const created=await withPhotoUploads(creation);assert.ok(created.destination);assert.equal(puts,beforePuts+1);assert.equal((await withPhotoUploads(creation)).destination,created.destination);assert.equal(puts,beforePuts+1);
  const blocks=await sql`select p.original_item from outing_photos p join outings o on o.id=p.outing_id where o.title='Nueva ficticia'`;assert.equal(blocks.length,2);assert.equal(new Set(blocks.map(p=>p.original_item)).size,1);
+ // New optional place association is revalidated after simulated Graph, not held locked during PUT.
+ const {createPlace,editPlace}=await import('../lib/place-management.ts');const {getPlace}=await import('../lib/place-queries.ts');const own=(await import('../tests/fixtures/places/data.mjs')).fixtureOwn('Sitio de foto ficticio');
+ const place=await createPlace(sql,actor,{creationIntent:randomUUID(),parentId:null,active:true,expectedChainVersion:null,values:own});assert(place.saved);
+ const linked=form({title:'Foto con lugar ficticio',location:'Etiqueta aprobada',unit:'Voluntariado General',starts:'2035-03-01',ends:'2035-03-02',capacity:'2',action:'publicar',visibility:'privada','photo-0':file(),'alt-0':'Portada ficticia','permission-0':'on',photoOperation:randomUUID(),placeMode:'select',placeId:place.id,placeVersion:(await getPlace(sql,actor,place.id)).data.chainVersion,placeConfirm:'on'});
+ const linkedOptions={sql,principal:actor,scope:'create-outing',form:linked,files:[{key:'new-0',file:linked.get('photo-0')}],store,prepare:preparePhoto,authorize:(tx,user)=>authorizeCreationPhotos(tx,linked,user),validate:(tx,user)=>saveOutingCreation(tx,linked,user,{preflightOnly:true}),commit:(tx,user,uploads,snapshot)=>saveOutingCreation(tx,linked,user,{uploads,expectedSnapshot:snapshot.snapshot})};
+ onPut=async()=>{const p=(await getPlace(sql,actor,place.id)).data;assert((await editPlace(sql,actor,{id:p.id,expectedVersion:p.version,values:{...p.values,name:'Sitio revisado durante PUT ficticio'}})).saved);};
+ await assert.rejects(()=>withPhotoUploads(linkedOptions),error=>!!error.feedback?.error);assert.equal((await sql`select count(*)::int n from outings where title='Foto con lugar ficticio'`)[0].n,0);
+ linked.set('placeVersion',(await getPlace(sql,actor,place.id)).data.chainVersion);const linkedResult=await withPhotoUploads(linkedOptions),linkedPuts=puts;assert(linkedResult.destination);assert.equal((await withPhotoUploads(linkedOptions)).destination,linkedResult.destination);assert.equal(puts,linkedPuts);
+ const [linkedOuting]=await sql`select place_id,place_snapshot from outings where title='Foto con lugar ficticio'`;assert.equal(linkedOuting.place_id,place.id);assert.equal(linkedOuting.place_snapshot.name,'Sitio revisado durante PUT ficticio');
  // Action commit using gallery has no external upload; retry is deduplicated.
  const target=await outing();const source=(await sql`select id from outing_photos where outing_id=${o.id} and position is not null limit 1`)[0];
  const link=form({action:'galeria',photoId:source.id,alt:'Contrato',credit:'ASVO DEMO',photoOperation:randomUUID()});

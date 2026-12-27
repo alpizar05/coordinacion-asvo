@@ -1,0 +1,18 @@
+{
+  "recordedAt": "2026-12-27T12:40:20.967Z",
+  "baseCommit": "f8ab3ed9a6df378d5e369626a8858634847de2a8",
+  "workingTree": true,
+  "sha256": {
+    "lib/place-association.ts": "7e0138455632b88ea13785358874c914cf753d3263743d76c369c084700d784b",
+    "lib/outing-place-association.ts": "0f42bdcc9a32ed8c2ff9ec386905118fc177c6daac0445e678928e6d06aa5465",
+    "lib/staff-group.ts": "424a017acba36178f9e592664bba7502fa384c20ecdf002ef7105a6ad2504904",
+    "app/coordinacion/outing-place-picker.tsx": "94eeefdd1657a49d2332d6ce94a149429c4a64489aa9af1b04b49cd92a64d1cd",
+    "migrations/0007_outing_place_snapshots.sql": "dc9f17ee1d923ef635e6d710be06bd0c832bd232537aa0b1e7deaa4735b234a0",
+    "scripts/test-place-associations.mjs": "9f50efcbb284ced518cf7a967cfe4600b1ea1e62b5b4079691009aac90bf1eeb",
+    "scripts/test-photo-uploads.mjs": "239a10cce67cb9e15fac36f3e288bdb4b865a983702f1176328bd013c1a2241a",
+    "scripts/test-authorization.mjs": "6594f3287f57bf530c2f15d2b6ccd895c0f4a8a88db3a9a409a3f5ccb517010a",
+    "tests/places-outings-visual/fixture.mjs": "c3404ebceeb15f71938d5f5e3acc8ed91d79f754f32fbc3a198ecc4943066291",
+    "tests/places-outings-visual/persistence.json": "2a94d3fc1f092f77cc1c52ba4eb04e86f5f388bee20ff0d5ae357f38861049dc"
+  },
+  "note": "Huellas del cierre local; evidencia CUA previa al refuerzo final de permisos y desambiguación de rutas idénticas, según informe."
+}

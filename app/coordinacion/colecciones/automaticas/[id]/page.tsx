@@ -1,3 +1,8 @@
+import {CommonPhotos} from './common-photos';
+import {CommonInformation} from './common-information';
+import {CommonPlace} from './common-place';
+import {placeReference} from '../../../../../lib/place-association';
+import {PlaceReferenceSummary} from '../../../outing-place-picker';
 import { NavigationResults } from '../../../navigation-context';
 import { randomUUID } from 'node:crypto';
 import { ContextDetailLink, ContextReturnLink, ContextStateLink } from '../../../navigation-context';
@@ -35,7 +40,7 @@ export default async function AutomaticCollection({ params, searchParams }: {
     from outings where request_id=${id} and (${general} or unit=any(${scopes}::text[]))
     order by starts,id`;
   if (!blocks.length) notFound();
-  const [request] = await sql`select organization,contact,area,activity,plan,outing_defaults from requests where id=${id}`;
+  const [request] = await sql`select organization,contact,area,activity,plan,outing_defaults,place_id,place_snapshot from requests where id=${id}`;
   if (!request) notFound();
 
   const defaults = request.outing_defaults ?? blocks[0];
@@ -105,7 +110,7 @@ export default async function AutomaticCollection({ params, searchParams }: {
     </>} sections={[
       {key:'general',label:'Información general',content:<section className="card">      <fieldset disabled={!editableBlocks.length}>
         <legend>Datos de la salida</legend>
-        <div className="grid">{commonOutingFields.slice(0, 3).map(item => <div key={item.name}>
+        <div className="grid">{commonOutingFields.slice(0, 3).map(item => item.name==='location'?<CommonPlace key={item.name} id={id} location={String(defaults.location??'')} place={placeReference(request.place_snapshot)}/>:<div key={item.name}>
           <label><input type="checkbox" name="apply" value={item.name} /> Actualizar {item.label.toLowerCase()}</label>
           <label>{item.label}{item.name === 'unit'
             ? <select name="unit" defaultValue={defaults.unit}>{units.map(unit => <option key={unit.name}>{unit.name}</option>)}</select>
@@ -123,24 +128,13 @@ export default async function AutomaticCollection({ params, searchParams }: {
       </fieldset></section>},
       {key:'information',label:'Participación y logística',content:<section className="card">      <fieldset >
         <legend>Información para voluntariado</legend>
-        <div className="grid">{commonOutingFields.slice(3).map(item => <div key={item.name}>
-          <label><input type="checkbox" name="apply" value={item.name} /> Actualizar {item.label.toLowerCase()}</label>
-          <label>{item.label}<textarea name={item.name} defaultValue={defaults[item.name] ?? ''} /></label>
-        </div>)}</div>
+        <CommonInformation id={id} placeId={placeReference(request.place_snapshot)?.id} defaults={Object.fromEntries(commonOutingFields.slice(3).map(f=>[f.name,String(defaults[f.name]??'')]))}/>
         <label>Plan de trabajo · Solicitud compartida<textarea name="plan" defaultValue={request.plan ?? ''}/></label><p className="muted">Para aplicar cambios al plan, seleccioná «Actualizar la solicitud compartida» en Solicitud de apoyo.</p>
       </fieldset></section>},
-      {key:'photos',label:'Fotos',content:<section className="card">      <fieldset disabled={!photoSources.length}>
+      {key:'photos',label:'Fotos',content:<section className="card">      <fieldset>
         <legend>Fotos generales</legend>
         <p>{photos.total} fotos generales. Podés usar la galería de un bloque como referencia para los que heredan las fotos.</p>
-        <label><input type="checkbox" name="apply" value="photos" /> Actualizar fotos generales</label>
-        <label>Copiar fotos desde un bloque
-          <select name="photoSource" defaultValue="">
-            <option value="">Elegí un bloque</option>
-            {photoSources.map(block => <option key={block.id} value={block.id}>
-              {block.title} · {displayDate(block.starts)}
-            </option>)}
-          </select>
-        </label>
+        <CommonPhotos id={id} placeId={placeReference(request.place_snapshot)?.id} blocks={photoSources.map(b=>({id:b.id,title:`${b.title} · ${displayDate(b.starts)} al ${displayDate(b.ends)}`}))}/>
       </fieldset></section>},
       {key:'review',label:'Bloques y revisión',content:<section className="card">      <fieldset>
         <legend>Revisá el alcance de los cambios</legend>
@@ -171,6 +165,7 @@ export default async function AutomaticCollection({ params, searchParams }: {
         )}</dl>
       </section>
     </>}
+    {!editing&&<PlaceReferenceSummary place={placeReference(request.place_snapshot)}/>}
     {!editing && blocksPanel}
 
   </>;

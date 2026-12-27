@@ -1,0 +1,59 @@
+
+> coordinacion-asvo@1.0.0 test:places:photos:visual
+> node tests/places-photos-visual/fixture.mjs
+
+FIXTURE FOTOS listo: copia temporal y PostgreSQL 18.7 desechable; localhost:3049/audit/places
+▲ Next.js 16.4.5 (webpack)
+- Local:         http://127.0.0.1:3049
+- Network:       http://127.0.0.1:3049
+✓ Ready in 373ms
+✓ Running next.config.ts took 107ms
+[test-next-metadata-offline-double]
+[test-next-metadata-offline-double]
+- Experiments (use with caution):
+  · serverActions
+
+ GET /audit/places?target=catalogue 307 in 85ms (next.js: 54ms, application-code: 31ms)
+○ Compiling /coordinacion/lugares/[id]/page ...
+ GET /coordinacion/lugares/22222222-2222-4222-8222-000000000001 200 in 1620ms (next.js: 1263ms, application-code: 358ms)
+ POST /coordinacion/lugares/22222222-2222-4222-8222-000000000001 200 in 2.6s (next.js: 23ms, application-code: 2.6s)
+  └─ ƒ savePlacePhoto("22222222-2222-4222-8222-000000000001", {}) in 2304ms app/actions/place-photos.ts
+ POST /coordinacion/lugares/22222222-2222-4222-8222-000000000001 200 in 2.5s (next.js: 24ms, application-code: 2.5s)
+  └─ ƒ savePlacePhoto("22222222-2222-4222-8222-000000000001", {}) in 2318ms app/actions/place-photos.ts
+ GET /coordinacion/lugares/22222222-2222-4222-8222-000000000001 200 in 88ms (next.js: 10ms, application-code: 79ms)
+ GET /api/lugares/fotos/cae7d94e-63cb-40c6-8778-75ec0f839cdf?anchor=22222222-2222-4222-8222-000000000001&kind=catalogue&v=tarjeta&resource=22222222-2222-4222-8222-000000000001 200 in 488ms (next.js: 395ms, application-code: 93ms)
+ GET /audit/places 307 in 20ms (next.js: 12ms, application-code: 7ms)
+ GET /coordinacion/salidas/33333333-3333-4333-8333-000000000011?editar=1 200 in 1413ms (next.js: 1157ms, application-code: 256ms)
+ GET /api/fotos/5fdb0bab-aa96-4ecb-a7c8-6b35ad3639ce?v=tarjeta 200 in 1046ms (next.js: 1001ms, application-code: 46ms)
+ GET /api/fotos/c217c768-535e-4d09-a21b-9fc23b025d2d?v=tarjeta 200 in 48ms (next.js: 9ms, application-code: 39ms)
+ GET /api/fotos/6f9f0c69-567c-490f-ab5b-4d81227b97aa?v=tarjeta 200 in 25ms (next.js: 1.1ms, application-code: 24ms)
+ POST /coordinacion/salidas/33333333-3333-4333-8333-000000000011?editar=1 200 in 226ms (next.js: 67ms, application-code: 159ms)
+  └─ ƒ loadPlacePhotoGallery({"id":"33333333-3333-4333-8333-000000000011","kind":"outing"}, "22222222-2222-4222-8222-000000000003") in 36ms app/actions/place-photos.ts
+ GET /api/lugares/fotos/cae7d94e-63cb-40c6-8778-75ec0f839cdf?anchor=22222222-2222-4222-8222-000000000003&kind=outing&v=tarjeta&resource=33333333-3333-4333-8333-000000000011 200 in 27ms (next.js: 5ms, application-code: 21ms)
+ GET /api/lugares/fotos/cae7d94e-63cb-40c6-8778-75ec0f839cdf?anchor=22222222-2222-4222-8222-000000000003&kind=outing&resource=33333333-3333-4333-8333-000000000011&v=tarjeta 200 in 57ms (next.js: 13ms, application-code: 43ms)
+ POST /coordinacion/salidas/33333333-3333-4333-8333-000000000011?editar=1 200 in 366ms (next.js: 25ms, application-code: 341ms)
+  └─ ƒ saveOutingEdit("33333333-3333-4333-8333-000000000011", {}) in 145ms app/coordinacion/salidas/[id]/editor-action.ts
+ GET /coordinacion/salidas/33333333-3333-4333-8333-000000000011?guardada=1 200 in 205ms (next.js: 8ms, application-code: 197ms)
+ GET /coordinacion/salidas/33333333-3333-4333-8333-000000000011?guardada=1 200 in 119ms (next.js: 3ms, application-code: 116ms)
+○ Compiling /convocatorias/[id]/page ...
+ GET /convocatorias/33333333-3333-4333-8333-000000000011 200 in 1458ms (next.js: 1200ms, application-code: 258ms)
+ GET /api/fotos/59de70d8-cd5e-4bd7-ae27-781acb34344e 200 in 336ms (next.js: 23ms, application-code: 314ms)
+ GET /audit/places?target=series 307 in 36ms (next.js: 15ms, application-code: 21ms)
+ GET /coordinacion/colecciones/automaticas/33333333-3333-4333-8333-000000000020?editar=1 200 in 997ms (next.js: 754ms, application-code: 244ms)
+ POST /coordinacion/colecciones/automaticas/33333333-3333-4333-8333-000000000020?editar=1 200 in 271ms (next.js: 28ms, application-code: 243ms)
+  └─ ƒ loadPlacePhotoGallery({"id":"33333333-3333-4333-8333-000000000020","kind":"request"}, "22222222-2222-4222-8222-000000000003") in 55ms app/actions/place-photos.ts
+ GET /api/lugares/fotos/cae7d94e-63cb-40c6-8778-75ec0f839cdf?anchor=22222222-2222-4222-8222-000000000003&kind=request&v=tarjeta&resource=33333333-3333-4333-8333-000000000020 200 in 32ms (next.js: 7ms, application-code: 25ms)
+ POST /coordinacion/colecciones/automaticas/33333333-3333-4333-8333-000000000020?editar=1 200 in 296ms (next.js: 20ms, application-code: 276ms)
+  └─ ƒ saveAutomaticCollection("33333333-3333-4333-8333-000000000020", {}) in 83ms app/actions/series.ts
+ GET /coordinacion/colecciones/automaticas/33333333-3333-4333-8333-000000000020?guardado=1 200 in 119ms (next.js: 7ms, application-code: 112ms)
+ GET /coordinacion/colecciones/automaticas/33333333-3333-4333-8333-000000000020?guardado=1 200 in 72ms (next.js: 6ms, application-code: 66ms)
+ GET /audit/places?target=catalogue 307 in 74ms (next.js: 21ms, application-code: 54ms)
+ GET /coordinacion/lugares/22222222-2222-4222-8222-000000000001 200 in 430ms (next.js: 52ms, application-code: 377ms)
+ GET /api/lugares/fotos/cae7d94e-63cb-40c6-8778-75ec0f839cdf?anchor=22222222-2222-4222-8222-000000000001&kind=catalogue&v=tarjeta&resource=22222222-2222-4222-8222-000000000001 200 in 52ms (next.js: 5ms, application-code: 47ms)
+ POST /coordinacion/lugares/22222222-2222-4222-8222-000000000001 200 in 480ms (next.js: 12ms, application-code: 468ms)
+  └─ ƒ savePlacePhoto("22222222-2222-4222-8222-000000000001", {}) in 109ms app/actions/place-photos.ts
+ GET /coordinacion/lugares/22222222-2222-4222-8222-000000000001 200 in 263ms (next.js: 5ms, application-code: 258ms)
+ GET /convocatorias/33333333-3333-4333-8333-000000000011 200 in 161ms (next.js: 11ms, application-code: 150ms)
+ GET /api/fotos/59de70d8-cd5e-4bd7-ae27-781acb34344e 200 in 26ms (next.js: 6ms, application-code: 20ms)
+[?25h
+Copia y clúster de Lugares retirados.

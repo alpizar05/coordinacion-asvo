@@ -1,0 +1,22 @@
+.coordination-content .place-page-heading,.coordination-content .place-actions,.coordination-content .place-search{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;justify-content:space-between}
+.coordination-content .place-page-heading h1{margin-bottom:1rem}
+.coordination-content .place-field-grid,.coordination-content .place-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.coordination-content .place-facts dd{margin:.3rem 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.coordination-content .place-facts dt{font-weight:700}
+.coordination-content .place-editor details{margin-block:1rem}
+.coordination-content .place-editor summary{cursor:pointer;font-weight:700;margin-bottom:.75rem}
+.coordination-content .place-parent-results{list-style:none;padding:0;display:grid;gap:.5rem}
+.coordination-content .place-parent-results label{white-space:normal;text-align:left;overflow-wrap:anywhere;width:100%;padding:.5rem;border:1px solid var(--line);border-radius:.4rem}
+.coordination-content .place-search input{flex:1;min-width:0}
+.coordination-content .place-parent-picker{border-block:1px solid var(--line);padding-block:1rem;margin-block:1rem}
+.coordination-content .place-path{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;padding-left:1rem}
+.coordination-content .place-history{white-space:pre-wrap;overflow-wrap:anywhere;max-height:22rem;overflow:auto;font-size:.9rem}
+.coordination-content .place-filter-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-block:.6rem}
+.coordination-content .place-filter-tags a{font-size:.85rem;background:var(--soft);padding:.2rem .5rem;border-radius:1rem}
+@media(max-width:700px){.coordination-content .place-field-grid,.coordination-content .place-facts{grid-template-columns:1fr}.coordination-content .compact-places tbody tr{display:grid;grid-template-columns:1fr;gap:.65rem;padding-block:1rem}.coordination-content .compact-places tbody th,.coordination-content .compact-places tbody td{display:block;width:auto}.coordination-content .compact-places thead{display:none}.coordination-content .compact-places td[data-label]::before{content:attr(data-label);display:block;font-size:.85rem;color:var(--muted)}.coordination-content .place-page-heading h1{font-size:2rem}.coordination-content .place-actions{justify-content:flex-start}}
+.coordination-content .place-parent-picker input[type=radio]{width:1.1rem;height:1.1rem;min-height:0;padding:0;margin:0 .5rem 0 0;vertical-align:middle}
+
+.coordination-content .place-parent-picker .place-parent-option{display:flex;flex-direction:row;align-items:center;gap:.3rem;margin-block:.5rem}
+.coordination-content .place-parent-option input[type=radio]{flex:0 0 1.1rem}
+.coordination-content .place-path{list-style:none;padding-left:0;gap:.5rem .65rem}
+.coordination-content .place-path li:not(:last-child)::after{content:'›';margin-left:.65rem;color:var(--muted)}

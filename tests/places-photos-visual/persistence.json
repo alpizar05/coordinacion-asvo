@@ -1,0 +1,209 @@
+{
+  "method": "SQL real en fixture CUA con destino y versión comprobados; solo Graph simulado",
+  "version": "18.7",
+  "counts": {
+    "requests": 2,
+    "outings": 3,
+    "place_photos": 1,
+    "upload_items": 2,
+    "attached": 1,
+    "mail": 0,
+    "demo_mail": 0,
+    "place_audits": 2
+  },
+  "lifecycle": [
+    {
+      "state": "attached",
+      "uncertain": false,
+      "n": 1
+    },
+    {
+      "state": "cleanup",
+      "uncertain": true,
+      "n": 1
+    }
+  ],
+  "placePhotos": [
+    {
+      "id": "cae7d94e-63cb-40c6-8778-75ec0f839cdf",
+      "place_id": "22222222-2222-4222-8222-000000000001",
+      "position": 1,
+      "version": "2",
+      "alt": "Foto maestra revisada ficticia",
+      "credit": "ASVO · prueba local",
+      "authorized": true,
+      "original_drive": "fictitious-drive",
+      "original_item": "fixture-d87de0ac-ca60-4476-a8b2-7989bda4ecfe",
+      "source_place_photo": null,
+      "place_photo_snapshot": null
+    }
+  ],
+  "outings": [
+    {
+      "id": "59de70d8-cd5e-4bd7-ae27-781acb34344e",
+      "outing_id": "33333333-3333-4333-8333-000000000011",
+      "position": 1,
+      "alt": "Foto ficticia del área",
+      "credit": "ASVO · prueba local",
+      "original_drive": "fictitious-drive",
+      "original_item": "fixture-d87de0ac-ca60-4476-a8b2-7989bda4ecfe",
+      "source_place_photo": "cae7d94e-63cb-40c6-8778-75ec0f839cdf",
+      "place_photo_snapshot": {
+        "alt": "Foto ficticia del área",
+        "path": [
+          {
+            "id": "22222222-2222-4222-8222-000000000001",
+            "name": "Área ficticia del Norte",
+            "version": "2"
+          },
+          {
+            "id": "22222222-2222-4222-8222-000000000002",
+            "name": "Parque ficticio Verde",
+            "version": "1"
+          },
+          {
+            "id": "22222222-2222-4222-8222-000000000003",
+            "name": "Sector ficticio Río",
+            "version": "1"
+          }
+        ],
+        "actor": "local-coordination",
+        "credit": "ASVO · prueba local",
+        "format": 1,
+        "photoId": "cae7d94e-63cb-40c6-8778-75ec0f839cdf",
+        "placeId": "22222222-2222-4222-8222-000000000001",
+        "version": "1",
+        "authorized": true,
+        "incorporatedAt": "2026-12-27T13:54:50.397Z"
+      }
+    },
+    {
+      "id": "5fdb0bab-aa96-4ecb-a7c8-6b35ad3639ce",
+      "outing_id": "33333333-3333-4333-8333-000000000011",
+      "position": 2,
+      "alt": "Foto ficticia local",
+      "credit": "Fixture local",
+      "original_drive": null,
+      "original_item": null,
+      "source_place_photo": null,
+      "place_photo_snapshot": null
+    },
+    {
+      "id": "91b4b2a6-1651-4954-bbca-d7d6b65736c4",
+      "outing_id": "33333333-3333-4333-8333-000000000021",
+      "position": 1,
+      "alt": "Foto ficticia del área",
+      "credit": "ASVO · prueba local",
+      "original_drive": "fictitious-drive",
+      "original_item": "fixture-d87de0ac-ca60-4476-a8b2-7989bda4ecfe",
+      "source_place_photo": "cae7d94e-63cb-40c6-8778-75ec0f839cdf",
+      "place_photo_snapshot": {
+        "alt": "Foto ficticia del área",
+        "path": [
+          {
+            "id": "22222222-2222-4222-8222-000000000001",
+            "name": "Área ficticia del Norte",
+            "version": "2"
+          },
+          {
+            "id": "22222222-2222-4222-8222-000000000002",
+            "name": "Parque ficticio Verde",
+            "version": "1"
+          },
+          {
+            "id": "22222222-2222-4222-8222-000000000003",
+            "name": "Sector ficticio Río",
+            "version": "1"
+          }
+        ],
+        "actor": "local-coordination",
+        "credit": "ASVO · prueba local",
+        "format": 1,
+        "photoId": "cae7d94e-63cb-40c6-8778-75ec0f839cdf",
+        "placeId": "22222222-2222-4222-8222-000000000001",
+        "version": "1",
+        "authorized": true,
+        "incorporatedAt": "2026-12-27T13:56:22.882Z"
+      }
+    },
+    {
+      "id": "f1f47657-57a0-43c9-b2d6-673a07d2238d",
+      "outing_id": "33333333-3333-4333-8333-000000000022",
+      "position": 1,
+      "alt": "Foto ficticia del área",
+      "credit": "ASVO · prueba local",
+      "original_drive": "fictitious-drive",
+      "original_item": "fixture-d87de0ac-ca60-4476-a8b2-7989bda4ecfe",
+      "source_place_photo": "cae7d94e-63cb-40c6-8778-75ec0f839cdf",
+      "place_photo_snapshot": {
+        "alt": "Foto ficticia del área",
+        "path": [
+          {
+            "id": "22222222-2222-4222-8222-000000000001",
+            "name": "Área ficticia del Norte",
+            "version": "2"
+          },
+          {
+            "id": "22222222-2222-4222-8222-000000000002",
+            "name": "Parque ficticio Verde",
+            "version": "1"
+          },
+          {
+            "id": "22222222-2222-4222-8222-000000000003",
+            "name": "Sector ficticio Río",
+            "version": "1"
+          }
+        ],
+        "actor": "local-coordination",
+        "credit": "ASVO · prueba local",
+        "format": 1,
+        "photoId": "cae7d94e-63cb-40c6-8778-75ec0f839cdf",
+        "placeId": "22222222-2222-4222-8222-000000000001",
+        "version": "1",
+        "authorized": true,
+        "incorporatedAt": "2026-12-27T13:56:22.882Z"
+      }
+    }
+  ],
+  "common": [
+    {
+      "request_id": "33333333-3333-4333-8333-000000000020",
+      "position": 1,
+      "alt": "Foto ficticia del área",
+      "credit": "ASVO · prueba local",
+      "original_drive": "fictitious-drive",
+      "original_item": "fixture-d87de0ac-ca60-4476-a8b2-7989bda4ecfe",
+      "source_place_photo": "cae7d94e-63cb-40c6-8778-75ec0f839cdf",
+      "place_photo_snapshot": {
+        "alt": "Foto ficticia del área",
+        "path": [
+          {
+            "id": "22222222-2222-4222-8222-000000000001",
+            "name": "Área ficticia del Norte",
+            "version": "2"
+          },
+          {
+            "id": "22222222-2222-4222-8222-000000000002",
+            "name": "Parque ficticio Verde",
+            "version": "1"
+          },
+          {
+            "id": "22222222-2222-4222-8222-000000000003",
+            "name": "Sector ficticio Río",
+            "version": "1"
+          }
+        ],
+        "actor": "local-coordination",
+        "credit": "ASVO · prueba local",
+        "format": 1,
+        "photoId": "cae7d94e-63cb-40c6-8778-75ec0f839cdf",
+        "placeId": "22222222-2222-4222-8222-000000000001",
+        "version": "1",
+        "authorized": true,
+        "incorporatedAt": "2026-12-27T13:56:22.882Z"
+      }
+    }
+  ],
+  "sharedOriginalWithoutReupload": true,
+  "masterEditPreservesApprovedCopies": true
+}

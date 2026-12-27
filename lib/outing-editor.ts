@@ -1,10 +1,13 @@
+import {selectedPhotoSource,insertSelectedPhoto,type PhotoSource} from './place-photo-sources';
+import {resolvePlaceInformation,writePlaceInformation,copyInformationFields} from './outing-place-information';
+import {resolveOutingPlace,storedPlaceGroup,writeOutingPlace} from './outing-place-association';
 import {parsePhotoMetadata,type EditorPhoto} from './photo-metadata';
 export type {EditorPhoto} from './photo-metadata';
 import {validateOutingEdit} from './outing-form-validation';
 import type {FieldErrors} from './form-result';
 import type { Transaction } from './registration';
 import { audit,date,field,outingIsEditable,uuid } from './registration';
-import { commonOutingFields,supportRequestFields } from './collection-fields';
+import { commonOutingFields,supportRequestFields,hasCommonField } from './collection-fields';
 import { outingLogisticsFields } from './outing-logistics';
 import {outingUnitHasConflict} from './outing-unit-conflict';
 import { occupiedSeats,promoteWaitlist } from './registration-workflow';
@@ -17,7 +20,7 @@ export async function outingEditVersion(tx:Transaction | import('postgres').Sql,
  return String(row?.version || '');
 }
 
-export async function saveOutingEditor(tx:Transaction,id:string,form:FormData,options:{photoErrors?:FieldErrors;actor:string;canOperate:(unit:string)=>boolean;uploads?:ReadonlyMap<string,import('./photo-upload-workflow').PhotoReference>;preflightOnly?:boolean}){
+export async function saveOutingEditor(tx:Transaction,id:string,form:FormData,options:{photoErrors?:FieldErrors;actor:string;canOperate:(unit:string)=>boolean;expectedPlaceValidation?:string|null;uploads?:ReadonlyMap<string,import('./photo-upload-workflow').PhotoReference>;preflightOnly?:boolean}){
  const [ref]=await tx`select request_id from outings where id=${id}`;
  if(!ref)invalid('form','La convocatoria no está disponible.');
  const [request]=await tx`select * from requests where id=${ref.request_id} for update`;
@@ -31,10 +34,12 @@ export async function saveOutingEditor(tx:Transaction,id:string,form:FormData,op
  const errors={...validateOutingEdit(form,{starts:outing.first_day,ends:outing.last_day,mode:outing.flexible?'flexible':'fija',capacity:String(outing.capacity)},request.outing_defaults??outing,isSeries,usedForValidation,request,isSeries),...options.photoErrors};
  if(Object.keys(errors).length)throw new OutingEditError('form','',errors);
  const personal=new Set(isSeries?form.getAll('personal').map(String):commonOutingFields.map(item=>item.name));
+ // Compatibility: missing common logistics keys remain block-owned, including old callers.
+ for(const item of commonOutingFields)if(!hasCommonField(request.outing_defaults??{},item.name))personal.add(item.name);
  const defaults=request.outing_defaults??outing;
  const updates:Record<string,string|number|boolean|null>={};
  for(const item of commonOutingFields){
-  const value=personal.has(item.name)?field(form,item.name):String(defaults[item.name]??'');
+  const value=personal.has(item.name)?(!hasCommonField(request.outing_defaults??{},item.name)&&!form.has(item.name)?String(outing[item.name]??''):field(form,item.name)):String(defaults[item.name]??'');
   if(item.required&&!value.trim())invalid(item.name,'Completá este campo.');
   if(value.length>(item.multiline?5000:240))invalid(item.name,'El texto supera la longitud permitida.');
   updates[item.name]=value;
@@ -43,7 +48,6 @@ export async function saveOutingEditor(tx:Transaction,id:string,form:FormData,op
  if(!options.canOperate(unit))invalid('form','No tenés permiso para gestionar la unidad seleccionada.');
  if(!(await tx`select 1 from units where name=${unit}`).length)invalid('unit','Seleccioná una unidad disponible.');
  if(unit!==outing.unit&&unit!=='Voluntariado General'&&await outingUnitHasConflict(tx,[id],unit))invalid('form','Hay inscripciones incompatibles con esta unidad. Revisalas antes de cambiarla.');
- for(const item of outingLogisticsFields){const value=field(form,item.name);if(value.length>5000)invalid(item.name,'Usá hasta 5000 caracteres.');updates[item.name]=value;}
  const starts=field(form,'starts'),ends=field(form,'ends'),mode=field(form,'mode');
  if(!date(starts))invalid('starts','Elegí una fecha de inicio válida.');
  if(!date(ends)||starts>ends)invalid('ends','El fin debe ser igual o posterior al inicio.');
@@ -71,7 +75,7 @@ export async function saveOutingEditor(tx:Transaction,id:string,form:FormData,op
   if(blocks.length>1&&field(form,'confirmShared')!=='on')invalid('confirmShared','Confirmá el cambio para todos los bloques.');
  }
  const photoMode=field(form,'photoMode');
- let photos:EditorPhoto[]=[];
+ let photos:EditorPhoto[]=[];const photoSources=new Map<string,PhotoSource>();
  if(!['keep','personal','inherit'].includes(photoMode)||(!isSeries&&photoMode==='inherit'))invalid('photos','Revisá la selección de fotos.');
  if(photoMode==='personal'){
   const parsed=parsePhotoMetadata(field(form,'photos'));
@@ -85,25 +89,34 @@ export async function saveOutingEditor(tx:Transaction,id:string,form:FormData,op
    if(photo.kind==='upload'){if(!/^new-[\w-]+$/.test(photo.key))invalid('photos','Archivo inválido.');}
    else{
     if(!photo.id||!uuid(photo.id!)||ids.has(photo.id!))invalid('photos','La foto no es válida o está repetida.');ids.add(photo.id!);
-    const [source]=await tx`select o.unit,p.outing_id from outing_photos p join outings o on o.id=p.outing_id where p.id=${photo.id!} and p.position is not null for share of p,o`;
-    if(!source||!options.canOperate(source.unit)||(photo.kind==='existing'&&source.outing_id!==id)||!['existing','gallery'].includes(photo.kind))invalid('form','Una foto ya no está disponible o no tenés permiso para usarla.');
+    if(photo.kind==='existing'){const [source]=await tx`select p.outing_id from outing_photos p where p.id=${photo.id!} and p.position is not null for share`;if(!source||source.outing_id!==id)invalid('form','La foto ya no pertenece a esta salida.');}
+    else{const expected=isSeries&&!personal.has('location')?request.place_id:field(form,'placeMode')==='select'?field(form,'placeId'):outing.place_id;photoSources.set(photo.id!,await selectedPhotoSource(tx,{subject:options.actor,grants:[]},{kind:'outing',id},photo.id!,photo.place,expected,options.canOperate));}
    }
   }
  }
  if(photoMode==='inherit'&&(!request.outing_photos_initialized||(outing.status==='abierta'&&!(await tx`select 1 from request_outing_photos where request_id=${outing.request_id}`).length)))invalid('photos','La convocatoria general no tiene una portada disponible.');
+ const beforePlace=storedPlaceGroup(outing),commonPlace=storedPlaceGroup({...request,location:String(defaults.location??'')});
+ const place=await resolveOutingPlace(tx,{actor:options.actor,context:{kind:'outing',id},form,current:beforePlace,location:String(updates.location),inherit:isSeries&&!personal.has('location')?commonPlace:undefined});
+ const info=await resolvePlaceInformation(tx,{form,actor:options.actor,context:{kind:'outing',id},anchorId:place.group.place_id,before:outing.place_information,values:updates,allowed:personal});
+ const inheritedFields=isSeries?commonOutingFields.filter(f=>!personal.has(f.name)).map(f=>f.name):[];
+ info.information=copyInformationFields(info.information,request.place_information,inheritedFields);
+ const placeValidation=JSON.stringify([place.catalogueVersion,info.validation]);
+ if(options.expectedPlaceValidation!==undefined&&placeValidation!==options.expectedPlaceValidation)invalid('form','El catálogo de lugares cambió durante el guardado. Revisá la selección.');
  // The preflight transaction never reads file bytes or calls a provider.
- if(options.preflightOnly)return;
+ if(options.preflightOnly)return {placeValidation};
  const uploads=options.uploads??new Map();
  for(const p of photos.filter(p=>p.kind==='upload'))if(!uploads.has(p.key))invalid('form','No se encontró un archivo preparado.');
  const overrides=[...outing.outing_overrides.filter((name:string)=>!commonOutingFields.some(item=>item.name===name)),...commonOutingFields.filter(item=>personal.has(item.name)).map(item=>item.name)];
  await tx`update outings set ${tx({...updates,starts,ends,flexible:mode==='flexible',capacity,listed:visibility==='publica',registration_deadline:deadline})},outing_overrides=${overrides} where id=${id}`;
+ await writeOutingPlace(tx,'outing',id,beforePlace,place.group,options.actor);
+ await writePlaceInformation(tx,'outing',id,outing.place_information,info.information,options.actor);
  if(requestChanged){await tx`update requests set ${tx(shared)} where id=${outing.request_id}`;await audit(tx,options.actor,'Actualizó solicitud de apoyo',outing.request_id);}
  if(photoMode==='inherit'){await inheritGeneralPhotos(tx,outing.request_id,id);await tx`update outings set outing_overrides=array_remove(outing_overrides,'photos') where id=${id}`;}
  if(photoMode==='personal'){
   await tx`update outing_photos set position=null where outing_id=${id} and position is not null`;
   for(const [i,p]of photos.entries()){
    if(p.kind==='existing')await tx`update outing_photos set position=${i+1},alt=${p.alt},credit=${p.credit} where id=${p.id!} and outing_id=${id}`;
-   else if(p.kind==='gallery')await tx`insert into outing_photos(outing_id,position,alt,credit,original_item,original_drive,thumbnail,display_image) select ${id},${i+1},${p.alt},${p.credit},original_item,original_drive,thumbnail,display_image from outing_photos where id=${p.id!}`;
+   else if(p.kind==='gallery')await insertSelectedPhoto(tx,'outing',id,i+1,photoSources.get(p.id!)!,p.alt,p.credit,options.actor);
    else{const u=uploads.get(p.key)!;await tx`insert into outing_photos(outing_id,position,alt,credit,original_item,original_drive,thumbnail,display_image) values(${id},${i+1},${p.alt},${p.credit},${u.item},${u.drive},${u.thumbnail},${u.display})`;}
   }
   if(!overrides.includes('photos'))await tx`update outings set outing_overrides=array_append(outing_overrides,'photos') where id=${id}`;

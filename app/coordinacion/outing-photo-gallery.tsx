@@ -25,7 +25,7 @@ export function OutingPhotoGallery({ gallery, selected = [], disabled, onAdd, ac
     <ul className="photo-admin-list">{matches.slice(0, 30).map(photo => {
       const added = selected.includes(photo.id);
       return <li key={photo.id}>
-        <img src={`/api/fotos/${photo.id}?v=tarjeta`} alt={photo.alt} loading="lazy" />
+        <img src={photo.previewSrc||`/api/fotos/${photo.id}?v=tarjeta`} alt={photo.alt} loading="lazy" />
         <div>
           <strong>{photo.alt}</strong>
           <p>{photo.location} · {photo.title}</p>

@@ -6,6 +6,8 @@ Plataforma de coordinación e inscripción de voluntariado. La beta está desple
 
 La [guía de migración histórica 2026](docs/migracion-historica-2026.md) documenta el contrato de importación, los supuestos del demo, los informes pendientes, la asignación de portadas y las comprobaciones de integridad. Los archivos de datos originales se mantienen privados y fuera del repositorio.
 
+El módulo de Lugares tiene [prompts de implementación local por etapas](docs/modulo-lugares/prompts-implementacion.md), con gestión por Coordinación general, jerarquía e integración con convocatorias. La [etapa 1 de diseño y contrato](docs/modulo-lugares/diseno.md) está documentada y la [base local de modelo, jerarquía y permisos (etapa 2)](docs/modulo-lugares/base-y-permisos.md) está implementada y probada exclusivamente en PostgreSQL desechable. La [gestión de Lugares en Coordinación (etapa 3)](docs/modulo-lugares/gestion-coordinacion.md) ya incluye catálogo, ficha, alta, edición, estructura y estado, con CUA y persistencia ficticia local. La [integración local con convocatorias (etapa 4)](docs/modulo-lugares/integracion-convocatorias.md) permite elegir un lugar y conservar vínculo, ruta/versiones y etiqueta aprobada, con herencia por `location`. La [etapa 5 de logística y snapshots](docs/modulo-lugares/logistica-y-snapshots.md) incorpora revisión por campo y origen, aprobación pública y copias con procedencia, conservando personalizaciones y condiciones antiguas de bloques. La [etapa 6 local de fotografías](docs/modulo-lugares/fotografias.md) añade galería propia, reutilización explícita desde superiores, snapshots y protección de originales compartidos, con Graph simulado y CUA acotada. La [etapa 7 documenta la dependencia de funcionarios/contactos](docs/modulo-lugares/dependencia-funcionarios.md): falta el módulo maestro; la asociación no está implementada. La [auditoría integral local de etapa 8](docs/modulo-lugares/auditoria-final.md) registra 151 unitarias, 15 grupos de integración y CUA acotada sobre consumidores reales, sin cambios funcionales nuevos. La matriz visual ampliada y los contactos siguen pendientes. La migración histórica permanece pausada.
+
 ## Manual de despliegue y configuración
 
 Las recomendaciones de producto y experiencia de uso están en la **[lista de mejoras pendientes](TODO.md)**, ordenadas por prioridad. La [auditoría de estado del TODO](docs/auditoria-estado-todo.md) contrasta pendientes, implementación y evidencia al 17/11/2026; distingue trabajo técnico completado de verificación visual, remota y decisiones institucionales pendientes.
@@ -348,7 +350,7 @@ La [guía de transiciones](docs/transiciones-de-estado.md) describe estados, act
 
 ### Carga y compensación de fotografías
 
-Creación y edición separan autorización, preparación, Graph y confirmación corta con revalidación. Consultá [flujo, reintentos, limpieza y pruebas](docs/carga-de-fotografias.md). **Aplicar la migración 0002 antes de desplegar**. `npm run photos:cleanup:plan` consulta la bitácora; `npm run photos:cleanup` ejecuta compensación explícita de originales nuevos no referenciados. No se activó un cron de fotos ni se cambió el proveedor o la caché pública.
+Creación y edición separan autorización, preparación, Graph y confirmación corta con revalidación. Consultá [flujo, reintentos, limpieza y pruebas](docs/carga-de-fotografias.md). **Aplicar la migración 0002 antes de desplegar el flujo original; la extensión local de Lugares requiere además 0009 antes del código y del compensador actualizado** (ver [etapa 6](docs/modulo-lugares/fotografias.md)). `npm run photos:cleanup:plan` consulta la bitácora; `npm run photos:cleanup` ejecuta compensación explícita de originales nuevos no referenciados. No se activó un cron de fotos ni se cambió el proveedor o la caché pública.
 
 ### Acciones por funcionalidad
 
@@ -412,3 +414,6 @@ Al completar los nueve dígitos, el formulario consulta el registro y muestra el
 ### Importación ampliada del padrón
 
 El importador administrativo admite ambos apellidos, teléfono principal y adicionales internacionales, nacimiento ISO y pólizas declaradas pendientes. Previsualiza valores actuales/propuestos/fuente, permite elegir filas y campos y evita borrar vacíos sin selección explícita. Los CSV de revisión y exclusiones protegen las reservas y datos dudosos. [Guía, plantillas ficticias, migración 0005 y pruebas](docs/importacion-ampliada-voluntariado.md). Migración 0005 aplicada en Neon por autorización posterior, con respaldo privado, contenido anterior conservado y cero lotes importados. No se cargó el paquete real.
+
+
+La [publicación autorizada de Lugares](docs/modulo-lugares/publicacion.md) aplica exclusivamente el esquema 0006–0009, con respaldo privado y conservación comprobada de las tablas previas. El catálogo comienza vacío; la migración histórica sigue pausada.

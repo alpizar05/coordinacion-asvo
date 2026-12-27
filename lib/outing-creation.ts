@@ -1,3 +1,9 @@
+import {selectedPhotoSource,insertSelectedPhoto,type PhotoSource} from './place-photo-sources';
+import {placePhotoFormSelection} from './place-photo-types';
+import {PhotoMutationError} from './photo-result';
+import {resolvePlaceInformation,writePlaceInformation} from './outing-place-information';
+import {isDeepStrictEqual as isSamePlaceGroup} from 'node:util';
+import {resolveOutingPlace,storedPlaceGroup,writeOutingPlace} from './outing-place-association';
 import type {StaffPrincipal} from './authorization';
 import {canOperate} from './authorization';
 import {requireStaff} from './auth';
@@ -17,7 +23,7 @@ export async function authorizeCreationPhotos(tx:Transaction,form:FormData,user:
  if(uuid(selected)&&!canOperate(user)&&!(await tx`select 1 from outings where request_id=${selected} and unit=${unit}`).length)throw Error('Solicitud fuera de tu unidad.');
  if(clone){if(!uuid(clone))throw Error('El bloque de origen no está disponible.');const [source]=await tx`select unit,request_id from outings where id=${clone}`;if(!source||source.request_id!==selected||!canOperate(user,source.unit))throw Error('El bloque de origen no está disponible.');}
  const photos=form.getAll('copyPhoto').map(String);if(photos.some(id=>!uuid(id)))throw Error('Revisá la selección de fotos.');
- if(photos.length){const rows=await tx`select p.id,o.unit from outing_photos p join outings o on o.id=p.outing_id where p.id=any(${photos}::uuid[]) and p.position is not null`;if(photos.some(id=>!rows.some(p=>p.id===id&&canOperate(user,p.unit))))throw Error('Una foto ya no está disponible o no tenés permiso para usarla.');}
+ for(const id of photos){let selection;try{selection=placePhotoFormSelection(form,`copyPlace-${id}`);}catch{throw new PhotoMutationError('Revisá la foto del lugar.',{[`existing-${id}-photoId`]:'Volvé a seleccionar el origen.'});}await selectedPhotoSource(tx,user,{kind:'create',unit},id,selection);}
 }
 export async function saveOutingCreation(tx:Transaction,form:FormData,user:NonNullable<StaffPrincipal>,options:{preflightOnly?:boolean;expectedSnapshot?:string;uploads?:ReadonlyMap<string,PhotoReference>}={}):Promise<{snapshot:string;destination?:string}> {
   await authorizeCreationPhotos(tx,form,user);
@@ -83,43 +89,41 @@ export async function saveOutingCreation(tx:Transaction,form:FormData,user:NonNu
   if (cloneId && !uuid(cloneId)) invalid('El bloque de origen no está disponible.');
 
     const selected = field(form,'request');
-    const [source] = cloneId ? await tx`select request_id,unit,outing_overrides from outings where id=${cloneId} for share` : [];
+    const [source] = cloneId ? await tx`select request_id,unit,outing_overrides,place_id,place_snapshot,place_information,location from outings where id=${cloneId} for share` : [];
     if (cloneId && (!source || source.request_id !== selected || !canOperate(user,source.unit))) {
       invalid('El bloque de origen no está disponible.');
     }
     let requestId = selected;
-    const values = { title, location, unit, requirements: field(form,'requirements'), logistics: field(form,'logistics') };
+    const values = { title, location, unit, requirements: field(form,'requirements'), logistics: field(form,'logistics'),transport_details:field(form,'transport_details'),food_details:field(form,'food_details'),lodging_details:field(form,'lodging_details') };
     const newRequest = !uuid(selected);
     if(!newRequest&&!(await tx`select 1 from outings where request_id=${selected} and unit=${unit}`).length&&!canOperate(user))throw new Error('Solicitud fuera de tu unidad.');
-    let selectedPhotos:unknown=[];
-    if (photoIds.length) {
-      const matches = await tx<{ id: string; unit: string }[]>`select p.id,p.position,p.alt,p.credit,p.original_drive,p.original_item,o.unit
-        from outing_photos p join outings o on o.id=p.outing_id
-        where p.position is not null and p.id=any(${photoIds}::uuid[]) order by p.id
-        for share of p,o`;
-      selectedPhotos=matches;
-      const unavailable = photoIds.find(id => !matches.some(photo => photo.id === id && canOperate(user, photo.unit)));
-      if (unavailable) {
-        invalid('Una foto seleccionada ya no está disponible o no tenés permiso para usarla. Revisá la galería.');
-      }
-    }
-    const [general] = newRequest?[{outing_defaults:values}]:await tx`select outing_defaults,organization,contact,area,activity,plan,outing_photos_initialized from requests where id=${requestId} for update`;
+    const selectedSources=new Map<string,PhotoSource>();
+    for(const id of photoIds){let selection;try{selection=placePhotoFormSelection(form,`copyPlace-${id}`);}catch{throw new PhotoMutationError('Revisá la foto del lugar.',{[`existing-${id}-photoId`]:'Volvé a seleccionar el origen.'});}selectedSources.set(id,await selectedPhotoSource(tx,user,{kind:'create',unit},id,selection));}
+    const selectedPhotos=[...selectedSources.values()].map(p=>({id:p.id,version:p.version,kind:p.kind}));
+    const [general] = newRequest?[{outing_defaults:values,place_information:{}}]:await tx`select outing_defaults,organization,contact,area,activity,plan,outing_photos_initialized,place_id,place_snapshot,place_information from requests where id=${requestId} for update`;
     if(!general)invalid('La solicitud de apoyo ya no está disponible.');
     if (cloneId) {
       const existing = await tx`select starts::text,ends::text from outings where request_id=${requestId}`;
       const duplicate = periods.findIndex(period => existing.some(block => block.starts === period.start && block.ends === period.end));
       if (duplicate >= 0) invalid('Ya existe un bloque con estas fechas en la convocatoria general.', `period-${form.getAll('periodId')[duplicate]||duplicate}-starts`);
     }
-    const snapshot=digest(JSON.stringify([selected,source??null,general,selectedPhotos]));
+    const basePlace=storedPlaceGroup(newRequest?{location}:source??{...general,location:general.outing_defaults?.location??location});
+    const association=await resolveOutingPlace(tx,{actor:user.subject,context:{kind:'create',unit},form,current:basePlace,location,creating:true});
+    const info=await resolvePlaceInformation(tx,{form,actor:user.subject,context:{kind:'create',unit},anchorId:association.group.place_id,before:newRequest?{}:source?.place_information??general.place_information,values});
+    for(const id of photoIds){const selection=placePhotoFormSelection(form,`copyPlace-${id}`);if(selection&&selection.anchorId!==association.group.place_id)throw new PhotoMutationError('El lugar vinculado cambió. Revisá las fotografías seleccionadas.');}
+    const snapshot=digest(JSON.stringify([selected,source??null,general,selectedPhotos,association.catalogueVersion,info.validation]));
     if(options.preflightOnly)return {snapshot};
     if(options.expectedSnapshot!==snapshot)invalid('La solicitud o las fotos de origen cambiaron. Revisá los datos antes de guardar.');
     if(newRequest){
       const [request]=await tx`insert into requests(organization,contact,area,activity,plan,logistics,outing_defaults)values(${field(form,'organization')},${field(form,'contact')},${field(form,'area')},${field(form,'activity')},${field(form,'plan')},${field(form,'logistics')},${tx.json(values)})returning id`;requestId=request.id;
     }
+    if(newRequest)await writeOutingPlace(tx,'request',requestId,{place_id:null,place_snapshot:null,location},association.group,user.subject);
+    if(newRequest)await writePlaceInformation(tx,'request',requestId,{},info.information,user.subject);
     const newPhotos=uploads.map(photo=>{const image=options.uploads?.get(photo.key);if(!image)throw new OutingCreationError('No se encontró el archivo preparado.',photo.key);return {...photo,position:order.indexOf(photo.key)+1,original:{drive:image.drive,item:image.item},image};});
     const overrides = commonOutingFields.filter(item =>
       source?.outing_overrides.includes(item.name) || general.outing_defaults?.[item.name] !== values[item.name]
     ).map(item => item.name);
+    if(!newRequest&&(!isSamePlaceGroup(association.group,storedPlaceGroup({...general,location:general.outing_defaults?.location??location})))){if(!overrides.includes('location'))overrides.push('location');}
     const initialTransition=newOutingTransition(publish);
     const status=initialTransition.status;
     const created: string[] = [];
@@ -127,20 +131,9 @@ export async function saveOutingCreation(tx:Transaction,form:FormData,user:NonNu
       const [outing] = await tx`insert into outings(request_id,title,location,unit,starts,ends,flexible,capacity,requirements,logistics,transport_details,food_details,lodging_details,status,listed,registration_deadline,outing_overrides)
         values (${requestId},${title},${location},${unit},${start},${end},${field(form,'flexible') === 'on'},
         ${capacity},${field(form,'requirements')},${field(form,'logistics')},${field(form,'transport_details')},${field(form,'food_details')},${field(form,'lodging_details')},${status},${listed},${deadline || start},${newRequest ? [] : [...overrides, 'photos']}) returning id`;
-      if (photoIds.length) {
-        await tx`insert into outing_photos(outing_id,position,alt,credit,original_item,original_drive,thumbnail,display_image)
-          select ${outing.id}::uuid,selection.position,
-            photo.alt,photo.credit,photo.original_item,photo.original_drive,photo.thumbnail,photo.display_image
-          from unnest(${photoIds}::uuid[], ${copiedPositions}::smallint[]) as selection(id,position)
-          join outing_photos photo on photo.id=selection.id`;
-        for (const sourceId of photoIds) {
-          if (!form.has(`copyAlt-${sourceId}`) && !form.has(`copyCredit-${sourceId}`)) continue;
-          await tx`update outing_photos set
-            alt=coalesce(${form.has(`copyAlt-${sourceId}`) ? field(form,`copyAlt-${sourceId}`) : null}::text,alt),
-            credit=coalesce(${form.has(`copyCredit-${sourceId}`) ? field(form,`copyCredit-${sourceId}`) : null}::text,credit)
-            where outing_id=${outing.id} and position=${copiedPositions[photoIds.indexOf(sourceId)]}`;
-        }
-      }
+      await writeOutingPlace(tx,'outing',outing.id,{place_id:null,place_snapshot:null,location},association.group,user.subject);
+      await writePlaceInformation(tx,'outing',outing.id,{},info.information,user.subject);
+      for(const sourceId of photoIds){const source=selectedSources.get(sourceId)!;await insertSelectedPhoto(tx,'outing',outing.id,copiedPositions[photoIds.indexOf(sourceId)],source,form.has(`copyAlt-${sourceId}`)?field(form,`copyAlt-${sourceId}`):source.alt,form.has(`copyCredit-${sourceId}`)?field(form,`copyCredit-${sourceId}`):source.credit,user.subject);}
       for (const { position, alt, credit, original, image } of newPhotos) {
         await tx`insert into outing_photos(outing_id,position,alt,credit,original_item,original_drive,thumbnail,display_image)
           values (${outing.id},${position},${alt},${credit},${original.item},${original.drive},${image.thumbnail},${image.display})`;

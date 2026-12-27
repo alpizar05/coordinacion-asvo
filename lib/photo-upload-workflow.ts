@@ -39,7 +39,7 @@ export async function cleanupPhotoOrphans(sql:postgres.Sql,store:PhotoStore,filt
    const [entry]=await tx`select * from photo_upload_items where id=${row.id} and state in ('cleanup','cleaning') and retry_at<=clock_timestamp() for update skip locked`;
    if(!entry)return;
    const [references]=await tx`select exists(select 1 from outing_photos where original_drive=${entry.drive} and original_item=${entry.item})
-    or exists(select 1 from request_outing_photos where original_drive=${entry.drive} and original_item=${entry.item}) as used`;
+    or exists(select 1 from request_outing_photos where original_drive=${entry.drive} and original_item=${entry.item}) or exists(select 1 from place_photos where original_drive=${entry.drive} and original_item=${entry.item}) as used`;
    const [staging]=await tx`select to_regclass('historical_import_photos') as name`;
    const historical=staging.name?(await tx`select 1 from historical_import_photos where original_drive=${entry.drive} and original_item=${entry.item} limit 1`).length>0:false;
    if(references.used||historical){await tx`update photo_upload_items set state='protected' where id=${entry.id}`;protectedCount++;return;}
@@ -58,7 +58,7 @@ export async function cleanupPhotoOrphans(sql:postgres.Sql,store:PhotoStore,filt
     const safe=await sql.begin(async tx=>{
      await tx`select id from photo_upload_items where id=${item.id} for update`;
      await tx`update photo_upload_items set item=${found.item},uncertain=false where id=${item.id}`;
-     const [refs]=await tx`select exists(select 1 from outing_photos where original_drive=${item.drive} and original_item=${found.item}) or exists(select 1 from request_outing_photos where original_drive=${item.drive} and original_item=${found.item}) as used`;
+     const [refs]=await tx`select exists(select 1 from outing_photos where original_drive=${item.drive} and original_item=${found.item}) or exists(select 1 from request_outing_photos where original_drive=${item.drive} and original_item=${found.item}) or exists(select 1 from place_photos where original_drive=${item.drive} and original_item=${found.item}) as used`;
      const [staging]=await tx`select to_regclass('historical_import_photos') as name`;
      const historical=staging.name?(await tx`select 1 from historical_import_photos where original_drive=${item.drive} and original_item=${found.item} limit 1`).length>0:false;
      if(refs.used||historical){await tx`update photo_upload_items set state='protected' where id=${item.id}`;return false;}
@@ -123,6 +123,7 @@ export async function withPhotoUploads<T extends object>(options:{sql:postgres.S
    await tx`update photo_upload_items i set state=case when
     exists(select 1 from outing_photos p where p.original_drive=i.drive and p.original_item=i.item)
     or exists(select 1 from request_outing_photos p where p.original_drive=i.drive and p.original_item=i.item)
+    or exists(select 1 from place_photos p where p.original_drive=i.drive and p.original_item=i.item)
     then 'attached' else 'cleanup' end where operation_id=${operation} and attempt=${attempt} and state='uploaded'`;
    await tx`update photo_upload_operations set state='committed',result=${tx.json(result)} where id=${operation}`;
    return result;

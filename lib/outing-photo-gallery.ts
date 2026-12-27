@@ -1,7 +1,7 @@
 import { canOperate, staffScope, type staff } from './auth';
 import { sql } from './db';
 
-export type GalleryPhoto = { id: string; alt: string; credit?: string; title: string; location: string };
+export type GalleryPhoto = { place?:import('./place-photo-types').PlacePhotoSelection;previewSrc?:string; id: string; alt: string; credit?: string; title: string; location: string };
 
 export function outingPhotoGallery(user: Awaited<ReturnType<typeof staff>>, excludeOuting?: string) {
   const scopes = staffScope(user).units;

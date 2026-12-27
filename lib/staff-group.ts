@@ -1,3 +1,5 @@
+import {writePlaceInformation,storedInformation} from './outing-place-information';
+import {resolveOutingPlace,storedPlaceGroup,placeGroupVersion,writeOutingPlace,PlaceAssociationError} from './outing-place-association';
 import {outingIsOpen,registrationConsumesSeat} from './workflow-transitions';
 import { audit,field,suggestedGroups,type Transaction } from './registration';
 import { notifyRegistration,promoteWaitlist } from './registration-workflow';
@@ -23,13 +25,18 @@ export async function splitStaffGroup(tx:Transaction,id:string,start:string,end:
     const fieldErrors=validateSplitGroup(form,occupied);
     if(Object.keys(fieldErrors).length)return {fieldErrors};
 
+    const sourcePlace=storedPlaceGroup(outing);
+    const placeForm=new FormData();placeForm.set('placeSourceVersion',placeGroupVersion(sourcePlace));
+    let place:Awaited<ReturnType<typeof resolveOutingPlace>>;try{place=await resolveOutingPlace(tx,{actor:context.actor,context:{kind:'create',unit:outing.unit},form:placeForm,current:sourcePlace,location:outing.location,creating:true});}catch(error){if(error instanceof PlaceAssociationError)return error.feedback;throw error;}
     const [created] = await tx<{ id: string }[]>`
       insert into outings (request_id,title,location,unit,starts,ends,flexible,capacity,requirements,logistics,transport_details,food_details,lodging_details,status,listed,registration_deadline,outing_overrides)
       values (${outing.request_id},${title},${outing.location},${outing.unit},${start},${end},true,${capacity},
         ${outing.requirements},${outing.logistics},${outing.transport_details},${outing.food_details},${outing.lodging_details},${outing.status},false,least(${start}::date,${outing.registration_deadline}::date),${Array.from(new Set([...outing.outing_overrides, 'title']))})
       returning id`;
-    await tx`insert into outing_photos (outing_id,position,alt,credit,original_item,original_drive,thumbnail,display_image)
-      select ${created.id},position,alt,credit,original_item,original_drive,thumbnail,display_image
+    await writeOutingPlace(tx,'outing',created.id,{place_id:null,place_snapshot:null,location:outing.location},place.group,context.actor);
+    await writePlaceInformation(tx,'outing',created.id,{},storedInformation(outing.place_information),context.actor);
+    await tx`insert into outing_photos (outing_id,position,alt,credit,original_item,original_drive,thumbnail,display_image,source_place_photo,place_photo_snapshot)
+      select ${created.id},position,alt,credit,original_item,original_drive,thumbnail,display_image,source_place_photo,place_photo_snapshot
       from outing_photos where outing_id=${id} and position is not null`;
     const ids = group.people.map(person => person.id);
     await tx`update registrations set outing_id=${created.id} where id=any(${ids}::uuid[])`;

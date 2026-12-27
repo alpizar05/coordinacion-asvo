@@ -1,0 +1,8 @@
+PostgreSQL local/CI verificado: 18.7
+Integración: place-photos (base local desechable).
+(node:84535) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[sharepoint][diagnostic] {"stage":"sharepoint-upload","status":500,"codes":[]}
+{"suite":"place-photos","checks":35,"fakeGraph":{"puts":10,"deletes":4},"disposable":true}
+OK: 1 grupos de integración; bases temporales retiradas, sin correos ni cargas reales.
+Clúster desechable retirado; ninguna conexión a beta.

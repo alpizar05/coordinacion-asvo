@@ -16,3 +16,5 @@ export function textValues(form:FormData,name:string):string[]{
 
 /** Legacy registry/import identifiers retain their authorized normalization. */
 export const historicalIdentification=(value:string)=>value.trim().toUpperCase().replace(/[\s-]/g,'');
+
+export const uuid = (value: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);

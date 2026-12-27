@@ -1,0 +1,11 @@
+import {readFile,writeFile}from'node:fs/promises';import {join}from'node:path';import assert from'node:assert/strict';import postgres from'postgres';
+const a=JSON.parse(await readFile(new URL('./active.json',import.meta.url),'utf8')),u=new URL(a.url);assert.equal(u.hostname,'127.0.0.1');assert.equal(u.port,'55529');assert.equal(u.pathname,'/postgres');assert(a.temp.includes('/asvo-places-outings-visual-'));
+const sql=postgres(u.href,{max:1});try{const[t]=await sql`select current_setting('data_directory')path,current_setting('server_version')version`;assert.equal(t.path,join(a.temp,'pg'));assert.equal(t.version,'18.7');
+ const rows=()=>sql`select id,request_id,title,location,unit,capacity,outing_overrides,place_id,place_snapshot from outings order by id`;
+ const before=await rows();if(process.argv[2]==='rename')await sql`update places set name='Área renombrada en fixture',version=version+1 where id=${a.ids[0]}`;const outings=await rows();assert.deepEqual(outings,before);
+ const requests=await sql`select id,outing_defaults,place_id,place_snapshot from requests order by id`;
+ const[counts]=await sql`select (select count(*)::int from requests)requests,(select count(*)::int from outings)outings,(select count(*)::int from outing_collections)manual_collections,(select count(*)::int from outing_photos where position is not null)photos,(select count(*)::int from registration_mail_outbox)mail,(select count(*)::int from demo_mail)demo_mail`;
+ assert.equal(counts.requests,2);assert.equal(counts.outings,4);assert.equal(counts.manual_collections,0);assert.equal(counts.mail,0);assert.equal(counts.demo_mail,0);
+ assert.equal(outings.find(o=>o.id.endsWith('000000000011')).location,'Entrada principal ficticia');assert.equal(outings.find(o=>o.id.endsWith('000000000021')).place_id,a.ids[0]);assert.equal(outings.find(o=>o.id.endsWith('000000000022')).place_id,a.ids[2]);
+ const state={method:'SQL real con destino y versión comprobados',version:t.version,counts,outings,requests,catalogueRenamed:process.argv[2]==='rename',snapshotsAndTextsUnchanged:true};await writeFile(new URL('./persistence.json',import.meta.url),JSON.stringify(state,null,2));console.log(JSON.stringify({counts,postgres:t.version,snapshotsAndTextsUnchanged:true}));
+}finally{await sql.end();}

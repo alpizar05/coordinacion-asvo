@@ -1,0 +1,40 @@
+{
+  "scope": "Etapa 6 local: fotografías de Lugares y convocatorias",
+  "recordedAt": "2026-12-27T14:12:22.139041+00:00",
+  "runtimes": {
+    "node": "26.13.1",
+    "npm": "11.7.0",
+    "postgresql": "18.7"
+  },
+  "checks": {
+    "types": "passed: types.log",
+    "lint": "passed: lint.log",
+    "format": "passed: format.log",
+    "unit": {
+      "passed": 151,
+      "log": "unit.log"
+    },
+    "contracts": "passed: contracts.log",
+    "integrationRegression": "passed: integration.log; 10 grupos, incluye 32 controles de fotos anteriores a los tres adicionales de acción",
+    "placePhotosFinal": {
+      "passed": 35,
+      "log": "action-boundary.log",
+      "provider": "Graph simulado; 10 PUT / 4 DELETE ficticios"
+    },
+    "isolatedBuild": "passed: build.log"
+  },
+  "cua": {
+    "viewports": [
+      "1366x900",
+      "390x844"
+    ],
+    "method": "Consumidores reales; PhotoStore simulado; PostgreSQL desechable con commits reales",
+    "evidence": "evidence/",
+    "persistence": "persistence.json",
+    "limitations": "Consultar docs/modulo-lugares/fotografias.md y matriz-visual-fotografias.json; no verificación integral de teclado, lectores o dispositivos."
+  },
+  "cleanup": "cleanup.json",
+  "betaAccessed": false,
+  "published": false,
+  "historicalMigration": "PAUSADA"
+}

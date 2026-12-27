@@ -14,6 +14,7 @@ registerHooks({resolve(s,c,next){
 const {sql,demoCoordinator,demoAdmin}=await import('../lib/db.ts');
 const {staff}=await import('../lib/auth.ts');
 const actions=await import('../app/staff-actions.ts');
+const placeActions=await import('../app/actions/places.ts');
 const {loadRegistrationDetail}=await import('../app/coordinacion/registration-detail-actions.ts');
 const {addRegistration}=await import('../app/coordinacion/add-registration-actions.ts');
 const {reconcileAttendance}=await import('../app/coordinacion/attendance-actions.ts');
@@ -41,6 +42,7 @@ try{
  await sql`insert into volunteers(id,identification,name,surname,email)values(${ids.person},'102340567','Persona','Ficticia','persona@example.test')`;
  await sql`insert into registrations(id,outing_id,volunteer_id,identification,starts,ends,status,details)values(${ids.entry},${ids.uea},${ids.person},'102340567','2035-01-10','2035-01-12','confirmada','{"assigned70":true}'::jsonb)`;
  await sql`insert into outing_photos(id,outing_id,position,alt,credit,thumbnail,display_image)values(${ids.photo},${ids.uea},1,'Ficticia','',${Buffer.from('fake')},${Buffer.from('fake')})`;
+ for(const role of [null,'admin','general']){await request(role,()=>denied(()=>placeActions.findOutingPlaces({kind:'create',unit:'UEA'},'')));await request(role,()=>denied(()=>placeActions.loadOutingPlaceInformation({kind:'create',unit:'UEA'},ids.uea)));await request(role,()=>denied(()=>placeActions.savePlace('create',form())));await request(role,()=>denied(()=>placeActions.searchPlaceParents('')));await request(role,()=>denied(()=>placeActions.loadPlaceParent(ids.uea)));await request(role,()=>denied(()=>placeActions.reviewPlaceStructure(ids.uea,null)));}
  const sensitive=[()=>actions.editProfile(ids.person,form({name:'Cambio',surname:'Ficticio'})),()=>actions.verifyPolicy(form({volunteer:ids.person})),()=>actions.grant(form()),()=>actions.importPreview(''),()=>actions.applyImportRows(form()),()=>actions.previewPolicies(''),()=>actions.applyPolicyRows(form())];
  for(const role of [null,'general'])for(const call of sensitive)await request(role,()=>denied(call));
  for(const role of [null,'general','admin']){
@@ -61,6 +63,7 @@ try{
  assert.equal(unitUser.subject,demoCoordinator);assert.equal(adminUser.subject,demoAdmin);assert.equal(anonymous,null);
  const fromUnit=await request('general',async()=>outingPhotoGallery(await staff()));assert.equal(fromUnit.length,0);
  await sql`update grants set unit='UEA' where subject=${demoCoordinator}`;
+ assert.ok((await request('general',()=>placeActions.findOutingPlaces({kind:'create',unit:'UEA'},''))).data);
  assert.ok((await request('general',()=>loadRegistrationDetail(ids.entry))).data);
  assert.equal((await request('general',()=>photo(new Request('http://localhost/api/fotos/'+ids.photo),{params:Promise.resolve({id:ids.photo})}))).status,200);
  assert.equal((await request('admin',()=>actions.editProfile(ids.person,form({name:'Persona',surname:'Ficticia'})))).saved,true);
@@ -96,5 +99,21 @@ try{
  await sql`update outings set registration_deadline='2035-01-10' where id=${ids.uea}`;
  assert.equal((await request(null,()=>photo(new Request('http://localhost/api/fotos/'+ids.photo),{params:Promise.resolve({id:ids.photo})}))).status,200);
  assert.equal((await sql`select count(*)::int as n from registration_mail_outbox`)[0].n,0);
+ // Lugares: actual Server Action, auth grants, FormData and persisted result; no UI double.
+ await sql`update grants set role='general',unit='' where subject=${demoCoordinator}`;
+ const own=(await import('../tests/fixtures/places/data.mjs')).fixtureOwn('Lugar de acción ficticio');
+ const placeForm=form({name:own.name,kind:own.kind,aliases:'Alias ficticio',active:'true',parentId:'',expectedChainVersion:'',creationIntent:randomUUID()});
+ const added=await request('general',()=>placeActions.savePlace('create',placeForm));assert.equal(added.saved,true);assert(added.id);
+ const replay=await request('general',()=>placeActions.savePlace('create',placeForm));assert.equal(replay.id,added.id);assert.equal(replay.outcome,'replayed');
+ assert.equal((await sql`select count(*)::int n from place_changes where place_id=${added.id}`)[0].n,1);
+ const invalid=form({name:'',kind:'invalido',active:'true',parentId:'',creationIntent:randomUUID(),expectedChainVersion:''});
+ const corrections=await request('general',()=>placeActions.savePlace('create',invalid));assert(corrections.fieldErrors.name&&corrections.fieldErrors.kind);
+ assert.equal((await request('general',()=>placeActions.loadPlaceParent(added.id))).data.id,added.id);
+ assert((await request('general',()=>placeActions.searchPlaceParents('Lugar de acción'))).data.items.some(p=>p.id===added.id));
+ const impact=(await request('general',()=>placeActions.reviewPlaceStructure(added.id,null))).data;assert(impact);
+ const state=form({id:added.id,expectedVersion:added.version,active:'false',structureToken:impact.chainVersion,confirmEligibilityImpact:'on'});
+ assert.equal((await request('general',()=>placeActions.savePlace('status',state))).saved,true);
+ assert((await request('general',()=>placeActions.savePlace('status',state))).error,'Stale structure/version stays general');
+ assert.equal((await sql`select count(*)::int n from registration_mail_outbox`)[0].n,0);
  console.log('OK: acciones y Route Handler reales, sin sesión/otra unidad/admin sin coordinación; acceso permitido, perfiles, unidades obligatorias, fotos, enlaces vencidos/revocados/usados y aislamiento entre peticiones.');
 }finally{await sql.end();}

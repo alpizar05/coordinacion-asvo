@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-27T07:53:46.416042+00:00",
+  "runtime": {
+    "node": "26.13.1",
+    "npm": "11.7.0",
+    "postgres": "18.7"
+  },
+  "automated": {
+    "typecheck": "passed",
+    "lint": "passed",
+    "formatConfiguredScope": "passed",
+    "unit": {
+      "passed": 139,
+      "failed": 0
+    },
+    "contracts": "passed",
+    "placesSql": {
+      "passed": 51,
+      "source": "npm run test:places; tool execution, plus schema-migrations and expanded authorization"
+    },
+    "isolatedWebpackHttpBuild": "passed"
+  },
+  "browser": {
+    "method": "CUA real consumers; fixture transport delay/faults; real success delegates to SQL",
+    "matrix": "docs/modulo-lugares/matriz-visual-gestion.json",
+    "autonomousCI": false
+  },
+  "persistence": "persistence.json",
+  "cleanup": "cleanup.json",
+  "limits": [
+    "No beta/providers",
+    "No production/persistent migration",
+    "No spoken screen reader/physical device claims",
+    "Historical data migration remains paused"
+  ]
+}

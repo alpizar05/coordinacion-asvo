@@ -1,0 +1,51 @@
+FIXTURE LOGÍSTICA listo: copia temporal y PostgreSQL 18.7 desechable; localhost:3048/audit/places
+▲ Next.js 16.4.5 (webpack)
+- Local:         http://127.0.0.1:3048
+- Network:       http://127.0.0.1:3048
+✓ Ready in 377ms
+✓ Running next.config.ts took 142ms
+[test-next-metadata-offline-double]
+[test-next-metadata-offline-double]
+- Experiments (use with caution):
+  · serverActions
+
+ GET /audit/places 307 in 148ms (next.js: 99ms, application-code: 49ms)
+○ Compiling /coordinacion/salidas/[id]/page ...
+ GET /coordinacion/salidas/33333333-3333-4333-8333-000000000011?editar=1 200 in 2.3s (next.js: 1771ms, application-code: 529ms)
+ GET /api/fotos/3e6eebe6-5baf-4e79-ab8d-bfac95ef4f9e?v=tarjeta 200 in 862ms (next.js: 785ms, application-code: 77ms)
+ POST /coordinacion/salidas/33333333-3333-4333-8333-000000000011?editar=1 200 in 237ms (next.js: 56ms, application-code: 180ms)
+  └─ ƒ loadOutingPlaceInformation({"id":"33333333-3333-4333-8333-000000000011","kind":"outing"}, "22222222-2222-4222-8222-000000000003") in 67ms app/actions/places.ts
+ POST /coordinacion/salidas/33333333-3333-4333-8333-000000000011?editar=1 200 in 126ms (next.js: 11ms, application-code: 114ms)
+  └─ ƒ saveOutingEdit("33333333-3333-4333-8333-000000000011", {}) in 62ms app/coordinacion/salidas/[id]/editor-action.ts
+ POST /coordinacion/salidas/33333333-3333-4333-8333-000000000011?editar=1 200 in 377ms (next.js: 11ms, application-code: 366ms)
+  └─ ƒ saveOutingEdit("33333333-3333-4333-8333-000000000011", {}) in 83ms app/coordinacion/salidas/[id]/editor-action.ts
+ GET /coordinacion/salidas/33333333-3333-4333-8333-000000000011?guardada=1 200 in 122ms (next.js: 8ms, application-code: 114ms)
+ GET /coordinacion/salidas/33333333-3333-4333-8333-000000000011?guardada=1 200 in 84ms (next.js: 1.5ms, application-code: 82ms)
+ GET /coordinacion/salidas/33333333-3333-4333-8333-000000000011?editar=1&pestana=logistica 200 in 135ms (next.js: 17ms, application-code: 118ms)
+ GET /api/fotos/3e6eebe6-5baf-4e79-ab8d-bfac95ef4f9e?v=tarjeta 200 in 59ms (next.js: 8ms, application-code: 51ms)
+ POST /coordinacion/salidas/33333333-3333-4333-8333-000000000011?editar=1&pestana=logistica 200 in 75ms (next.js: 8ms, application-code: 67ms)
+  └─ ƒ loadOutingPlaceInformation({"id":"33333333-3333-4333-8333-000000000011","kind":"outing"}, "22222222-2222-4222-8222-000000000003") in 35ms app/actions/places.ts
+ POST /coordinacion/salidas/33333333-3333-4333-8333-000000000011?editar=1&pestana=logistica 200 in 171ms (next.js: 10ms, application-code: 161ms)
+  └─ ƒ saveOutingEdit("33333333-3333-4333-8333-000000000011", {}) in 55ms app/coordinacion/salidas/[id]/editor-action.ts
+ GET /coordinacion/salidas/33333333-3333-4333-8333-000000000011?guardada=1&pestana=logistica 200 in 146ms (next.js: 6ms, application-code: 139ms)
+ GET /coordinacion/salidas/33333333-3333-4333-8333-000000000011?guardada=1&pestana=logistica 200 in 96ms (next.js: 11ms, application-code: 84ms)
+ GET /convocatorias/33333333-3333-4333-8333-000000000011 200 in 1516ms (next.js: 1195ms, application-code: 320ms)
+ GET /api/fotos/3e6eebe6-5baf-4e79-ab8d-bfac95ef4f9e 200 in 189ms (next.js: 24ms, application-code: 164ms)
+ GET /audit/places?target=series 307 in 189ms (next.js: 164ms, application-code: 25ms)
+ GET /coordinacion/colecciones/automaticas/33333333-3333-4333-8333-000000000020?editar=1 200 in 884ms (next.js: 600ms, application-code: 284ms)
+ POST /coordinacion/colecciones/automaticas/33333333-3333-4333-8333-000000000020?editar=1 200 in 163ms (next.js: 6ms, application-code: 157ms)
+  └─ ƒ loadOutingPlaceInformation({"id":"33333333-3333-4333-8333-000000000020","kind":"request"}, "22222222-2222-4222-8222-000000000003") in 34ms app/actions/places.ts
+ POST /coordinacion/colecciones/automaticas/33333333-3333-4333-8333-000000000020?editar=1 200 in 539ms (next.js: 11ms, application-code: 528ms)
+  └─ ƒ saveAutomaticCollection("33333333-3333-4333-8333-000000000020", {}) in 65ms app/actions/series.ts
+ GET /coordinacion/colecciones/automaticas/33333333-3333-4333-8333-000000000020?guardado=1 200 in 758ms (next.js: 56ms, application-code: 703ms)
+ GET /coordinacion/colecciones/automaticas/33333333-3333-4333-8333-000000000020?guardado=1 200 in 454ms (next.js: 38ms, application-code: 416ms)
+ GET /coordinacion/salidas/33333333-3333-4333-8333-000000000011?editar=1 200 in 277ms (next.js: 50ms, application-code: 227ms)
+ GET /api/fotos/3e6eebe6-5baf-4e79-ab8d-bfac95ef4f9e?v=tarjeta 200 in 871ms (next.js: 27ms, application-code: 844ms)
+ POST /coordinacion/salidas/33333333-3333-4333-8333-000000000011?editar=1 200 in 249ms (next.js: 130ms, application-code: 119ms)
+  └─ ƒ loadOutingPlaceInformation({"id":"33333333-3333-4333-8333-000000000011","kind":"outing"}, "22222222-2222-4222-8222-000000000003") in 36ms app/actions/places.ts
+ POST /coordinacion/salidas/33333333-3333-4333-8333-000000000011?editar=1 200 in 39ms (next.js: 3ms, application-code: 36ms)
+  └─ ƒ saveOutingEdit("33333333-3333-4333-8333-000000000011", {}) in 23ms app/coordinacion/salidas/[id]/editor-action.ts
+ GET /coordinacion/salidas/33333333-3333-4333-8333-000000000011 200 in 107ms (next.js: 19ms, application-code: 88ms)
+ GET /coordinacion/salidas/33333333-3333-4333-8333-000000000011 200 in 235ms (next.js: 1.3ms, application-code: 233ms)
+[?25h
+Copia y clúster de Lugares retirados.

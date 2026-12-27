@@ -1,0 +1,98 @@
+{
+  "recordedAt": "2026-12-27T12:40:20.967Z",
+  "viewports": {
+    "desktop": {
+      "width": 1366,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "method": "CUA con consumidores y acciones reales, PostgreSQL local desechable; alcance parcial por recorrido",
+  "evidenceRoot": "../../tests/places-outings-visual/evidence/",
+  "revision": "../../tests/places-outings-visual/revision.json",
+  "rows": [
+    {
+      "consumer": "Alta independiente / multiperiodo",
+      "desktop": "pendiente",
+      "mobile": "pendiente",
+      "automated": "SQL y contratos verificados"
+    },
+    {
+      "consumer": "Editar individual",
+      "desktop": "verificada",
+      "mobile": "verificada",
+      "evidence": [
+        "desktop-individual-saved.jpg",
+        "mobile-label-review.jpg"
+      ],
+      "scope": "Selección explícita, error de confirmación/decisión, etiqueta, guardado local; no teclado exhaustivo"
+    },
+    {
+      "consumer": "Datos comunes de serie",
+      "desktop": "pendiente",
+      "mobile": "verificada",
+      "evidence": [
+        "mobile-common-scope.jpg"
+      ],
+      "scope": "Solo Lugar, revisión de alcance y commit real"
+    },
+    {
+      "consumer": "Nuevo bloque desde fuente",
+      "desktop": "verificada",
+      "mobile": "pendiente",
+      "evidence": [
+        "desktop-new-block-copy.jpg"
+      ],
+      "scope": "Href observado abierto directamente; copia y commit, misma request; no se acredita click inicial"
+    },
+    {
+      "consumer": "Personalizar lugar de bloque",
+      "desktop": "verificada",
+      "mobile": "pendiente",
+      "evidence": [
+        "desktop-block-override.jpg"
+      ],
+      "scope": "Título/unidad heredados, solo location personalizado"
+    },
+    {
+      "consumer": "Renombre de catálogo conserva snapshot",
+      "desktop": "SQL verificado",
+      "mobile": "verificada",
+      "evidence": [
+        "mobile-frozen-after-catalogue-change.jpg"
+      ],
+      "scope": "Renombre SQL de fixture, no UI de gestión"
+    },
+    {
+      "consumer": "Retirar asociación / restaurar herencia",
+      "desktop": "pendiente",
+      "mobile": "pendiente",
+      "automated": "SQL verificado"
+    },
+    {
+      "consumer": "Conflicto catálogo durante fotografías",
+      "desktop": "pendiente",
+      "mobile": "pendiente",
+      "automated": "Persistencia y Graph simulado verificados; sin carga real"
+    },
+    {
+      "consumer": "Crear salida desde agrupación con vínculo",
+      "desktop": "pendiente",
+      "mobile": "pendiente",
+      "automated": "SQL verificado: snapshot, request, traslado y reintento sin nueva salida; CUA pendiente"
+    }
+  ],
+  "independentPending": [
+    "lectores de pantalla hablados",
+    "dispositivos físicos",
+    "otros motores",
+    "zoom/forced-colors",
+    "320px",
+    "teclado/contexto exhaustivos",
+    "CI remota"
+  ],
+  "warning": "Verificado aplica solo al alcance de cada fila. No certifica toda la familia ni accesibilidad integral."
+}

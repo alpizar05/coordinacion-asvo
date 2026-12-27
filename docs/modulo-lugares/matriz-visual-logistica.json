@@ -1,0 +1,86 @@
+{
+  "recordedAt": "2026-12-27T13:29:38.031485+00:00",
+  "viewports": {
+    "desktopInitial": {
+      "measuredWidth": 1280
+    },
+    "desktopFinal": {
+      "width": 1366,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "method": "CUA real + persistencia local, no callbacks de éxito simulados",
+  "evidenceRoot": "../../tests/places-logistics-visual/evidence/",
+  "revision": "../../tests/places-logistics-visual/revision.json",
+  "rows": [
+    {
+      "consumer": "Editar individual",
+      "desktop": "verificada en alcance",
+      "mobile": "verificada en alcance",
+      "evidence": [
+        "desktop-effective-logistics.jpg",
+        "desktop-corrected-feedback.jpg",
+        "mobile-proposal-prepared.jpg"
+      ],
+      "scope": "Revisión, elección de origen, preparación, error/foco/conservación, corrección y commit; teclado puntual, pending observado y doble clic ejercitado sin contador HTTP"
+    },
+    {
+      "consumer": "Cambios comunes de serie",
+      "desktop": "pendiente",
+      "mobile": "verificada en alcance",
+      "evidence": [
+        "mobile-common-saved.jpg"
+      ],
+      "scope": "Solo hospedaje, alcance explícito y commit en dos bloques; SQL acredita personalizaciones/cerrados por separado"
+    },
+    {
+      "consumer": "PDP",
+      "desktop": "pendiente",
+      "mobile": "verificada en alcance",
+      "evidence": [
+        "mobile-public.jpg"
+      ],
+      "scope": "Textos efectivos y ausencia de centinela interna/procedencia en HTML observado"
+    },
+    {
+      "consumer": "Guía del 70",
+      "desktop": "SQL verificado; CUA pendiente",
+      "mobile": "verificada en alcance",
+      "evidence": [
+        "mobile-70.jpg"
+      ],
+      "scope": "Enlace ficticio válido, textos y privacidad del HTML observado"
+    },
+    {
+      "consumer": "Alta/nuevo bloque, personalizar/restaurar y vacíos intencionales",
+      "desktop": "CUA pendiente",
+      "mobile": "CUA pendiente",
+      "automated": "Regresiones SQL/contratos verificadas según informe; no sustituye CUA de cada consumidor"
+    },
+    {
+      "consumer": "Próximas salidas, desglose logístico",
+      "desktop": "CUA pendiente",
+      "mobile": "CUA pendiente",
+      "automated": "Consulta autorizada y regresión SQL; no presentación visual completa"
+    },
+    {
+      "consumer": "Archivos/fallos demorados/contexto multinivel",
+      "desktop": "matriz ampliada pendiente",
+      "mobile": "matriz ampliada pendiente",
+      "automated": "Pipeline de fotos con Graph simulado; sin cargas reales"
+    }
+  ],
+  "independentPending": [
+    "lectores de pantalla hablados",
+    "dispositivos físicos",
+    "otros motores",
+    "zoom/forced-colors/320px",
+    "CI remota",
+    "infraestructura"
+  ],
+  "warning": "El estado verificado se limita al recorrido descrito; no acredita toda la familia ni accesibilidad global."
+}

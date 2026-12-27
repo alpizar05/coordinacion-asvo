@@ -1,3 +1,5 @@
+import {resolvePlaceInformation,writePlaceInformation,copyInformationFields} from './outing-place-information';
+import {resolveOutingPlace,storedPlaceGroup,writeOutingPlace} from './outing-place-association';
 import type {FieldErrors} from './form-result';
 import type {LegacyOutingResult} from './legacy-operation-result';
 import {outingIsOpen, outingTransition, outingTransitionError} from "./workflow-transitions";
@@ -40,8 +42,8 @@ export async function manageOutingRecord(tx:import("./registration").Transaction
       if(!reason)return {fieldErrors:{reason:'Indicá el motivo de la cancelación.'}};
       await applyOutingState(tx,id,user.subject,transition,reason,outing.title);
     } else if (action === 'datos' || action === 'informacion') {
-      const keys = action === 'datos' ? commonOutingFields.slice(0,3) : commonOutingFields.slice(3);
-      const [request] = await tx`select outing_defaults from requests where id=${outing.request_id} for update`;
+      const keys = action === 'datos' ? commonOutingFields.slice(0,3) : commonOutingFields.slice(3,5);
+      const [request] = await tx`select outing_defaults,place_id,place_snapshot,place_information from requests where id=${outing.request_id} for update`;
       const defaults = request.outing_defaults ?? outing;
       const personal = new Set(form.getAll('personal').map(String));
       const updates = Object.fromEntries(keys.map(item => [
@@ -63,11 +65,17 @@ export async function manageOutingRecord(tx:import("./registration").Transaction
         }
         if (unit !== 'Voluntariado General' && await outingUnitHasConflict(tx, [id], unit)) return {error:'El cambio de unidad afectaría inscripciones activas o pendientes.',issue:'unit-conflict'};
       }
-      const overrides = [
+      const overrides = [...new Set([
+        ...(action==='informacion'?outingLogisticsFields.map(f=>f.name):[]),
         ...outing.outing_overrides.filter((name: string) => !keys.some(item => item.name === name)),
         ...keys.filter(item => personal.has(item.name)).map(item => item.name),
-      ];
+      ])];
+      const place=action==='datos'?await resolveOutingPlace(tx,{actor:user.subject,context:{kind:'outing',id},form,current:storedPlaceGroup(outing),location:String(updates.location),inherit:!personal.has('location')?storedPlaceGroup({...request,location:defaults.location}):undefined}):null;
+      const info=await resolvePlaceInformation(tx,{form,actor:user.subject,context:{kind:'outing',id},anchorId:place?place.group.place_id:outing.place_id,before:outing.place_information,values:{...outing,...updates},allowed:new Set(Object.keys(updates))});
+      const effectiveInfo=copyInformationFields(info.information,request.place_information,keys.filter(f=>!personal.has(f.name)).map(f=>f.name));
       await tx`update outings set ${tx(updates)},outing_overrides=${overrides} where id=${id}`;
+      await writePlaceInformation(tx,'outing',id,outing.place_information,effectiveInfo,user.subject);
+      if(place)await writeOutingPlace(tx,'outing',id,storedPlaceGroup(outing),place.group,user.subject);
       await audit(tx,user.subject,'Actualizó excepciones del bloque',id);
     } else if (action === 'heredar-fotos') {
       const [request] = await tx`select outing_photos_initialized from requests where id=${outing.request_id} for update`;

@@ -1,0 +1,47 @@
+
+> coordinacion-asvo@1.0.0 test:places:outings
+> node tests/registry-import/run-local.mjs place-associations outing-editor outing-forms photo-uploads manual-series-contracts staff-forms schema-migrations
+
+PostgreSQL local/CI verificado: 18.7
+Integración: place-associations (base local desechable).
+{"suite":"place-associations","checks":29,"disposable":true,"providers":"blocked by runner"}
+OK: 1 grupos de integración; bases temporales retiradas, sin correos ni cargas reales.
+PostgreSQL local/CI verificado: 18.7
+Integración: outing-editor (base local desechable).
+OK: guardado conjunto, fechas/cierre simultáneos, motivo de cupos, concurrencia, permisos y fallo de foto sin cambios parciales.
+OK: 1 grupos de integración; bases temporales retiradas, sin correos ni cargas reales.
+PostgreSQL local/CI verificado: 18.7
+Integración: outing-forms (base local desechable).
+OK: errores conjuntos del editor, alcance explícito, edición directa/herencia, versiones obsoletas, borrador sin asistencia y finalización bloqueada. Rollback local; cero cargas o correos reales.
+OK: 1 grupos de integración; bases temporales retiradas, sin correos ni cargas reales.
+PostgreSQL local/CI verificado: 18.7
+Integración: photo-uploads (base local desechable).
+(node:77082) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[sharepoint][diagnostic] {"stage":"sharepoint-upload","status":500,"codes":[]}
+OK: Graph simulado sin bloqueos, autorización previa, revalidación, reintentos, tiempos de espera/cargas tardías, compensación durable, referencias compartidas/fencing, editor/herencia y creación por bloques. Cero proveedores reales.
+OK: 1 grupos de integración; bases temporales retiradas, sin correos ni cargas reales.
+PostgreSQL local/CI verificado: 18.7
+Integración: manual-series-contracts (base local desechable).
+(node:77099) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+OK: serie manual tipada, errores múltiples, permisos/selección actual, rollback y reintento, membresía sin repetidos, concurrencia y repetición histórica explícita; sin red ni correo.
+OK: 1 grupos de integración; bases temporales retiradas, sin correos ni cargas reales.
+PostgreSQL local/CI verificado: 18.7
+Integración: staff-forms (base local desechable).
+OK: errores múltiples, permisos, aprobación, decisiones, recuperación, versiones obsoletas, agrupación modificada y guardados; rollback local sin correo real.
+OK: dos decisiones simultáneas con la misma versión producen un guardado y un conflicto; una auditoría y una notificación demo.
+OK: 1 grupos de integración; bases temporales retiradas, sin correos ni cargas reales.
+PostgreSQL local/CI verificado: 18.7
+Integración: schema-migrations (base local desechable).
+OK: base vacía, estado/plan sin escrituras, registro/checksum/fecha y segunda ejecución.
+OK: adopción compatible, extensiones históricas, restricción validada y marcas/datos/cola/enlaces intactos.
+OK: migraciones de fotos/correo sobre baseline adoptada: contenido e historial intactos, intentos legados en revisión sin reenvío; segunda ejecución sin cambios.
+OK: adopción incompatible no escribe ni repara columnas/defaults/FK/índice/función/referencias.
+OK: checksum aplicado modificado detiene consulta y ejecución antes de escribir.
+OK: fallo intermedio revierte DDL/datos/marca de esa migración; reintento conserva pasos confirmados.
+OK: dos ejecutores simultáneos serializados; una aplicación y una marca por migración.
+OK: esquema de pruebas de importación usa el mismo ejecutor sin escribir en public.
+Bases y archivos temporales retirados; sin beta, mensajes ni proveedores reales.
+OK: 1 grupos de integración; bases temporales retiradas, sin correos ni cargas reales.
+Clúster desechable retirado; ninguna conexión a beta.

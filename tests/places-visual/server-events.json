@@ -1,0 +1,45 @@
+{
+  "scope": "Desde la segunda pasada CUA; no incluye los cuatro primeros commits",
+  "events": [
+    {
+      "operation": "update",
+      "mode": "general"
+    },
+    {
+      "operation": "update",
+      "mode": "real"
+    },
+    {
+      "operation": "update",
+      "mode": "real"
+    },
+    {
+      "operation": "move",
+      "mode": "real"
+    },
+    {
+      "operation": "status",
+      "mode": "real"
+    },
+    {
+      "operation": "create",
+      "mode": "real"
+    },
+    {
+      "operation": "update",
+      "mode": "real"
+    },
+    {
+      "operation": "move",
+      "mode": "real"
+    },
+    {
+      "operation": "status",
+      "mode": "real"
+    },
+    {
+      "operation": "status",
+      "mode": "real"
+    }
+  ]
+}

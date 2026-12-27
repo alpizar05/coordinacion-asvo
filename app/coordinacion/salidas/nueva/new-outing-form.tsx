@@ -1,5 +1,10 @@
 'use client';
+import {loadBoundPlacePhotos} from '../../place-photo-gallery';
 
+import {OutingPlaceInformation} from '../../outing-place-information';
+import {informationTargets} from '../../../../lib/place-information';
+import {OutingPlacePicker} from '../../outing-place-picker';
+import type {PlaceReference} from '../../../../lib/place-association';
 import { outingLogisticsFields } from '../../../../lib/outing-logistics';
 import { FlexibleDatesHelp } from '../../flexible-dates-help';
 
@@ -16,11 +21,12 @@ import {checkedFormResult,type FieldErrors} from '../../../../lib/form-result';
 import { OutingPeriods, type OutingPeriod } from '../../outing-periods';
 
 export type OutingTemplate = {
+  placeReference?:PlaceReference|null;placeSourceVersion?:string;
   id: string; request_id: string; title: string; location: string; unit: string;
   starts: string; ends: string; flexible: boolean; capacity: number; listed: boolean;
   requirements: string | null; logistics: string | null; transport_details: string; food_details: string; lodging_details: string; registration_deadline: string | null;
   organization: string | null; contact: string | null; area: string | null; activity: string | null; plan: string | null;
-  photos: { id: string; alt: string; credit?: string }[];
+  photos: { id: string; alt: string; credit?: string;place?:import('../../../../lib/place-photo-types').PlacePhotoSelection;previewSrc?:string }[];
 };
 
 type NewPhoto = { id: number; file: File; alt: string; credit: string };
@@ -52,6 +58,7 @@ export function NewOutingForm({ clone, gallery, templates, units }: {
   const [pending,setPending]=useState(false);
   const defaultUnit = units.includes('Voluntariado General') ? 'Voluntariado General' : units[0] ?? '';
   const [periods, setPeriods] = useState<OutingPeriod[]>([{ id: 1, start: '', end: '' }]);
+  const [locationText,setLocationText]=useState(clone?.location??'');
   const [title, setTitle] = useState(clone?.title ?? '');
   const [unit, setUnit] = useState(clone?.unit ?? defaultUnit);
   const [capacity, setCapacity] = useState(clone ? String(clone.capacity) : '');
@@ -64,6 +71,8 @@ export function NewOutingForm({ clone, gallery, templates, units }: {
   const [photos, setPhotos] = useState<OutingTemplate['photos']>(clone?.photos ?? []);
   const template = templates.find(row => row.request_id === selected);
 
+  const [informationValues,setInformationValues]=useState<Record<string,string>>({});
+  useEffect(()=>{setInformationValues(Object.fromEntries(informationTargets.map(k=>[k,template?.[k]??''])));},[selected]);
   const photoCount = photos.length + newPhotos.length;
   const hasPhotoSpace = photoCount < outingPhotoLimit;
   const selectedPhotos = [
@@ -81,8 +90,8 @@ export function NewOutingForm({ clone, gallery, templates, units }: {
     return()=>{window.removeEventListener('beforeunload',unload);document.removeEventListener('click',navigate,true);};
   },[dirty,pending]);
 
-  const reveal=(target:string)=>setSection(target.startsWith('new-')||target.startsWith('existing-')||target==='photos'?'photos':target==='dates'||target.startsWith('period-')||target==='capacity'?'dates':target==='registrationDeadline'||target==='visibility'?'publication':target==='plan'||outingLogisticsFields.some(f=>f.name===target)||['requirements','logistics'].includes(target)?'logistics':'general');
-  const feedback=useFormFeedback({form:formRef,dependencies:Object.fromEntries(periods.flatMap(p=>[[`period-${p.id}-starts`,[`period-${p.id}-ends`,'registrationDeadline']],[`period-${p.id}-ends`,[`period-${p.id}-starts`]]])),revealField:reveal,validate:data=>{newPhotos.forEach((photo,index)=>{data.set(`photo-${index}`,photo.file);data.set(`alt-${index}`,photo.alt);data.set(`credit-${index}`,photo.credit);data.set(`permission-${index}`,'on');});data.set('action','publicar');return mapErrors(validateNewOuting(data));}});
+  const reveal=(target:string)=>setSection(target.startsWith('new-')||target.startsWith('existing-')||target==='photos'?'photos':target==='dates'||target.startsWith('period-')||target==='capacity'?'dates':target==='registrationDeadline'||target==='visibility'?'publication':target==='plan'||outingLogisticsFields.some(f=>f.name===target)||['requirements','logistics','placeInformation'].includes(target)?'logistics':'general');
+  const feedback=useFormFeedback({form:formRef,dependencies:{placeModeControl:['placeMode','placeConfirm'],placeCandidate:['placeId','placeConfirm'],...Object.fromEntries(periods.flatMap(p=>[[`period-${p.id}-starts`,[`period-${p.id}-ends`,'registrationDeadline']],[`period-${p.id}-ends`,[`period-${p.id}-starts`]]]))},revealField:reveal,validate:data=>{newPhotos.forEach((photo,index)=>{data.set(`photo-${index}`,photo.file);data.set(`alt-${index}`,photo.alt);data.set(`credit-${index}`,photo.credit);data.set(`permission-${index}`,'on');});data.set('action','publicar');return mapErrors(validateNewOuting(data));}});
   useEffect(()=>{for(const name of Object.keys(feedback.fieldErrors))if(name==='photos'||name.startsWith('new-')||name.startsWith('existing-'))feedback.changed(name);},[photos,newPhotos]);
   const mapErrors=(errors:FieldErrors)=>Object.fromEntries(Object.entries(errors).map(([key,value])=>[key.replace(/^new-(\d+)(?=-|$)/,(_,index)=>`new-${newPhotos[Number(index)]?.id??index}`),value]));
   return <FormFeedbackProvider feedback={feedback}><form ref={formRef} className="outing-editor new-outing-editor" method="post" noValidate onChange={e=>{setDirty(true);const t=e.target;if(t instanceof HTMLInputElement||t instanceof HTMLSelectElement||t instanceof HTMLTextAreaElement)requestAnimationFrame(()=>feedback.changed(t.name));}} onSubmit={async event=>{
@@ -112,7 +121,7 @@ export function NewOutingForm({ clone, gallery, templates, units }: {
       setSelected(value);
       const source = templates.find(row => row.request_id === value);
       setPeriods([{ id: 1, start: source?.starts ?? '', end: source?.ends ?? '' }]);
-      setTitle(source?.title ?? '');
+      setTitle(source?.title ?? '');setLocationText(source?.location??'');
       setUnit(source?.unit ?? defaultUnit);
       setCapacity(source ? String(source.capacity) : '');
       setDeadline(source?.registration_deadline ?? '');
@@ -131,9 +140,10 @@ export function NewOutingForm({ clone, gallery, templates, units }: {
     </section>
     <div key={selected} className="new-outing-fields">
     <section className="new-outing-section" hidden={section!=='general'}>
-    <div className="grid"><div><label>Título<input name="title" value={title} onChange={event => setTitle(event.target.value)} required/></label></div><div><label>Estación o lugar<input name="location" defaultValue={template?.location} required/></label></div><label>Unidad<select name="unit" value={unit} onChange={event => setUnit(event.target.value)}>{units.map(unit => <option key={unit}>{unit}</option>)}</select></label></div>
+    <div className="grid"><div><label>Título<input name="title" value={title} onChange={event => setTitle(event.target.value)} required/></label></div><div><label>Estación o lugar<input name="location" value={locationText} onChange={e=>setLocationText(e.target.value)} required/></label></div><label>Unidad<select name="unit" value={unit} onChange={event => setUnit(event.target.value)}>{units.map(unit => <option key={unit}>{unit}</option>)}</select></label></div>
     </section>
     <section className="new-outing-section" hidden={section!=='general'} aria-labelledby="support-request-title">
+    <OutingPlacePicker key={selected} context={{kind:'create',unit}} initial={template?.placeReference} sourceVersion={template?.placeSourceVersion} location={locationText} onLocation={value=>{setLocationText(value);setDirty(true);}}/>
     <h2 id="support-request-title">Solicitud de apoyo</h2>
     {template && <p>Los datos del pedido se muestran como referencia. Los datos de la salida se pueden editar.</p>}
     <div className="grid"><label>Organización solicitante<input name="organization" defaultValue={template?.organization ?? ""} readOnly={!!template}/></label><label>Contacto solicitante<input name="contact" defaultValue={template?.contact ?? ""} readOnly={!!template}/></label><label>Área silvestre protegida<input name="area" defaultValue={template?.area ?? ""} readOnly={!!template}/></label><label>Tipo de actividad<input name="activity" defaultValue={template?.activity ?? ""} readOnly={!!template}/></label></div>
@@ -149,10 +159,11 @@ export function NewOutingForm({ clone, gallery, templates, units }: {
     <section className="new-outing-section" hidden={section!=='logistics'}>
     <h2>Participación y logística</h2>
     <label>Plan de trabajo<textarea name="plan" defaultValue={template?.plan ?? ""} readOnly={!!template}/></label>
-    <label>Requisitos públicos<textarea name="requirements" defaultValue={template?.requirements ?? ""}/></label><label>Logística pública<textarea name="logistics" defaultValue={template?.logistics ?? ""} placeholder="Otras indicaciones: instalaciones, herramientas y aspectos adicionales"/></label>
+    <label>Requisitos públicos<textarea name="requirements" value={informationValues.requirements??template?.requirements??''} onChange={e=>setInformationValues(v=>({...v,requirements:e.target.value}))}/></label><label>Logística pública<textarea name="logistics" value={informationValues.logistics??template?.logistics??''} onChange={e=>setInformationValues(v=>({...v,logistics:e.target.value}))} placeholder="Otras indicaciones: instalaciones, herramientas y aspectos adicionales"/></label>
     <h3>Logística del bloque</h3><p className="muted">Información pública para preparar la participación. Cada bloque puede tener sus propias condiciones.</p>
 
-    {outingLogisticsFields.map(item => <label key={item.name}>{item.label}<textarea name={item.name} maxLength={5000} defaultValue={template?.[item.name] ?? ''} placeholder={item.placeholder} /></label>)}
+    {outingLogisticsFields.map(item => <label key={item.name}>{item.label}<textarea name={item.name} maxLength={5000} value={informationValues[item.name]??template?.[item.name]??''} onChange={e=>setInformationValues(v=>({...v,[item.name]:e.target.value}))} placeholder={item.placeholder} /></label>)}
+    <OutingPlaceInformation key={selected} context={{kind:'create',unit}} initialPlaceId={template?.placeReference?.id} disabled={pending} onApply={(name,value)=>{setInformationValues(v=>({...v,[name]:value}));setDirty(true);requestAnimationFrame(()=>feedback.changed(name));}}/>
     </section>
     <section className="new-outing-section" hidden={section!=='photos'}>
     <h2>Fotos</h2>
@@ -172,14 +183,15 @@ export function NewOutingForm({ clone, gallery, templates, units }: {
               : <>
                 <input type="hidden" name="copyPhoto" value={photo.id} />
                 <input type="hidden" name={`copyAlt-${photo.id}`} value={photo.alt} />
+                {item.kind==='existing'&&item.photo.place&&<input type="hidden" name={`copyPlace-${photo.id}`} value={JSON.stringify(item.photo.place)}/>}
                 {photo.credit !== undefined && <input type="hidden" name={`copyCredit-${photo.id}`} value={photo.credit} />}
-                <img src={`/api/fotos/${photo.id}?v=tarjeta`} alt={photo.alt} />
+                <img src={item.kind==='existing'&&item.photo.previewSrc||`/api/fotos/${photo.id}?v=tarjeta`} alt={photo.alt} />
               </>}
             <div>
 
               {isCover && <span className="outing-photo-cover">Portada</span>}
               <strong>{photo.alt || (item.kind === 'new' ? item.photo.file.name : '')}</strong>
-              <PhotoDialog operation="prepare" feedbackLabel={`Foto ${selectedPhotos.indexOf(item)+1}${item.kind==='new'?` · ${item.photo.file.name}`:''}`} feedbackFields={item.kind==='new'?`new-${photo.id} new-${photo.id}-photo new-${photo.id}-alt new-${photo.id}-credit new-${photo.id}-permission`:`existing-${photo.id} existing-${photo.id}-alt existing-${photo.id}-credit`} initial={item.kind === 'new'
+              <PhotoDialog initialPreviewSrc={item.kind==='existing'?item.photo.previewSrc:undefined} operation="prepare" feedbackLabel={`Foto ${selectedPhotos.indexOf(item)+1}${item.kind==='new'?` · ${item.photo.file.name}`:''}`} feedbackFields={item.kind==='new'?`new-${photo.id} new-${photo.id}-photo new-${photo.id}-alt new-${photo.id}-credit new-${photo.id}-permission`:`existing-${photo.id} existing-${photo.id}-alt existing-${photo.id}-credit`} initial={item.kind === 'new'
                 ? { kind: 'upload', file: item.photo.file, alt: item.photo.alt, credit: item.photo.credit }
                 : { kind: 'edit', id: item.photo.id, alt: item.photo.alt, credit: item.photo.credit || '' }}
                 onSave={choice => {
@@ -199,12 +211,12 @@ export function NewOutingForm({ clone, gallery, templates, units }: {
           </li>;
         })}
       </ul>}
-      <PhotoDialog operation="prepare" feedbackFields="photos" feedbackLabel="Fotos de la convocatoria" gallery={gallery} selected={photos.map(photo => photo.id)} disabled={!hasPhotoSpace || pending}
+      <PhotoDialog operation="prepare" feedbackFields="photos" feedbackLabel="Fotos de la convocatoria" loadPlaceGallery={()=>loadBoundPlacePhotos(formRef.current,{kind:'create',unit},template?.placeReference?.id)} gallery={gallery} selected={photos.map(photo => photo.id)} disabled={!hasPhotoSpace || pending}
         maxUploadBytes={outingPhotoBatchMaxBytes - newPhotos.reduce((sum,photo) => sum + photo.file.size,0)}
         onSave={choice => {
           if (!hasPhotoSpace) return {error:'La convocatoria admite hasta seis fotos.'};
           if (choice.kind === 'upload') setNewPhotos(current => [...current, { id: nextPhotoId.current++, file: choice.file, alt: choice.alt, credit: choice.credit }]);
-          else if (choice.kind === 'gallery') setPhotos(current => [...current, { id: choice.id, alt: choice.alt, credit: choice.credit }]);
+          else if (choice.kind === 'gallery') setPhotos(current => [...current, { id: choice.id, alt: choice.alt, credit: choice.credit,place:choice.place,previewSrc:choice.place?`/api/lugares/fotos/${choice.id}?${new URLSearchParams({anchor:choice.place.anchorId,kind:'create',unit,v:'tarjeta'})}`:undefined }]);
           else return {error:'Elegí una foto para agregar.'};
           return {prepared:true};
         }} />

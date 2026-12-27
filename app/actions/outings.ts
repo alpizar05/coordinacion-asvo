@@ -1,4 +1,6 @@
 'use server';
+import {PhotoMutationError} from '../../lib/photo-result';
+import {PlaceAssociationError} from '../../lib/outing-place-association';
 import {dispatchRegistrationUpdates} from "../../lib/registration-workflow";
 import {splitStaffGroup} from "../../lib/staff-group";
 import {type FormResult} from "../../lib/form-result";
@@ -19,6 +21,7 @@ export async function createOuting(form: FormData): Promise<FormResult & {target
     const user=await staff();if(!user)throw Error('Acceso denegado.');
     return { saved:true,destination: await createStaffOuting(sql,user,form) };
   } catch (error) {
+    if(error instanceof PhotoMutationError)return {error:error.message,fieldErrors:error.fieldErrors};if(error instanceof PlaceAssociationError)return error.feedback;
     if(error instanceof PhotoUploadError)return error.kind==='provider'?{error:error.message}:{fieldErrors:error.fieldErrors};
     if (error instanceof OutingCreationError) return error.fieldErrors?{fieldErrors:error.fieldErrors}:{error:error.target?undefined:error.message,fieldErrors:error.target?{[error.target]:error.message}:undefined,target:error.target};
     logSafeFailure('outings.create',error);

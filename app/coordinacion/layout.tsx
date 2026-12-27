@@ -20,7 +20,7 @@ export default async function CoordinationLayout({ children }: { children: React
       <p className="coordination-nav-label">Coordinación</p>
       <form className={operates || admin ? "coordination-logout-desktop" : undefined} data-navigation-session-end action={logout}><button type="submit">Cerrar sesión</button></form>
     </header>}
-    {(operates || admin) && <CoordinationNav showAdministration={admin} showOperations={operates} showVolunteers={general || admin} showDemoInbox={demo && general} />}
+    {(operates || admin) && <CoordinationNav showPlaces={general} showAdministration={admin} showOperations={operates} showVolunteers={general || admin} showDemoInbox={demo && general} />}
     <NavigationContextProvider key={user?.subject ?? 'anonymous'} subject={user?.subject ?? 'anonymous'}>{children}</NavigationContextProvider>
   </div></ConfirmationProvider>;
 }

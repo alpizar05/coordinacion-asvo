@@ -12,7 +12,7 @@ export async function coordinationSummary(general: boolean, scopes: string[], un
     from registrations r join outings o on o.id=r.outing_id left join volunteers v on v.id=r.volunteer_id
     where ${allowed} and r.status='revisión' and o.status in ('abierta','confirmada')
     order by (o.starts<=${registrationToday}+1) desc,r.received_at,r.id limit 100`;
-  const upcoming = await sql`select o.id,o.title,o.unit,o.starts::text,o.ends::text,o.capacity,
+  const upcoming = await sql`select o.id,o.title,o.unit,o.starts::text,o.ends::text,o.capacity,o.transport_details,o.food_details,o.lodging_details,
     (o.starts-${registrationToday})::int as days_to_start,
     count(r.id) filter(where r.status in ('revisión','confirmada'))::int as occupied,
     count(r.id) filter(where r.status='espera')::int as waiting,

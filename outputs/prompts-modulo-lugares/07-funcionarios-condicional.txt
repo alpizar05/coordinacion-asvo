@@ -1,0 +1,28 @@
+Asociación de funcionarios — etapa condicionada
+
+Trabajá en ASVO exclusivamente sobre la etapa indicada. Antes de modificar, leé AGENTS.md, README, TODO y la documentación de las etapas de Lugares que ya estén implementadas. Contrastá documentación, código, pruebas y diff local; preservá los cambios previos. No des por implementado algo porque esté en un prompt ni repitas trabajo ya resuelto. Para cambios de Next.js, consultá las guías pertinentes de la versión instalada.
+
+Restricciones comunes:
+- Solo código, pruebas y documentación locales. No publicar, desplegar, subir a GitHub, activar workflows, instalar servicios ni modificar proveedores/permisos reales.
+- La migración histórica de datos permanece PAUSADA. No retomarla, leer o transformar su lote para poblar Lugares, ejecutar sus comandos, importar datos reales ni modificar su código o marcas. Este módulo no resuelve ni sustituye su literal de unidad pendiente.
+- Activar scripts/local-env.zsh y verificar los runtimes fijados antes de las comprobaciones. Si hacen falta escrituras, usar únicamente PostgreSQL local desechable, validando host, puerto y base autorizados antes de conectar; nunca la base local persistente de trabajo ni Neon/beta. No cargar .env.production.local ni credenciales reales. Las migraciones de esquema nuevas solo se ejecutan en esas bases desechables.
+- Fixtures exclusivamente ficticios de pruebas. Graph, correo y cargas simulados, sin llamadas externas reales. No enviar notificaciones ni ejecutar limpieza real de fotografías. Retirar fixtures de ejecución sin borrar evidencia reproducible.
+- Conservar permisos actuales, unidades, reglas de cupos/espera, estados, auditoría, notificaciones, informes del 70, herencia de series, formularios y contexto de navegación. Un lugar geográfico no es una unidad de coordinación; no usar su jerarquía para conceder acceso.
+- Reutilizar FormResult, checkedFormResult y los componentes vigentes de errores, foco y confirmación. Mantener datos/archivos tras errores; los conflictos generales no son errores artificiales de campo y la franja temporal es solo para éxito confirmado.
+- Acciones de servidor pequeñas, políticas compartidas, autorización y validación en ejecución en cada operación; concurrencia y auditoría dentro de la transacción. No crear framework genérico, otro sistema de componentes, bus de eventos o refactorización transversal.
+- Ejecutar tipos, lint/formato y pruebas apropiadas si cambia código; compilación aislada sin proveedores cuando corresponda. Separar unitarias, integración local, simulación UI, persistencia confirmada y CUA. No afirmar verificación visual o accesibilidad integral si no se ejecutó. Si CUA no está disponible, documentar el bloqueo sin inventar evidencia.
+- Al finalizar cada etapa, actualizar README, TODO y su informe en docs/modulo-lugares, indicando qué se implementó, qué se verificó, qué falta y cómo retomar. No completar el módulo entero ni los controles pendientes a partir de una etapa parcial. No modificar AGENTS.md ni reglas de Codex.
+
+Revisá e implementá la asociación de funcionarios/contactos a Lugares solo si existe una base de contactos adecuada y verificada. No implementar por este prompt el módulo completo de funcionarios ni un catálogo duplicado dentro de Lugares.
+
+1. Comprobar primero si el módulo de contactos del TODO ya existe. Si no existe, entregar docs/modulo-lugares/dependencia-funcionarios.md con el contrato propuesto, campos, permisos, criterios de aceptación y dependencia; mantener esta funcionalidad pendiente. No crear botones aparentemente operativos, mocks de producción o relaciones sin integridad para fingirla terminada. Continuar con la auditoría final de lo que sí esté implementado.
+2. Si existe, reutilizar sus identificadores/políticas. Un contacto puede asociarse a varios lugares y un lugar a varios contactos; registrar función, institución cuando corresponda, principal/alternativo, vigencia y fuente/verificación sin inventar fechas o autorizaciones.
+3. Coordinación general puede gestionar la asociación por el permiso de Lugares. Eso no concede permiso para corregir la ficha maestra del contacto si su módulo exige otro rol. Validar ambas operaciones por separado en servidor.
+4. Mostrar contactos propios y del superior diferenciados; no heredar ni publicar automáticamente datos personales por la jerarquía. Permitir seleccionar explícitamente quién atenderá una salida.
+5. Al usar un contacto en una convocatoria/salida, preservar el contacto efectivo y los datos mínimos autorizados/versionados de esa ocasión. Cambios posteriores de funcionario, institución, lugar o teléfono no reescriben informes/salidas previas. Mantener contacto de texto de registros anteriores sin autoasociaciones por nombre.
+6. Distinguir datos internos de los compartibles con participantes/público; no deducir autorización de difusión por tener un correo institucional. No enviar mensajes de invitación, notificación o verificación como efecto de asociar.
+7. No aplicar retención/borrado automático. Desactivar asociaciones conserva historia; revalidar versiones, vigencia y recursos al guardar y auditar cambios atómicamente.
+
+Si la implementación es posible, probar relaciones múltiples, contacto alternativo, cambios de vigencia, snapshots, versiones obsoletas, permisos insuficientes, acceso directo y ausencia de exposición pública. Graph/correo simulados; persistencia solo en base local desechable. Verificar UI real, errores, foco y navegación donde haya cambios.
+
+Entregar evidencia en docs/modulo-lugares/funcionarios-asociados.md o el informe de dependencia, según corresponda. No marcar completa una asociación que solo tenga diseño.

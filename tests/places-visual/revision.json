@@ -1,0 +1,21 @@
+{
+  "baseCommit": "f8ab3ed9a6df378d5e369626a8858634847de2a8",
+  "localDiff": true,
+  "date": "2026-12-27T07:49:51.998863+00:00",
+  "sha256": {
+    "app/coordinacion/lugares/filters.tsx": "74b3daca08b7a037d1e37f6cdb5df25f2b5270ce41af52828ce45a934d41871f",
+    "app/coordinacion/lugares/place-forms.tsx": "2885d6eb21a15a7fa76ae6ff6f2f86f512513dfd82fe0e2183ac27ae1e4d8d91",
+    "app/coordinacion/lugares/page.tsx": "4d464171c54689d667772910d5366556d036b8849c76f4092e4a35a0fb0c5d04",
+    "app/coordinacion/lugares/[id]/page.tsx": "184208d474040da42f244674f789151905fc077bb434ff6b21a7c64a9a3b2938",
+    "app/coordinacion/lugares/places.css": "f084c6bd8a50fb66748dc1dd0f82021f6a432c9d06a82667acce03c04c202a93",
+    "app/actions/places.ts": "7e8cf418130368d6e24b51b9b5a61e4fa7be839ef04fb9fab0b0b4dffcae6c6a",
+    "lib/place-presentation.ts": "3753969c0cf0164c7dd17b889b89fe51fd39b2fe21ae9f5ae1301602763b54f8",
+    "lib/place-validation.ts": "354e6ed03bab890a20be601b419a20c1c029309faa06b56021b4f58ad6f1896b",
+    "lib/navigation-context.ts": "0ed79313ccc23a810f69d4904f548a56f550567498d0d0b57dd4a6e2ff0a5c1f"
+  },
+  "lateNonvisualChanges": [
+    "El guardado de alta usa uuid compartido en vez de regex aproximada; se verifica con tipos/build, sin ampliar afirmaciones CUA.",
+    "Catch de consultas tard\u00edas respeta generaci\u00f3n de cierre; error de red durante ese cierre contin\u00faa pendiente CUA.",
+    "Plural del contador corregido: 1 lugar. Captura mobile-filtered conserva el texto previo; la interacci\u00f3n de filtros no cambi\u00f3."
+  ]
+}

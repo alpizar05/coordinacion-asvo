@@ -1,0 +1,244 @@
+{
+  "method": "SQL real con destino y versión comprobados",
+  "version": "18.7",
+  "counts": {
+    "requests": 2,
+    "outings": 4,
+    "manual_collections": 0,
+    "photos": 4,
+    "mail": 0,
+    "demo_mail": 0
+  },
+  "outings": [
+    {
+      "id": "33333333-3333-4333-8333-000000000011",
+      "request_id": "33333333-3333-4333-8333-000000000010",
+      "title": "Convocatoria ficticia base",
+      "location": "Entrada principal ficticia",
+      "unit": "Voluntariado General",
+      "capacity": 5,
+      "outing_overrides": [
+        "title",
+        "location",
+        "unit",
+        "requirements",
+        "logistics"
+      ],
+      "place_id": "22222222-2222-4222-8222-000000000002",
+      "place_snapshot": {
+        "name": "Parque ficticio Verde",
+        "path": [
+          {
+            "id": "22222222-2222-4222-8222-000000000001",
+            "name": "Área ficticia del Norte",
+            "version": "1"
+          },
+          {
+            "id": "22222222-2222-4222-8222-000000000002",
+            "name": "Parque ficticio Verde",
+            "version": "1"
+          }
+        ],
+        "actor": "local-coordination",
+        "label": "Entrada principal ficticia",
+        "fields": {
+          "location": {
+            "value": "Entrada principal ficticia",
+            "sourceId": "22222222-2222-4222-8222-000000000002",
+            "sourceVersion": "1"
+          }
+        },
+        "format": 1,
+        "placeId": "22222222-2222-4222-8222-000000000002",
+        "version": "1",
+        "labelSource": "custom",
+        "incorporatedAt": "2026-12-27T12:12:40.774Z"
+      }
+    },
+    {
+      "id": "33333333-3333-4333-8333-000000000021",
+      "request_id": "33333333-3333-4333-8333-000000000020",
+      "title": "Serie ficticia",
+      "location": "Área ficticia del Norte",
+      "unit": "Voluntariado General",
+      "capacity": 5,
+      "outing_overrides": [
+        "location"
+      ],
+      "place_id": "22222222-2222-4222-8222-000000000001",
+      "place_snapshot": {
+        "name": "Área ficticia del Norte",
+        "path": [
+          {
+            "id": "22222222-2222-4222-8222-000000000001",
+            "name": "Área ficticia del Norte",
+            "version": "1"
+          }
+        ],
+        "actor": "local-coordination",
+        "label": "Área ficticia del Norte",
+        "fields": {
+          "location": {
+            "value": "Área ficticia del Norte",
+            "sourceId": "22222222-2222-4222-8222-000000000001",
+            "sourceVersion": "1"
+          }
+        },
+        "format": 1,
+        "placeId": "22222222-2222-4222-8222-000000000001",
+        "version": "1",
+        "labelSource": "catalogue",
+        "incorporatedAt": "2026-12-27T12:22:52.161Z"
+      }
+    },
+    {
+      "id": "33333333-3333-4333-8333-000000000022",
+      "request_id": "33333333-3333-4333-8333-000000000020",
+      "title": "Serie ficticia",
+      "location": "Sector ficticio Río",
+      "unit": "Voluntariado General",
+      "capacity": 5,
+      "outing_overrides": [],
+      "place_id": "22222222-2222-4222-8222-000000000003",
+      "place_snapshot": {
+        "name": "Sector ficticio Río",
+        "path": [
+          {
+            "id": "22222222-2222-4222-8222-000000000001",
+            "name": "Área ficticia del Norte",
+            "version": "1"
+          },
+          {
+            "id": "22222222-2222-4222-8222-000000000002",
+            "name": "Parque ficticio Verde",
+            "version": "1"
+          },
+          {
+            "id": "22222222-2222-4222-8222-000000000003",
+            "name": "Sector ficticio Río",
+            "version": "1"
+          }
+        ],
+        "actor": "local-coordination",
+        "label": "Sector ficticio Río",
+        "fields": {
+          "location": {
+            "value": "Sector ficticio Río",
+            "sourceId": "22222222-2222-4222-8222-000000000003",
+            "sourceVersion": "1"
+          }
+        },
+        "format": 1,
+        "placeId": "22222222-2222-4222-8222-000000000003",
+        "version": "1",
+        "labelSource": "catalogue",
+        "incorporatedAt": "2026-12-27T12:13:23.341Z"
+      }
+    },
+    {
+      "id": "fa7073de-7293-4619-9252-b319c0fb70d2",
+      "request_id": "33333333-3333-4333-8333-000000000020",
+      "title": "Serie ficticia",
+      "location": "Sector ficticio Río",
+      "unit": "Voluntariado General",
+      "capacity": 5,
+      "outing_overrides": [],
+      "place_id": "22222222-2222-4222-8222-000000000003",
+      "place_snapshot": {
+        "name": "Sector ficticio Río",
+        "path": [
+          {
+            "id": "22222222-2222-4222-8222-000000000001",
+            "name": "Área ficticia del Norte",
+            "version": "1"
+          },
+          {
+            "id": "22222222-2222-4222-8222-000000000002",
+            "name": "Parque ficticio Verde",
+            "version": "1"
+          },
+          {
+            "id": "22222222-2222-4222-8222-000000000003",
+            "name": "Sector ficticio Río",
+            "version": "1"
+          }
+        ],
+        "actor": "local-coordination",
+        "label": "Sector ficticio Río",
+        "fields": {
+          "location": {
+            "value": "Sector ficticio Río",
+            "sourceId": "22222222-2222-4222-8222-000000000003",
+            "sourceVersion": "1"
+          }
+        },
+        "format": 1,
+        "placeId": "22222222-2222-4222-8222-000000000003",
+        "version": "1",
+        "labelSource": "catalogue",
+        "incorporatedAt": "2026-12-27T12:13:23.341Z"
+      }
+    }
+  ],
+  "requests": [
+    {
+      "id": "33333333-3333-4333-8333-000000000010",
+      "outing_defaults": {
+        "unit": "Voluntariado General",
+        "title": "Convocatoria ficticia base",
+        "location": "Lugar textual ficticio",
+        "logistics": "",
+        "requirements": ""
+      },
+      "place_id": null,
+      "place_snapshot": null
+    },
+    {
+      "id": "33333333-3333-4333-8333-000000000020",
+      "outing_defaults": {
+        "unit": "Voluntariado General",
+        "title": "Serie ficticia",
+        "location": "Sector ficticio Río",
+        "logistics": "",
+        "requirements": ""
+      },
+      "place_id": "22222222-2222-4222-8222-000000000003",
+      "place_snapshot": {
+        "name": "Sector ficticio Río",
+        "path": [
+          {
+            "id": "22222222-2222-4222-8222-000000000001",
+            "name": "Área ficticia del Norte",
+            "version": "1"
+          },
+          {
+            "id": "22222222-2222-4222-8222-000000000002",
+            "name": "Parque ficticio Verde",
+            "version": "1"
+          },
+          {
+            "id": "22222222-2222-4222-8222-000000000003",
+            "name": "Sector ficticio Río",
+            "version": "1"
+          }
+        ],
+        "actor": "local-coordination",
+        "label": "Sector ficticio Río",
+        "fields": {
+          "location": {
+            "value": "Sector ficticio Río",
+            "sourceId": "22222222-2222-4222-8222-000000000003",
+            "sourceVersion": "1"
+          }
+        },
+        "format": 1,
+        "placeId": "22222222-2222-4222-8222-000000000003",
+        "version": "1",
+        "labelSource": "catalogue",
+        "incorporatedAt": "2026-12-27T12:13:23.341Z"
+      }
+    }
+  ],
+  "catalogueRenamed": true,
+  "snapshotsAndTextsUnchanged": true
+}

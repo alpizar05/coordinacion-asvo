@@ -1,0 +1,77 @@
+{
+  "at": "2026-12-27T15:05:09.723818+00:00",
+  "scope": "Auditoría local de Lugares, etapas 1–6; etapa 7 bloqueada por dependencia maestra",
+  "runtime": {
+    "node": "26.13.1",
+    "npm": "11.7.0",
+    "postgresql": "18.7"
+  },
+  "checks": {
+    "types": "passed",
+    "lint": "passed: 1007 archivos",
+    "format": "passed: alcance configurado Prettier",
+    "unit": "151 passed",
+    "contracts": "15 server-only, 17 servicios, 83 entrypoints / 27 archivos",
+    "integration": {
+      "passedGroups": 15,
+      "placeSpecificChecks": {
+        "places": 51,
+        "place-associations": 30,
+        "place-information": 34,
+        "place-photos": 35
+      },
+      "groups": [
+        "places",
+        "place-associations",
+        "place-information",
+        "place-photos",
+        "photo-uploads",
+        "outing-editor",
+        "outing-forms",
+        "manual-series-contracts",
+        "legacy-operation-contracts",
+        "authorization",
+        "schema-migrations",
+        "summary",
+        "brief-contracts",
+        "registration-decision-contracts",
+        "workflow-transitions"
+      ]
+    },
+    "isolatedBuild": "passed; Next/Webpack + HTTP/security + server-only rejection",
+    "secretlint": "passed; solo 11 módulos/acciones seleccionados, no revisión global de historial ni lotes"
+  },
+  "cua": {
+    "desktop": "1366x900",
+    "mobile": "390x844",
+    "method": "Consumidores reales; PostgreSQL temporal; PhotoStore simulado con demora/primer error",
+    "newEvidence": [
+      "Error Nombre, resumen y aria-invalid/describedby, foco al campo; corrección",
+      "Escape/discard y retorno a Editar lugar",
+      "Carga móvil doble clic/pending, cierre/pestañas deshabilitados, archivo/metadatos retenidos",
+      "Error proveedor general móvil/desktop; reintento desktop confirmado y retorno a Agregar foto",
+      "Catálogo tabla desktop/filtro, ficha y regreso móvil a fila con filtro; Atrás conserva procedencia",
+      "390px scrollWidth=390 en catálogo observado"
+    ],
+    "persistence": "persistence.json",
+    "notClaimed": [
+      "matriz CUA completa",
+      "lector hablado",
+      "dispositivos físicos",
+      "otros motores",
+      "zoom/forced-colors",
+      "infraestructura real"
+    ]
+  },
+  "functionalCodeChangedThisStage": false,
+  "historicalMigration": "PAUSADA",
+  "providersReal": false,
+  "published": false,
+  "cleanup": {
+    "activeFixtureFileAbsent": true,
+    "cuaTemporaryDirectoryAbsent": true,
+    "fixtureLogConfirmed": true,
+    "integrationLogConfirmed": true,
+    "buildLogConfirmed": true
+  }
+}

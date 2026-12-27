@@ -1,0 +1,23 @@
+{
+  "recordedAt": "2026-12-27T13:29:38.031485+00:00",
+  "baseCommit": "f8ab3ed9a6df378d5e369626a8858634847de2a8",
+  "workingTree": true,
+  "sha256": {
+    "lib/place-information.ts": "b479713532926a7def586895a78f8217aa9a4e6a1aa2ff3f7306dd9bd3966e87",
+    "lib/outing-place-information.ts": "3cadba9f57e25b45f9774193b82eeab3fd581e0ecb4c9a8347bbc11e8f07dced",
+    "lib/collection-fields.ts": "d7ef0e721c27e32b7fdfd561cd491550af61f71ff41e37b277a69df3942477bb",
+    "lib/outing-creation.ts": "429a4a275a20cbec4e430e7d12cc30d21646ca75065beb7178efd63005f82feb",
+    "lib/outing-editor.ts": "0d8bfcdbf5113612e891544e49b8b530e32a93fe73f0a7ffd149c61edc1facd2",
+    "lib/outing-series.ts": "8ed1213c3730bea759a7af2d3e27449c0f26978a6696e1a9ff230f66e57c84d5",
+    "lib/staff-outing-management.ts": "7222b9c02a533e10645c4f458ab6cc3fa8a48dfdce24a268a8390e9e1abe4574",
+    "app/coordinacion/outing-place-information.tsx": "cab71a80f4a14bccd28ec2a53c34663e37683b24c9af75289fb1057d74a198ff",
+    "app/coordinacion/colecciones/automaticas/[id]/common-information.tsx": "e67055342621f63b39df3593853453f7d1da92f8c723b400456405da8dd5cd99",
+    "app/coordinacion/salidas/[id]/outing-editor.tsx": "ac02d3f048d2b1943c240c5c25c4ab22c9f40bedbfc95bb80d6ec8178d727f39",
+    "app/coordinacion/salidas/nueva/new-outing-form.tsx": "9b38c27b225e50e0588f2ed80e22d5882319bd9f3a4725f05994de0ff38fbe54",
+    "migrations/0008_place_information.sql": "4c3a43e1c2d508b8d1cb7c75c4d0a405436fea9edf544a4a033748da0cf3852c",
+    "scripts/test-place-information.mjs": "0c6bf7872e2f978bdb5dd183d0f8125bd24187f34bc1ce91236ff2e0d8bc1d0a",
+    "tests/unit/place-information.test.mjs": "dc5b2578ce4a78289d4da02142663344e497455ca406a0d9b474afbf72377212",
+    "tests/places-logistics-visual/persistence.json": "ece30723a4f29563777e656c76efd68f35ac5db802a0a7174be564b4114e734c"
+  },
+  "cuaLimits": "CUA sobre consumidores reales y commits, seguida de correcciones server de errores múltiples/desvinculación y requests sin defaults verificadas por SQL/tipos/build. No se repitió toda CUA para esos casos adicionales."
+}

@@ -1,5 +1,6 @@
+import {parsePlacePhotoSelection,type PlacePhotoSelection} from './place-photo-types';
 import type {FieldErrors} from './form-result';
-export type EditorPhoto={key:string;kind:'existing'|'gallery'|'upload';id?:string;permission?:boolean;alt:string;credit:string};
+export type EditorPhoto={key:string;kind:'existing'|'gallery'|'upload';id?:string;permission?:boolean;place?:PlacePhotoSelection;alt:string;credit:string};
 /** Decode structure before any property access, coercion, upload or SQL operation. */
 export function parsePhotoMetadata(raw:unknown):{photos:EditorPhoto[];fieldErrors:FieldErrors}{
  const errors:FieldErrors={},photos:EditorPhoto[]=[],keys=new Set(),ids=new Set();
@@ -17,7 +18,8 @@ export function parsePhotoMetadata(raw:unknown):{photos:EditorPhoto[];fieldError
    if(p.permission!==true)errors[`${key}-permission`]='Confirmá la autorización para publicar esta foto.';
   }else if(typeof p.id!=='string'||! /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(p.id)||ids.has(p.id))errors[`${key}-photoId`]='Seleccioná una foto válida sin repetir.';
   else ids.add(p.id);
-  photos.push(p as EditorPhoto);
+  const place=p.place===undefined?undefined:parsePlacePhotoSelection(p.place);if(p.place!==undefined&&(!place||p.kind!=='gallery'))errors[`${key}-photoId`]='Revisá el origen de la foto del lugar.';
+  photos.push({key,kind:p.kind==='upload'?'upload':p.kind==='gallery'?'gallery':'existing',id:typeof p.id==='string'?p.id:undefined,alt:typeof p.alt==='string'?p.alt:'',credit:typeof p.credit==='string'?p.credit:'',permission:p.permission===true,place:place||undefined});
  }
  return {photos,fieldErrors:errors};
 }

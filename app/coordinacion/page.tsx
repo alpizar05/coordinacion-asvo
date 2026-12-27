@@ -1,3 +1,4 @@
+import {outingLogisticsMessage} from '../../lib/outing-logistics';
 import {randomUUID} from 'node:crypto';
 import {ContextDetailLink,ContextReturnLink,NavigationResults} from './navigation-context';
 import { ReportReminder } from './report-reminder';
@@ -93,6 +94,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ u
           <p>{displayDate(row.starts)} al {displayDate(row.ends)} · {row.unit}</p>
           <p>{row.occupied}/{row.capacity} inscripciones{row.waiting ? ` · ${row.waiting} en espera` : ''}</p>
           <p><strong>70:</strong> {row.leads || 'Sin asignar'}</p><p className="muted">{row.drivers ? `${row.drivers} ${row.drivers === 1 ? 'persona confirmada tiene' : 'personas confirmadas tienen'} transporte propio` : 'Sin transporte propio indicado por personas confirmadas'}</p>
+          {outingLogisticsMessage(row)&&<details><summary>Condiciones de la salida</summary><p className="copy">{outingLogisticsMessage(row)}</p></details>}
           <ContextDetailLink anchor={`summary-upcoming-${row.id}`} href={`/coordinacion/salidas/${row.id}?pestana=logistica`}>Ver logística</ContextDetailLink>
         </div></li>)}</ul>
         {!upcoming.length && <p>No hay salidas próximas para esta selección.</p>}

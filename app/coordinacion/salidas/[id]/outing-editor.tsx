@@ -1,4 +1,9 @@
 'use client';
+import {loadBoundPlacePhotos} from '../../place-photo-gallery';
+import {OutingPlaceInformation} from '../../outing-place-information';
+import {hasCommonField} from '../../../../lib/collection-fields';
+import {OutingPlacePicker,PlaceReferenceSummary} from '../../outing-place-picker';
+import type {PlaceReference} from '../../../../lib/place-association';
 import {checkedFormResult} from '../../../../lib/form-result';
 import {preserveCurrentNavigation} from '../../navigation-position';
 import { useEffect,useRef,useState,type ReactNode } from 'react';
@@ -14,14 +19,14 @@ import {validateOutingEdit} from '../../../../lib/outing-form-validation';
 import { saveOutingEdit } from './editor-action';
 const sections=[['general','Información general'],['dates','Fechas y cupos'],['logistics','Participación y logística'],['photos','Fotos'],['publication','Publicación']] as const;
 type Section=typeof sections[number][0];
-type Photo={key:string;kind:'existing'|'gallery'|'upload';id?:string;file?:File;permission?:boolean;alt:string;credit:string};
-export type OutingEditorProps={isSeries:boolean;id:string;version:string;initial:Record<string,string>;defaults:Record<string,string>;overrides:string[];units:string[];photos:{id:string;alt:string;credit:string}[];gallery:GalleryPhoto[];request:Record<string,string>;canEditRequest:boolean;related:{id:string;title:string;starts:string;ends:string}[];inheritsPhotos:boolean;hasGeneralPhotos:boolean;actions:ReactNode};
+type Photo={key:string;kind:'existing'|'gallery'|'upload';id?:string;file?:File;permission?:boolean;place?:import('../../../../lib/place-photo-types').PlacePhotoSelection;previewSrc?:string;alt:string;credit:string};
+export type OutingEditorProps={placeReference?:PlaceReference|null;commonPlaceReference?:PlaceReference|null;isSeries:boolean;id:string;version:string;initial:Record<string,string>;defaults:Record<string,string>;overrides:string[];units:string[];photos:{id:string;alt:string;credit:string}[];gallery:GalleryPhoto[];request:Record<string,string>;canEditRequest:boolean;related:{id:string;title:string;starts:string;ends:string}[];inheritsPhotos:boolean;hasGeneralPhotos:boolean;actions:ReactNode};
 export function OutingEditor(props:OutingEditorProps){
  const root=useRef<HTMLDivElement>(null),photoOperation=useRef('');
  const router=useRouter(),form=useRef<HTMLFormElement>(null),busy=useRef(false);
  const [section,setSection]=useState<Section>('general'),[selector,setSelector]=useState(false),[dirty,setDirty]=useState(false),[pending,setPending]=useState(false),[discard,setDiscard]=useState<string|null>(null);
 
- const [personal,setPersonal]=useState(props.overrides),[values,setValues]=useState(props.initial);
+ const [personal,setPersonal]=useState([...new Set([...props.overrides,...commonOutingFields.filter(f=>!hasCommonField(props.defaults,f.name)).map(f=>f.name)])]),[values,setValues]=useState(props.initial);
  const [photos,setPhotos]=useState<Photo[]>(props.photos.map(p=>({...p,key:p.id,kind:'existing'})));
  const [photoMode,setPhotoMode]=useState('keep');
  const back=`/coordinacion/salidas/${props.id}`;
@@ -35,9 +40,9 @@ export function OutingEditor(props:OutingEditorProps){
  const update=(name:string,value:string)=>{setValues(v=>({...v,[name]:value}));setDirty(true);};
  const dateChanged=values.starts!==props.initial.starts||values.ends!==props.initial.ends||values.mode!==props.initial.mode;
  const capacityChanged=values.capacity!==props.initial.capacity;
- const sectionFor=(target:string):Section=>target==='photos'?'photos':target==='registrationDeadline'||target==='visibility'?'publication':['starts','ends','mode','dateReason','capacity','capacityReason'].includes(target)?'dates':target==='plan'||outingLogisticsFields.some(f=>f.name===target)||['requirements','logistics','request-plan'].includes(target)?'logistics':'general';
+ const sectionFor=(target:string):Section=>target==='photos'?'photos':target==='registrationDeadline'||target==='visibility'?'publication':['starts','ends','mode','dateReason','capacity','capacityReason'].includes(target)?'dates':target==='plan'||outingLogisticsFields.some(f=>f.name===target)||['requirements','logistics','placeInformation','request-plan'].includes(target)?'logistics':'general';
  const prepare=(data:FormData)=>{data.set('photoMode',photoMode);data.set('photos',JSON.stringify(photos.map(({file,...p})=>p)));for(const p of photos)if(p.file)data.set(`photo-${p.key}`,p.file);return data;};
- const feedback=useFormFeedback({form,dependencies:{starts:['ends','dateReason','registrationDeadline'],ends:['dateReason'],mode:['dateReason'],capacity:['capacityReason'],...Object.fromEntries(supportRequestFields.map(f=>[`request-${f.name}`,['confirmShared']]))},validate:data=>validateOutingEdit(prepare(data),props.initial,props.defaults,props.isSeries,0,props.request,props.related.length>1),revealField:name=>setSection(name.startsWith('new-')||photos.some(p=>name.startsWith(p.key))?'photos':sectionFor(name))});
+ const feedback=useFormFeedback({form,dependencies:{placeModeControl:['placeMode','placeConfirm'],placeCandidate:['placeId','placeConfirm'],starts:['ends','dateReason','registrationDeadline'],ends:['dateReason'],mode:['dateReason'],capacity:['capacityReason'],...Object.fromEntries(supportRequestFields.map(f=>[`request-${f.name}`,['confirmShared']]))},validate:data=>validateOutingEdit(prepare(data),props.initial,props.defaults,props.isSeries,0,props.request,props.related.length>1),revealField:name=>setSection(name.startsWith('new-')||photos.some(p=>name.startsWith(p.key))?'photos':sectionFor(name))});
  useEffect(()=>{for(const name of Object.keys(feedback.fieldErrors))if(name==='photos'||name.startsWith('new-')||/^[0-9a-f]{8}-/.test(name))feedback.changed(name);},[photos,photoMode]);
  function inherited(item:typeof commonOutingFields[number]){
   const custom=!props.isSeries||personal.includes(item.name),value=custom?values[item.name]:props.defaults[item.name]||'';
@@ -53,7 +58,7 @@ export function OutingEditor(props:OutingEditorProps){
   </div>;
  }
  function photoChange(next:Photo[]){setPhotos(next);setPhotoMode('personal');setDirty(true);}
- const addPhoto=(choice:PhotoChoice):PhotoPreparationResult=>{if(photos.length>=6)return {error:'Podés agregar hasta seis fotos.'};photoChange([...photos,{...choice,permission:choice.kind==='upload'?true:undefined,kind:choice.kind==='edit'?'existing':choice.kind,key:choice.kind==='upload'?`new-${crypto.randomUUID()}`:choice.id}]);return {prepared:true};};
+ const addPhoto=(choice:PhotoChoice):PhotoPreparationResult=>{if(photos.length>=6)return {error:'Podés agregar hasta seis fotos.'};photoChange([...photos,{...choice,permission:choice.kind==='upload'?true:undefined,previewSrc:choice.kind==='gallery'&&choice.place?`/api/lugares/fotos/${choice.id}?${new URLSearchParams({anchor:choice.place.anchorId,kind:'outing',resource:props.id,v:'tarjeta'})}`:undefined,kind:choice.kind==='edit'?'existing':choice.kind,key:choice.kind==='upload'?`new-${crypto.randomUUID()}`:choice.id}]);return {prepared:true};};
  async function save(){
   if(!form.current||busy.current)return;
   const data=new FormData(form.current);if(!photoOperation.current)photoOperation.current=crypto.randomUUID();data.set('photoOperation',photoOperation.current);data.set('version',props.version);data.set('photoMode',photoMode);
@@ -83,6 +88,8 @@ export function OutingEditor(props:OutingEditorProps){
        {!props.canEditRequest&&<p className="muted">Para editar estos datos se requiere acceso a todos sus bloques.</p>}
        {props.canEditRequest&&props.related.length>1&&<><details><summary>Ver bloques afectados</summary><ul>{props.related.map(b=><li key={b.id}>{b.title} · {b.starts} — {b.ends}</li>)}</ul></details><label><input type="checkbox" name="confirmShared"/> Confirmo los cambios de datos comunes para todos los bloques.</label></>}
        </div>
+       <div hidden={props.isSeries&&!personal.includes('location')}><OutingPlacePicker disabled={pending||(props.isSeries&&!personal.includes('location'))} context={{kind:'outing',id:props.id}} initial={props.placeReference} location={values.location||''} onLocation={value=>update('location',value)}/></div>
+       {props.isSeries&&!personal.includes('location')&&<PlaceReferenceSummary place={props.commonPlaceReference}/>}
       </section>
       <section className="card editor-section" hidden={section!=='dates'} aria-labelledby="editor-dates"><h2 id="editor-dates">Fechas y cupos</h2><div className="editor-two-columns">{[['starts','Inicio'],['ends','Fin']].map(([name,label])=><label key={name}>{label}<input name={name} type="date" value={values[name]}  onChange={e=>update(name,e.target.value)}/></label>)}</div>
        <label>Modalidad<select name="mode" value={values.mode} onChange={e=>update('mode',e.target.value)}><option value="fija">Fechas fijas</option><option value="flexible">Fechas flexibles</option></select></label>
@@ -92,16 +99,16 @@ export function OutingEditor(props:OutingEditorProps){
       </section>
       <section className="card editor-section" hidden={section!=='logistics'} aria-labelledby="editor-logistics"><h2 id="editor-logistics">Participación y logística</h2>{commonOutingFields.slice(3).map(inherited)}
        <label>Plan de trabajo{props.isSeries?' · Dato común':''}<textarea name="request-plan" defaultValue={props.request.plan||''} readOnly={!props.canEditRequest} maxLength={5000}/></label><p className="muted">{props.isSeries?'El plan pertenece a la solicitud de apoyo y se comparte entre sus bloques.':'El plan pertenece a la solicitud de apoyo de esta convocatoria.'}</p>
-       <div className="editor-subsection"><h3>Condiciones de {props.isSeries?'este bloque':'la salida'}</h3>{outingLogisticsFields.map(f=><label key={f.name}>{f.label}<textarea name={f.name} defaultValue={props.initial[f.name]||''} placeholder={f.placeholder} maxLength={5000} /></label>)}</div>
+       <OutingPlaceInformation context={{kind:'outing',id:props.id}} initialPlaceId={props.placeReference?.id} disabled={pending} onApply={(name,value)=>{setPersonal(p=>p.includes(name)?p:[...p,name]);update(name,value);requestAnimationFrame(()=>feedback.changed(name));}}/>
       </section>
       <section className="card editor-section" tabIndex={-1} data-feedback-fields="photos" data-feedback-label="Fotos de la convocatoria" hidden={section!=='photos'} aria-labelledby="editor-photos"><h2 id="editor-photos">Fotos</h2><p><span className="pill">{photos.length} de 6</span> La primera foto será la portada.</p><p className="muted">Los cambios de fotos se aplican al guardar la convocatoria.</p>
        {photoMode==='inherit'?<p>Se restaurarán las fotos generales al guardar. <button type="button" onClick={()=>{setPhotoMode('keep');setDirty(true);}}>Conservar selección actual</button></p>:<>
-       <ol className="editor-photo-list">{photos.map((p,i)=><li key={p.key}>{p.file?<PhotoPreview file={p.file} alt={p.alt}/>:<img src={`/api/fotos/${p.id}?v=tarjeta`} alt={p.alt}/>}<div><strong>{i===0?'Portada · ':''}{p.alt}</strong><p className="muted">{p.credit}</p><div className="actions">
-       <PhotoDialog operation="prepare" feedbackLabel={`Foto ${i+1}${p.file?` · ${p.file.name}`:''}`} feedbackFields={`${p.key} ${p.key}-photo ${p.key}-alt ${p.key}-credit ${p.key}-permission`} gallery={props.gallery} initial={p.kind==='upload'?{kind:'upload',file:p.file!,alt:p.alt,credit:p.credit}:{kind:'edit',id:p.id!,alt:p.alt,credit:p.credit}} onSave={choice=>{photoChange(photos.map(current=>current.key===p.key?{...current,alt:choice.alt,credit:choice.credit}:current));return {prepared:true};}}/>
+       <ol className="editor-photo-list">{photos.map((p,i)=><li key={p.key}>{p.file?<PhotoPreview file={p.file} alt={p.alt}/>:<img src={p.previewSrc||`/api/fotos/${p.id}?v=tarjeta`} alt={p.alt}/>}<div><strong>{i===0?'Portada · ':''}{p.alt}</strong><p className="muted">{p.credit}</p><div className="actions">
+       <PhotoDialog initialPreviewSrc={p.previewSrc} operation="prepare" feedbackLabel={`Foto ${i+1}${p.file?` · ${p.file.name}`:''}`} feedbackFields={`${p.key} ${p.key}-photo ${p.key}-alt ${p.key}-credit ${p.key}-permission`} gallery={props.gallery} initial={p.kind==='upload'?{kind:'upload',file:p.file!,alt:p.alt,credit:p.credit}:{kind:'edit',id:p.id!,alt:p.alt,credit:p.credit}} onSave={choice=>{photoChange(photos.map(current=>current.key===p.key?{...current,alt:choice.alt,credit:choice.credit}:current));return {prepared:true};}}/>
        {i>0&&<button type="button" onClick={()=>photoChange([p,...photos.filter(x=>x.key!==p.key)])}>Hacer portada</button>}
        {i>0&&<button type="button" aria-label={`Subir foto ${i+1}`} onClick={()=>{const next=[...photos];[next[i-1],next[i]]=[next[i],next[i-1]];photoChange(next);}}>↑</button>}
        <button type="button" onClick={()=>photoChange(photos.filter(x=>x.key!==p.key))}>Quitar</button></div></div></li>)}</ol>
-       <PhotoDialog operation="prepare" feedbackFields="photos" feedbackLabel="Fotos de la convocatoria" gallery={props.gallery} selected={photos.filter(p=>p.id).map(p=>p.id!)} disabled={photos.length>=6} maxUploadBytes={Math.max(0,3.75*1024*1024-photos.reduce((n,p)=>n+(p.file?.size||0),0))} onSave={addPhoto}/></>}
+       <PhotoDialog operation="prepare" feedbackFields="photos" feedbackLabel="Fotos de la convocatoria" loadPlaceGallery={()=>loadBoundPlacePhotos(form.current,{kind:'outing',id:props.id},props.isSeries&&!personal.includes('location')?props.commonPlaceReference?.id:props.placeReference?.id)} gallery={props.gallery} selected={photos.filter(p=>p.id).map(p=>p.id!)} disabled={photos.length>=6} maxUploadBytes={Math.max(0,3.75*1024*1024-photos.reduce((n,p)=>n+(p.file?.size||0),0))} onSave={addPhoto}/></>}
        <p hidden={!props.isSeries} className="muted">{props.inheritsPhotos?'El bloque usa las fotos generales; personalizarlas afecta solo este bloque.':'El bloque tiene una galería propia.'}</p>
        {props.isSeries&&props.hasGeneralPhotos&&photoMode!=='inherit'&&<button type="button" onClick={()=>{setPhotoMode('inherit');setDirty(true);}}>Usar fotos generales</button>}
       </section>

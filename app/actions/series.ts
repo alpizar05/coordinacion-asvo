@@ -1,4 +1,6 @@
 'use server';
+import {PhotoMutationError} from '../../lib/photo-result';
+import {PlaceAssociationError} from '../../lib/outing-place-association';
 import {validateCommonSeries, validateManualSeries} from "../../lib/outing-form-validation";
 import {type FormResult} from "../../lib/form-result";
 import {revalidatePath} from "next/cache";
@@ -40,7 +42,7 @@ export async function saveAutomaticCollection(id: string, form: FormData): Promi
   requireStaff(user, allows(user,'operations.read'));
   const validation=validateCommonSeries(form);if(Object.keys(validation).length)return {fieldErrors:validation};
   const back = `/coordinacion/colecciones/automaticas/${id}`;
-  const outcome=await sql.begin(tx=>saveCommonSeries(tx,id,form,user));
+  let outcome:FormResult;try{outcome=await sql.begin(tx=>saveCommonSeries(tx,id,form,user));}catch(error){if(error instanceof PhotoMutationError)return {error:error.message,fieldErrors:error.fieldErrors};if(error instanceof PlaceAssociationError)return error.feedback;throw error;}
   if (!outcome.saved) return outcome;
   revalidatePath(back); revalidatePath(`/colecciones/${id}`); revalidatePath('/');
   return {saved:true};

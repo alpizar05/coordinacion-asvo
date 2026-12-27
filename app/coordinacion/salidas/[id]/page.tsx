@@ -1,3 +1,6 @@
+import {hasCommonField} from '../../../../lib/collection-fields';
+import {placeReference} from '../../../../lib/place-association';
+import {PlaceReferenceSummary} from '../../outing-place-picker';
 import { NavigationResults } from '../../navigation-context';
 import { randomUUID } from 'node:crypto';
 import { ContextReturnLink, ContextDetailLink, ContextStateLink } from '../../navigation-context';
@@ -70,7 +73,7 @@ export default async function Page({params,searchParams}: {params:Promise<{id:st
   const back = `/coordinacion/salidas/${id}`;
   const canAttachPhotos = editing && photos.length < outingPhotoLimit;
   const gallery = editing ? await outingPhotoGallery(user, id) : [];
-  const [request] = await sql`select organization,contact,area,activity,plan,outing_defaults,outing_photos_initialized from requests where id=${outing.request_id}`;
+  const [request] = await sql`select organization,contact,area,activity,plan,outing_defaults,outing_photos_initialized,place_id,place_snapshot from requests where id=${outing.request_id}`;
   const scopes = staffScope(user).units;
   const units = editing ? await sql`select name from units where ${canViewProfile} or name=any(${scopes}::text[]) order by name` : [];
   const related = editing ? await sql`select id,title,unit,starts::text,ends::text from outings
@@ -233,7 +236,7 @@ export default async function Page({params,searchParams}: {params:Promise<{id:st
       <div>
         <strong>{index === 0 ? 'Portada · ' : ''}{photo.alt}</strong>
         {photo.credit && <p>{photo.credit}</p>}
-        {editing && <AttachPhotos id={id} gallery={[]} initial={{ id: photo.id, alt: photo.alt, credit: photo.credit }} />}
+        {editing && <AttachPhotos id={id} placeId={outing.place_id??undefined} gallery={[]} initial={{ id: photo.id, alt: photo.alt, credit: photo.credit }} />}
         {editing && <form action={managePhoto.bind(null,id)} className="actions">
           <input type="hidden" name="photoId" value={photo.id} />
           {index > 0 && <><button name="action" value="portada">Hacer portada</button><button name="action" value="subir">Subir una posición</button></>}
@@ -249,7 +252,7 @@ export default async function Page({params,searchParams}: {params:Promise<{id:st
       <form action={manageOuting.bind(null,id)}>
         <button name="action" value="heredar-fotos">Volver a usar las fotos generales</button>
       </form>}
-    {canAttachPhotos && <AttachPhotos id={id} gallery={gallery} />}
+    {canAttachPhotos && <AttachPhotos id={id} placeId={outing.place_id??undefined} gallery={gallery} />}
   </section>
   </>;
   const tools = <>
@@ -338,9 +341,10 @@ export default async function Page({params,searchParams}: {params:Promise<{id:st
   {!editable && <p className="note">Convocatoria de solo lectura.</p>}
   {error && (!editable || (!gestion && !entries.some(entry => entry.id === inscripcion))) && <p className="note" role="alert">{error}</p>}
   {guardada === '1' && <StatusRibbon message="Cambios de la convocatoria guardados." />}
-  {editing ? <OutingEditor isSeries={!!series} id={id} version={String(outing.edit_version)}
+  {!editing&&<PlaceReferenceSummary place={placeReference(outing.place_snapshot)}/>}
+  {editing ? <OutingEditor placeReference={placeReference(outing.place_snapshot)} commonPlaceReference={placeReference(request.place_snapshot)} isSeries={!!series} id={id} version={String(outing.edit_version)}
     initial={Object.fromEntries([...commonOutingFields.map(f=>[f.name,String(outing[f.name]??'')]),...outingLogisticsFields.map(f=>[f.name,String(outing[f.name]??'')]),['starts',outing.first_day],['ends',outing.last_day],['mode',outing.flexible?'flexible':'fija'],['capacity',String(outing.capacity)],['visibility',outing.listed?'publica':'privada'],['registrationDeadline',outing.deadline]])}
-    defaults={Object.fromEntries(commonOutingFields.map(f=>[f.name,String(defaults[f.name]??'')]))}
+    defaults={Object.fromEntries(commonOutingFields.filter(f=>hasCommonField(request.outing_defaults??{},f.name)&&Object.hasOwn(defaults,f.name)).map(f=>[f.name,String(defaults[f.name]??'')]))}
     overrides={outing.outing_overrides} units={units.map(u=>u.name)}
     photos={photos.map(p=>({id:String(p.id),alt:String(p.alt),credit:String(p.credit)}))} gallery={gallery}
     request={Object.fromEntries(requestFields.map(([key])=>[key,String(request[key]??'')]))}

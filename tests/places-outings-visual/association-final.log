@@ -1,0 +1,5 @@
+PostgreSQL local/CI verificado: 18.7
+Integración: place-associations (base local desechable).
+{"suite":"place-associations","checks":30,"disposable":true,"providers":"blocked by runner"}
+OK: 1 grupos de integración; bases temporales retiradas, sin correos ni cargas reales.
+Clúster desechable retirado; ninguna conexión a beta.

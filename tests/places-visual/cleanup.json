@@ -1,0 +1,7 @@
+{
+  "temporaryCopyRemoved": true,
+  "disposableClusterRemoved": true,
+  "activeDescriptorRemoved": true,
+  "method": "fixture SIGTERM handled, child closed, finally cleanup confirmed; paths absent",
+  "date": "2026-12-27T07:49:51.998863+00:00"
+}

@@ -45,3 +45,7 @@ Es obligatorio aplicar la migración numerada **0002_photo_upload_lifecycle** an
 `npm run test:integration -- --only=photo-uploads` crea una base local desechable, usa imágenes sintéticas y el adaptador real de proveedor con fetch Graph simulado. Verifica autorización antes de bytes, NOWAIT durante IO externo, errores por archivo, permisos revocados, cambios de versión, límites concurrentes, fallos tras PUT, reintentos, COMMIT incierto, timeout y carga tardía, limpieza fallida, protección compartida y bloqueo de referencias durante DELETE, creación de series y restauración de herencia. No envía correos ni realiza cargas reales.
 
 La suite `schema-migrations` verifica además aplicar 0002 sobre una baseline adoptada, conservación de datos y repetición sin cambios. Las suites de autorización y formularios conservan sus casos de acceso público, capacidades privadas, validación y herencia. TypeScript, unitarias y compilación complementan estas pruebas. No se hizo una prueba visual nueva de navegador ni una prueba real de SharePoint; la conservación de Files se comprueba por estado/contrato y pruebas del FormData sin mutación.
+
+## Extensión local — Lugares
+
+La [etapa 6 local](modulo-lugares/fotografias.md) amplía el ledger, las comprobaciones de referencias y el trigger a place_photos, incluidas filas retiradas/inactivas. Requiere coordinar 0009 y código/compensador en una futura publicación autorizada. No ejecutar el compensador actualizado sin esa tabla. No se cambió proveedor/caché ni se hizo limpieza real.

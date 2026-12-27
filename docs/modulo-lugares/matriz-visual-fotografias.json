@@ -1,0 +1,74 @@
+{
+  "scope": "Etapa 6; no completa la matriz global",
+  "evidenceRevision": "../../tests/places-photos-visual/revision.json",
+  "consumers": [
+    {
+      "recorrido": "Catálogo: subida, pending, archivo, error y reintento",
+      "desktop": "parcial",
+      "celular": "verificada",
+      "evidencia_y_limites": "CUA real con SQL; presentación final de error general pendiente de repetir CUA"
+    },
+    {
+      "recorrido": "Catálogo: editar metadatos",
+      "desktop": "verificada",
+      "celular": "pendiente",
+      "evidencia_y_limites": "CUA + SQL; copia pública anterior permanece estable"
+    },
+    {
+      "recorrido": "Convocatoria: preparar foto de superior, portada y guardar",
+      "desktop": "pendiente",
+      "celular": "verificada",
+      "evidencia_y_limites": "CUA + SQL; no PUT adicional"
+    },
+    {
+      "recorrido": "Serie: fotos comunes y confirmación de alcance",
+      "desktop": "verificada",
+      "celular": "pendiente",
+      "evidencia_y_limites": "CUA + SQL; overrides personalizados cubiertos por integración"
+    },
+    {
+      "recorrido": "PDP: copia aprobada y derivado",
+      "desktop": "verificada",
+      "celular": "verificada",
+      "evidencia_y_limites": "CUA; persistencia y ausencia de campos internos comprobadas en respuestas observadas"
+    },
+    {
+      "recorrido": "Alta multiperiodo y nuevo bloque",
+      "desktop": "pendiente",
+      "celular": "pendiente",
+      "evidencia_y_limites": "Integración SQL; no CUA nuevo"
+    },
+    {
+      "recorrido": "Roles, otro lugar, retirada, restauración, límite y conflictos",
+      "desktop": "pendiente",
+      "celular": "pendiente",
+      "evidencia_y_limites": "Casos SQL/Graph simulado; matriz visual restante"
+    },
+    {
+      "recorrido": "Proveedor: presentación final como error general",
+      "desktop": "verificada",
+      "celular": "verificada",
+      "evidencia_y_limites": "CUA nueva etapa 8: error general sin error de archivo, datos conservados; reintento/commit desktop. Ver stage8FollowUp; no lectores hablados."
+    }
+  ],
+  "independentPending": [
+    "Teclado/foco/contexto exhaustivos",
+    "Lectores de pantalla hablados",
+    "Dispositivos físicos",
+    "Otros motores",
+    "Zoom/forced-colors",
+    "CI remota",
+    "Infraestructura real",
+    "Política institucional de galería y retención"
+  ],
+  "sources": [
+    "fotografias.md",
+    "../../tests/places-photos-visual/verification.json",
+    "../../tests/places-photos-visual/persistence.json"
+  ],
+  "stage8FollowUp": {
+    "evidence": "../../tests/places-final-audit/verification.json",
+    "revision": "../../tests/places-final-audit/revision.json",
+    "scope": "Error general de proveedor observado ahora en móvil y desktop; archivo/metadatos retenidos, pending móvil y reintento desktop con commit SQL. No completa otras celdas."
+  }
+}

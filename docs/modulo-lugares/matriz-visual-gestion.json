@@ -1,0 +1,230 @@
+{
+  "scope": "Extensión de consumidores Lugares; no altera contadores históricos de la matriz general",
+  "date": "2026-12-27T07:49:51.998863+00:00",
+  "routes": [
+    "/coordinacion/lugares",
+    "/coordinacion/lugares/[id]"
+  ],
+  "role": "Coordinación general; grants ficticios locales",
+  "fixtures": "tests/places-visual/fixture.mjs",
+  "rows": [
+    {
+      "consumer": "Catálogo / filtros",
+      "viewport": "1366x900",
+      "status": "verificada",
+      "method": "CUA + SQL local",
+      "scope": "Tabla, última página válida 9999→2, búsqueda sin resultados y regreso/foco en fila de página 2",
+      "evidence": "../../tests/places-visual/evidence/desktop-list-final.jpg",
+      "date": "2026-12-27T07:49:51.998863+00:00",
+      "revision": "../../tests/places-visual/revision.json"
+    },
+    {
+      "consumer": "Catálogo / filtros",
+      "viewport": "390x844",
+      "status": "verificada",
+      "method": "CUA + SQL local",
+      "scope": "Modal de filtros, nombre/estado combinados, etiquetas removibles, lista compacta y regreso a fila con criterios",
+      "evidence": "../../tests/places-visual/evidence/mobile-filtered.jpg",
+      "date": "2026-12-27T07:49:51.998863+00:00",
+      "revision": "../../tests/places-visual/revision.json"
+    },
+    {
+      "consumer": "Crear lugar",
+      "viewport": "1366x900",
+      "status": "verificada",
+      "method": "CUA + SQL local",
+      "scope": "Alta raíz, errores independientes, doble clic durante demora, controles bloqueados y confirmación; primera pasada aplicable a estos controles",
+      "evidence": "../../tests/places-visual/evidence/desktop-created.jpg",
+      "date": "2026-12-27T07:49:51.998863+00:00",
+      "revision": "../../tests/places-visual/revision.json"
+    },
+    {
+      "consumer": "Crear lugar",
+      "viewport": "390x844",
+      "status": "verificada",
+      "method": "CUA + SQL local",
+      "scope": "Alta con padre buscado, selección por radio final, datos propios y doble clic; viewport confirmado antes del envío",
+      "evidence": "../../tests/places-visual/evidence/mobile-create-final.jpg",
+      "date": "2026-12-27T07:49:51.998863+00:00",
+      "revision": "../../tests/places-visual/revision.json"
+    },
+    {
+      "consumer": "Editar lugar",
+      "viewport": "1366x900",
+      "status": "verificada",
+      "method": "CUA + SQL local / fallo UI simulado",
+      "scope": "Coordenadas cero, campo latitude revelado desde sección oculta, error general, Escape pending, reintento real sin recargar y versión obsoleta",
+      "evidence": "../../tests/places-visual/evidence/desktop-version-conflict.jpg",
+      "date": "2026-12-27T07:49:51.998863+00:00",
+      "revision": "../../tests/places-visual/revision.json"
+    },
+    {
+      "consumer": "Editar lugar",
+      "viewport": "390x844",
+      "status": "verificada",
+      "method": "CUA + SQL local",
+      "scope": "Edición de alimentación, datos conservados y confirmación; sin overflow observado",
+      "evidence": "../../tests/places-visual/evidence/mobile-detail-final.jpg",
+      "date": "2026-12-27T07:49:51.998863+00:00",
+      "revision": "../../tests/places-visual/revision.json"
+    },
+    {
+      "consumer": "Feedback de alta",
+      "viewport": "390x844",
+      "status": "verificada",
+      "method": "CUA + respuesta simulada antes de commit",
+      "scope": "Error general + nombre/fecha, corrección independiente, resumen revela sección, descarte y retorno al disparador; no acredita persistencia",
+      "evidence": "../../tests/places-visual/evidence/mobile-errors.jpg",
+      "date": "2026-12-27T07:49:51.998863+00:00",
+      "revision": "../../tests/places-visual/revision.json"
+    },
+    {
+      "consumer": "Reubicar lugar",
+      "viewport": "1366x900",
+      "status": "verificada",
+      "method": "CUA + SQL local",
+      "scope": "Padre en otro nivel, revisión/token/confirmación, reubicación y descarte de cambio solo de padre por radio",
+      "evidence": "../../tests/places-visual/evidence/desktop-parent-discard.jpg",
+      "date": "2026-12-27T07:49:51.998863+00:00",
+      "revision": "../../tests/places-visual/revision.json"
+    },
+    {
+      "consumer": "Reubicar lugar",
+      "viewport": "390x844",
+      "status": "verificada",
+      "method": "CUA + SQL local",
+      "scope": "Mover Estación móvil ficticia a raíz con revisión, checkbox y doble clic; width=390 comprobado",
+      "evidence": "../../tests/places-visual/evidence/mobile-move-final.jpg",
+      "date": "2026-12-27T07:49:51.998863+00:00",
+      "revision": "../../tests/places-visual/revision.json"
+    },
+    {
+      "consumer": "Activar lugar",
+      "viewport": "1366x900",
+      "status": "verificada",
+      "method": "CUA + SQL local",
+      "scope": "Activación de Centro ficticio sobre cadena activa con confirmación",
+      "evidence": null,
+      "date": "2026-12-27T07:49:51.998863+00:00",
+      "revision": "../../tests/places-visual/revision.json"
+    },
+    {
+      "consumer": "Desactivar lugar",
+      "viewport": "1366x900",
+      "status": "pendiente",
+      "method": "No ejecutada en este viewport",
+      "scope": "Se probó por SQL y en móvil; no se extrapola a este viewport",
+      "evidence": null,
+      "date": "2026-12-27T07:49:51.998863+00:00",
+      "revision": "../../tests/places-visual/revision.json"
+    },
+    {
+      "consumer": "Activar / desactivar",
+      "viewport": "390x844",
+      "status": "verificada",
+      "method": "CUA + SQL local",
+      "scope": "Ciclo completo sobre Estación móvil ficticia, pending, confirmación y botones que corresponden al nuevo estado",
+      "evidence": "../../tests/places-visual/evidence/mobile-activate-final.jpg",
+      "date": "2026-12-27T07:49:51.998863+00:00",
+      "revision": "../../tests/places-visual/revision.json"
+    },
+    {
+      "consumer": "Historial",
+      "viewport": "ambos",
+      "status": "verificada",
+      "method": "CUA + SQL local",
+      "scope": "Eventos visibles y consultas SQL confirman 12 eventos y 12 auditorías; no incluye teclado completo del JSON expandido",
+      "evidence": "../../tests/places-visual/persistence.json",
+      "date": "2026-12-27T07:49:51.998863+00:00",
+      "revision": "../../tests/places-visual/revision.json"
+    },
+    {
+      "consumer": "Rutas sin sesión / admin solo",
+      "viewport": "1366x900",
+      "status": "verificada",
+      "method": "CUA rutas reales",
+      "scope": "Acceso directo muestra 404, no catálogo; acciones directas anónimo/admin/unidad probadas además por integración",
+      "evidence": null,
+      "date": "2026-12-27T07:49:51.998863+00:00",
+      "revision": "../../tests/places-visual/revision.json"
+    },
+    {
+      "consumer": "Consultas auxiliares",
+      "viewport": "ambos",
+      "status": "pendiente",
+      "method": "Separado de evidencia disponible",
+      "scope": "Error de búsqueda/selección y cierre/reapertura durante respuesta tardía; guardas implementadas, falta inyección de fallo CUA",
+      "evidence": null,
+      "date": "2026-12-27T07:49:51.998863+00:00",
+      "revision": "../../tests/places-visual/revision.json"
+    },
+    {
+      "consumer": "Rechazo inesperado",
+      "viewport": "ambos",
+      "status": "pendiente",
+      "method": "Separado de evidencia disponible",
+      "scope": "Harness permite fault=reject, no ejecutado CUA; catch compartido/contratos no equivalen a este consumidor",
+      "evidence": null,
+      "date": "2026-12-27T07:49:51.998863+00:00",
+      "revision": "../../tests/places-visual/revision.json"
+    },
+    {
+      "consumer": "Estructura con restricciones",
+      "viewport": "ambos",
+      "status": "pendiente",
+      "method": "Separado de evidencia disponible",
+      "scope": "Ciclo, superior inactivo y token obsoleto desde UI; comprobados por SQL, falta matriz CUA completa",
+      "evidence": null,
+      "date": "2026-12-27T07:49:51.998863+00:00",
+      "revision": "../../tests/places-visual/revision.json"
+    },
+    {
+      "consumer": "Navegación nativa",
+      "viewport": "ambos",
+      "status": "pendiente",
+      "method": "Separado de evidencia disponible",
+      "scope": "Atrás/Adelante, recarga, varias pestañas y contextos vencidos en la nueva familia",
+      "evidence": null,
+      "date": "2026-12-27T07:49:51.998863+00:00",
+      "revision": "../../tests/places-visual/revision.json"
+    },
+    {
+      "consumer": "Teclado completo",
+      "viewport": "ambos",
+      "status": "pendiente",
+      "method": "Separado de evidencia disponible",
+      "scope": "Orden Tab/Shift+Tab de todos los controles e historial; Escape, foco de errores/resumen/retorno tienen evidencia acotada",
+      "evidence": null,
+      "date": "2026-12-27T07:49:51.998863+00:00",
+      "revision": "../../tests/places-visual/revision.json"
+    },
+    {
+      "consumer": "Rutas protegidas móvil",
+      "viewport": "ambos",
+      "status": "pendiente",
+      "method": "Separado de evidencia disponible",
+      "scope": "No repetir como verificado en móvil una visita desktop; política de servidor independiente ya probada",
+      "evidence": null,
+      "date": "2026-12-27T07:49:51.998863+00:00",
+      "revision": "../../tests/places-visual/revision.json"
+    },
+    {
+      "consumer": "Archivos / galería / contactos",
+      "viewport": "ambos",
+      "status": "no aplicable",
+      "method": "Inspección estática",
+      "scope": "Etapas futuras; no existen controles aparentando estas funciones",
+      "evidence": null,
+      "date": "2026-12-27T07:49:51.998863+00:00",
+      "revision": "../../tests/places-visual/revision.json"
+    }
+  ],
+  "independentPending": [
+    "Lectores de pantalla hablados",
+    "Dispositivos físicos",
+    "Otros motores",
+    "320px / zoom / forced-colors",
+    "CI remota e infraestructura",
+    "Permisos reales / despliegue / integración con convocatorias"
+  ]
+}

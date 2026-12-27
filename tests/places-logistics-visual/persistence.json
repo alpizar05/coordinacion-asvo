@@ -1,0 +1,269 @@
+{
+  "method": "SQL real sobre fixture CUA con destino comprobado",
+  "version": "18.7",
+  "counts": {
+    "requests": 2,
+    "outings": 3,
+    "photos": 3,
+    "mail": 0,
+    "demo_mail": 0
+  },
+  "outings": [
+    {
+      "id": "33333333-3333-4333-8333-000000000011",
+      "request_id": "33333333-3333-4333-8333-000000000010",
+      "requirements": "",
+      "logistics": "Acceso ficticio por sendero principal",
+      "transport_details": "Transporte habitual del área; coordinar disponibilidad",
+      "food_details": "Cocina habitual; confirmar provisiones",
+      "lodging_details": "",
+      "place_information": {
+        "logistics": {
+          "actor": "local-coordination",
+          "value": "Acceso ficticio por sendero principal",
+          "source": {
+            "id": "22222222-2222-4222-8222-000000000002",
+            "name": "Parque ficticio Verde",
+            "path": [
+              {
+                "id": "22222222-2222-4222-8222-000000000001",
+                "name": "Área ficticia del Norte",
+                "version": "1"
+              },
+              {
+                "id": "22222222-2222-4222-8222-000000000002",
+                "name": "Parque ficticio Verde",
+                "version": "1"
+              },
+              {
+                "id": "22222222-2222-4222-8222-000000000003",
+                "name": "Sector ficticio Río",
+                "version": "1"
+              }
+            ],
+            "field": "access",
+            "version": "1",
+            "anchorId": "22222222-2222-4222-8222-000000000003"
+          },
+          "operation": "copy",
+          "incorporatedAt": "2026-12-27T13:16:07.901Z"
+        },
+        "food_details": {
+          "actor": "local-coordination",
+          "value": "Cocina habitual; confirmar provisiones",
+          "source": {
+            "id": "22222222-2222-4222-8222-000000000001",
+            "name": "Área ficticia del Norte",
+            "path": [
+              {
+                "id": "22222222-2222-4222-8222-000000000001",
+                "name": "Área ficticia del Norte",
+                "version": "1"
+              },
+              {
+                "id": "22222222-2222-4222-8222-000000000002",
+                "name": "Parque ficticio Verde",
+                "version": "1"
+              },
+              {
+                "id": "22222222-2222-4222-8222-000000000003",
+                "name": "Sector ficticio Río",
+                "version": "1"
+              }
+            ],
+            "field": "food",
+            "version": "1",
+            "anchorId": "22222222-2222-4222-8222-000000000003"
+          },
+          "operation": "copy",
+          "incorporatedAt": "2026-12-27T13:17:10.090Z"
+        },
+        "transport_details": {
+          "actor": "local-coordination",
+          "value": "Transporte habitual del área; coordinar disponibilidad",
+          "source": {
+            "id": "22222222-2222-4222-8222-000000000001",
+            "name": "Área ficticia del Norte",
+            "path": [
+              {
+                "id": "22222222-2222-4222-8222-000000000001",
+                "name": "Área ficticia del Norte",
+                "version": "1"
+              },
+              {
+                "id": "22222222-2222-4222-8222-000000000002",
+                "name": "Parque ficticio Verde",
+                "version": "1"
+              },
+              {
+                "id": "22222222-2222-4222-8222-000000000003",
+                "name": "Sector ficticio Río",
+                "version": "1"
+              }
+            ],
+            "field": "transport",
+            "version": "1",
+            "anchorId": "22222222-2222-4222-8222-000000000003"
+          },
+          "operation": "copy",
+          "incorporatedAt": "2026-12-27T13:16:07.901Z"
+        }
+      },
+      "outing_overrides": [
+        "title",
+        "location",
+        "unit",
+        "requirements",
+        "logistics",
+        "transport_details",
+        "food_details",
+        "lodging_details"
+      ]
+    },
+    {
+      "id": "33333333-3333-4333-8333-000000000021",
+      "request_id": "33333333-3333-4333-8333-000000000020",
+      "requirements": null,
+      "logistics": null,
+      "transport_details": "",
+      "food_details": "",
+      "lodging_details": "Refugio habitual; disponibilidad por confirmar",
+      "place_information": {
+        "lodging_details": {
+          "actor": "local-coordination",
+          "value": "Refugio habitual; disponibilidad por confirmar",
+          "source": {
+            "id": "22222222-2222-4222-8222-000000000003",
+            "name": "Sector ficticio Río",
+            "path": [
+              {
+                "id": "22222222-2222-4222-8222-000000000001",
+                "name": "Área ficticia del Norte",
+                "version": "1"
+              },
+              {
+                "id": "22222222-2222-4222-8222-000000000002",
+                "name": "Parque ficticio Verde",
+                "version": "1"
+              },
+              {
+                "id": "22222222-2222-4222-8222-000000000003",
+                "name": "Sector ficticio Río",
+                "version": "1"
+              }
+            ],
+            "field": "lodging",
+            "version": "1",
+            "anchorId": "22222222-2222-4222-8222-000000000003"
+          },
+          "operation": "copy",
+          "incorporatedAt": "2026-12-27T13:21:01.709Z"
+        }
+      },
+      "outing_overrides": []
+    },
+    {
+      "id": "33333333-3333-4333-8333-000000000022",
+      "request_id": "33333333-3333-4333-8333-000000000020",
+      "requirements": null,
+      "logistics": null,
+      "transport_details": "",
+      "food_details": "",
+      "lodging_details": "Refugio habitual; disponibilidad por confirmar",
+      "place_information": {
+        "lodging_details": {
+          "actor": "local-coordination",
+          "value": "Refugio habitual; disponibilidad por confirmar",
+          "source": {
+            "id": "22222222-2222-4222-8222-000000000003",
+            "name": "Sector ficticio Río",
+            "path": [
+              {
+                "id": "22222222-2222-4222-8222-000000000001",
+                "name": "Área ficticia del Norte",
+                "version": "1"
+              },
+              {
+                "id": "22222222-2222-4222-8222-000000000002",
+                "name": "Parque ficticio Verde",
+                "version": "1"
+              },
+              {
+                "id": "22222222-2222-4222-8222-000000000003",
+                "name": "Sector ficticio Río",
+                "version": "1"
+              }
+            ],
+            "field": "lodging",
+            "version": "1",
+            "anchorId": "22222222-2222-4222-8222-000000000003"
+          },
+          "operation": "copy",
+          "incorporatedAt": "2026-12-27T13:21:01.709Z"
+        }
+      },
+      "outing_overrides": []
+    }
+  ],
+  "requests": [
+    {
+      "id": "33333333-3333-4333-8333-000000000010",
+      "outing_defaults": {
+        "unit": "Voluntariado General",
+        "title": "Convocatoria ficticia base",
+        "location": "Lugar textual ficticio",
+        "logistics": "",
+        "food_details": "",
+        "requirements": "",
+        "lodging_details": "",
+        "transport_details": ""
+      },
+      "place_information": {}
+    },
+    {
+      "id": "33333333-3333-4333-8333-000000000020",
+      "outing_defaults": {
+        "unit": "Voluntariado General",
+        "title": "Serie ficticia",
+        "location": "Lugar textual ficticio",
+        "logistics": "",
+        "food_details": "",
+        "requirements": "",
+        "lodging_details": "Refugio habitual; disponibilidad por confirmar",
+        "transport_details": ""
+      },
+      "place_information": {
+        "lodging_details": {
+          "actor": "local-coordination",
+          "value": "Refugio habitual; disponibilidad por confirmar",
+          "source": {
+            "id": "22222222-2222-4222-8222-000000000003",
+            "name": "Sector ficticio Río",
+            "path": [
+              {
+                "id": "22222222-2222-4222-8222-000000000001",
+                "name": "Área ficticia del Norte",
+                "version": "1"
+              },
+              {
+                "id": "22222222-2222-4222-8222-000000000002",
+                "name": "Parque ficticio Verde",
+                "version": "1"
+              },
+              {
+                "id": "22222222-2222-4222-8222-000000000003",
+                "name": "Sector ficticio Río",
+                "version": "1"
+              }
+            ],
+            "field": "lodging",
+            "version": "1",
+            "anchorId": "22222222-2222-4222-8222-000000000003"
+          },
+          "operation": "copy",
+          "incorporatedAt": "2026-12-27T13:21:01.709Z"
+        }
+      }
+    }
+  ]
+}

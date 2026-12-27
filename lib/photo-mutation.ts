@@ -1,3 +1,5 @@
+import {selectedPhotoSource,insertSelectedPhoto} from './place-photo-sources';
+import {placePhotoFormSelection} from './place-photo-types';
 import {PhotoMutationError} from './photo-result';
 import {allows,type StaffPrincipal} from './authorization';
 import {requireStaff} from './auth';
@@ -23,7 +25,7 @@ export async function savePhotoMutation(tx:Transaction,id:string,form:FormData,u
   const errors=validatePhoto(form,{mode:action==='agregar'?'upload':'edit'});if(Object.keys(errors).length)throw new PhotoMutationError('Revisá los datos de la foto.',errors);
  }
  if(action==='galeria'){const errors=validatePhoto(form,{mode:'gallery'});if(!form.has('alt'))delete errors.alt;if(Object.keys(errors).length)throw new PhotoMutationError('Revisá los datos de la foto.',errors);}
-      const [outing] = await tx`select unit,status from outings where id=${id} for update`;
+      const [outing] = await tx`select unit,status,place_id from outings where id=${id} for update`;
       requireStaff(user,!!outing && allows(user,'photos.manage',{unit:outing.unit}));
       if (!outingIsEditable(outing.status)) {
         throw new PhotoMutationError('Esta convocatoria está cerrada para edición.');
@@ -34,25 +36,14 @@ export async function savePhotoMutation(tx:Transaction,id:string,form:FormData,u
       if ((action==='agregar' || action === 'galeria') && photos.length >= outingPhotoLimit) {
         throw new PhotoMutationError('La convocatoria admite hasta seis fotos.');
       }
-      const currentVersion=await photoMutationVersion(tx,id,photoId,action);
+      let selection;try{selection=placePhotoFormSelection(form);}catch{throw new PhotoMutationError('Revisá el origen de la foto.',{photoId:'Volvé a elegir la foto del lugar.'});}
+      const gallerySource=action==='galeria'?await selectedPhotoSource(tx,user,{kind:'outing',id},photoId,selection,outing.place_id):null;
+      const targetVersion=await photoMutationVersion(tx,id,photoId,action);const currentVersion=gallerySource?digest(JSON.stringify([targetVersion,gallerySource.version])):targetVersion;
       if(options.expectedVersion&&options.expectedVersion!==currentVersion)throw new PhotoMutationError('La convocatoria o sus fotos cambiaron. Actualizá antes de guardar.');
-      if (action === 'galeria') {
-        if (!uuid(photoId)) throw new PhotoMutationError('Elegí una foto disponible de la galería.',{photoId:'Elegí una foto disponible de la galería.'});
-        const [source] = await tx`select p.id,o.unit
-          from outing_photos p join outings o on o.id=p.outing_id
-          where p.id=${photoId} and p.position is not null and p.outing_id<>${id}
-          for share of p,o`;
-        if (!source) throw new PhotoMutationError('Elegí una foto disponible de la galería.',{photoId:'Elegí una foto disponible de la galería.'});
-        if (!allows(user,'photos.manage',{unit:source.unit})) throw new PhotoMutationError('No tenés permiso para usar esta foto.');
-        const sourceVersion=await photoMutationVersion(tx,id,photoId,action);if(options.expectedVersion&&options.expectedVersion!==sourceVersion)throw new PhotoMutationError('La foto de origen cambió. Actualizá antes de guardar.');
-        if(options.preflightOnly)return sourceVersion;
-        const [photo] = await tx`insert into outing_photos
-          (outing_id,position,alt,credit,original_item,original_drive,thumbnail,display_image)
-          select ${id},${photos.length + 1},coalesce(${form.has('alt') ? alt : null}::text,alt),coalesce(${form.has('credit') ? credit : null}::text,credit),original_item,original_drive,thumbnail,display_image
-          from outing_photos where id=${source.id} returning id`;
-        await markPersonal();
-        await audit(tx, user.subject, 'Adjuntó foto de la galería', photo.id);
-        return;
+      if(action==='galeria'&&gallerySource){
+        if(gallerySource.outingId===id)throw new PhotoMutationError('Elegí una foto de otra galería.');
+        if(options.preflightOnly)return currentVersion;
+        const [photo]=await insertSelectedPhoto(tx,'outing',id,photos.length+1,gallerySource,form.has('alt')?alt:gallerySource.alt,form.has('credit')?credit:gallerySource.credit,user.subject);await markPersonal();await audit(tx,user.subject,'Adjuntó foto de la galería',photo.id);return;
       }
       if (action==='agregar') {
         if(options.preflightOnly)return currentVersion;

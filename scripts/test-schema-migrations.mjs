@@ -30,10 +30,12 @@ const initial=(await loadSchemaMigrations())[0];
 const manifest=JSON.parse(await readFile(new URL('../migrations/0001_initial.schema.json',import.meta.url),'utf8'));
 const exists=async(sql,name)=>(await sql`select to_regclass(${name}) as object`)[0].object!==null;
 async function businessSnapshot(sql){
-  const tables=['app_migrations','policies','volunteers','requests','outings','registrations','links','demo_mail','registration_mail_outbox','request_outing_photos'];
+  const tables=['app_migrations','policies','volunteers','requests','outings','registrations','links','demo_mail','registration_mail_outbox','request_outing_photos','outing_photos'];
   const result={};for(const table of tables)result[table]=await sql.unsafe(`select * from ${table} order by 1`);
   for(const policy of result.policies)delete policy.reported_status;
   for(const person of result.volunteers){delete person.additional_phones;delete person.policy_declaration;delete person.import_metadata;}
+  for(const record of [...result.requests,...result.outings]){delete record.place_id;delete record.place_snapshot;delete record.place_information;}
+  for(const table of ['request_outing_photos','outing_photos'])for(const p of result[table]){delete p.source_place_photo;delete p.place_photo_snapshot;}
   for(const link of result.links)delete link.revoked_at;
   for(const mail of result.registration_mail_outbox){delete mail.delivery_state;delete mail.active_attempt;}
   return JSON.parse(JSON.stringify(result));
@@ -88,13 +90,18 @@ try{
   console.log('OK: adopción compatible, extensiones históricas, restricción validada y marcas/datos/cola/enlaces intactos.');
 
   // Apply the real additive photo migration to an adopted legacy database, retaining business data.
-  assert.deepEqual((await runMigrations(legacy)).executed,['0002_photo_upload_lifecycle','0003_mail_attempt_outcomes','0004_private_link_revocation','0005_registry_import_details']);
+  assert.deepEqual((await runMigrations(legacy)).executed,['0002_photo_upload_lifecycle','0003_mail_attempt_outcomes','0004_private_link_revocation','0005_registry_import_details','0006_places','0007_outing_place_snapshots','0008_place_information','0009_place_photos']);
   assert.deepEqual(await businessSnapshot(legacy),oldData);
   assert.deepEqual((await runMigrations(legacy)).executed,[]);
   assert.equal(await exists(legacy,'photo_upload_items'),true);
   assert.ok((await legacy`select additional_phones,policy_declaration,import_metadata from volunteers`).every(p=>p.additional_phones.length===0&&p.policy_declaration===null&&JSON.stringify(p.import_metadata)==='{}'));
   assert.equal((await legacy`select count(*)::int as n from registry_import_batches`)[0].n,0);
   assert.equal((await legacy`select count(*)::int as n from registry_import_changes`)[0].n,0);
+  assert.equal((await legacy`select count(*)::int as n from places`)[0].n,0,'Places migration must not seed catalogue entries');
+  assert.equal((await legacy`select count(*)::int as n from place_changes`)[0].n,0);
+  assert.ok((await legacy`select place_id,place_snapshot from requests union all select place_id,place_snapshot from outings`).every(r=>r.place_id===null&&r.place_snapshot===null),'Additive place columns must remain null for all legacy records');
+  assert.ok((await legacy`select place_information from requests union all select place_information from outings`).every(r=>JSON.stringify(r.place_information)==='{}'),'Information provenance starts empty; existing text remains unchanged');
+  assert.ok((await legacy`select source_place_photo,place_photo_snapshot from outing_photos union all select source_place_photo,place_photo_snapshot from request_outing_photos`).every(r=>r.source_place_photo===null&&r.place_photo_snapshot===null),'No inferred place-photo links for legacy galleries');
   const [legacyMail]=await legacy`select m.delivery_state,m.attempts,a.state,a.outcome_code from registration_mail_outbox m join registration_mail_attempts a on a.id=m.active_attempt`;
   assert.deepEqual({...legacyMail},{delivery_state:'uncertain',attempts:4,state:'uncertain',outcome_code:'legacy_untracked'});
   assert.equal((await legacy`select count(*)::int as n from registration_mail_attempts`)[0].n,1);

@@ -42,7 +42,16 @@
     "security:secrets": "node scripts/ci/secrets.mjs",
     "security:dependencies": "node scripts/ci/dependencies.mjs",
     "ci:install:verify": "node scripts/ci/clean-install.mjs",
-    "ci:typecheck": "node scripts/ci/typecheck.mjs"
+    "ci:typecheck": "node scripts/ci/typecheck.mjs",
+    "test:places:visual": "node tests/places-visual/fixture.mjs",
+    "test:places:state": "node tests/places-visual/state.mjs",
+    "test:places:outings:visual": "node tests/places-outings-visual/fixture.mjs",
+    "test:places:photos:visual": "node tests/places-photos-visual/fixture.mjs",
+    "test:places:photos": "node tests/registry-import/run-local.mjs place-photos photo-uploads place-associations place-information outing-editor outing-forms manual-series-contracts legacy-operation-contracts authorization schema-migrations",
+    "test:places:logistics:visual": "node tests/places-logistics-visual/fixture.mjs",
+    "test:places:logistics": "node tests/registry-import/run-local.mjs place-information place-associations outing-editor outing-forms photo-uploads summary brief-contracts legacy-operation-contracts schema-migrations",
+    "test:places:outings": "node tests/registry-import/run-local.mjs place-associations outing-editor outing-forms photo-uploads manual-series-contracts staff-forms schema-migrations",
+    "test:places": "node tests/registry-import/run-local.mjs places schema-migrations authorization"
   },
   "type": "module",
   "dependencies": {

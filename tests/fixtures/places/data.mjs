@@ -1,0 +1,2 @@
+export const fixtureOwn=(name='Lugar ficticio')=>({name,kind:'sector',aliases:[],shortName:null,description:null,technicalDescription:null,organizationLabel:null,internalNotes:'Nota interna ficticia',province:null,canton:null,district:null,address:null,latitude:null,longitude:null,access:null,transport:null,food:null,lodging:null,equipment:null,source:'Fuente ficticia de pruebas',verifiedOn:null});
+export const subjects={general:'places-fixture-general',admin:'places-fixture-admin',unit:'places-fixture-unit',other:'places-fixture-other'};

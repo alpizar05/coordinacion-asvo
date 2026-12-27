@@ -5,6 +5,6 @@ export const coverageModules = [
  'outing-form-validation.ts','outing-report-validation.ts','outing-report-options.ts','registration-rules.ts',
  'participation-rules.ts','volunteer-search-criteria.ts','registration-logistics.ts','registration-changes.ts',
  'participation-dates.ts','outing-logistics.ts','historical-import-plan.mjs','registration-mail-template.mjs','mail-cron.ts',
- 'migration-sql.mjs','local-demo.mjs',
+ 'migration-sql.mjs','local-demo.mjs','place-photo-types.ts','place-information.ts','place-association.ts','place-presentation.ts','place-validation.ts','place-hierarchy.ts',
  'navigation-context.ts','navigation-store.ts',
 ].map(name=>'lib/'+name);

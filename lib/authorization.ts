@@ -1,9 +1,10 @@
 /** Application permissions only. No provider grants, sessions, IO or cross-request cache. */
 export type StaffPrincipal={subject:string;grants:readonly {role:string;unit:string}[]}|null;
 export type PolicyResource={unit?:string;units?:readonly string[];createdBy?:string};
-type Rule='admin'|'general'|'registry'|'unit'|'operations'|'all-units'|'owned-collection';
+type Rule='admin'|'general'|'registry'|'unit'|'operations'|'all-units'|'owned-collection'|'place-selection';
 /** Executable operation/role/resource matrix. Unknown operations deny by default. */
 export const authorizationMatrix={
+ 'places.photos.manage':'general','places.read':'general','places.create':'general','places.update':'general','places.move':'general','places.set-status':'general','places.select':'place-selection',
  'administration.read':'admin','permissions.manage':'admin',
  'volunteers.read':'registry','volunteers.correct':'admin','volunteers.units':'registry',
  'volunteers.incident':'general','policies.verify':'admin','volunteers.import':'admin','policies.import':'admin',
@@ -25,6 +26,7 @@ export function allows(user:StaffPrincipal,operation:string,resource:PolicyResou
  if(!user||!Object.hasOwn(authorizationMatrix,operation))return false;
  const scope=staffScope(user),unit=(name?:string)=>scope.general||!!name&&scope.units.includes(name);
  switch(authorizationMatrix[operation as StaffOperation]){
+  case 'place-selection':return !!resource.unit&&(scope.general||scope.units.includes(resource.unit));
   case 'admin':return scope.admin;
   case 'general':return scope.general;
   case 'registry':return scope.general||scope.admin;

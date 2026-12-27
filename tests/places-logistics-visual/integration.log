@@ -1,0 +1,56 @@
+
+> coordinacion-asvo@1.0.0 test:places:logistics
+> node tests/registry-import/run-local.mjs place-information place-associations outing-editor outing-forms photo-uploads summary brief-contracts legacy-operation-contracts schema-migrations
+
+PostgreSQL local/CI verificado: 18.7
+Integración: place-information (base local desechable).
+{"suite":"place-information","checks":34,"disposable":true,"providers":"blocked"}
+OK: 1 grupos de integración; bases temporales retiradas, sin correos ni cargas reales.
+PostgreSQL local/CI verificado: 18.7
+Integración: place-associations (base local desechable).
+{"suite":"place-associations","checks":30,"disposable":true,"providers":"blocked by runner"}
+OK: 1 grupos de integración; bases temporales retiradas, sin correos ni cargas reales.
+PostgreSQL local/CI verificado: 18.7
+Integración: outing-editor (base local desechable).
+OK: guardado conjunto, fechas/cierre simultáneos, motivo de cupos, concurrencia, permisos y fallo de foto sin cambios parciales.
+OK: 1 grupos de integración; bases temporales retiradas, sin correos ni cargas reales.
+PostgreSQL local/CI verificado: 18.7
+Integración: outing-forms (base local desechable).
+OK: errores conjuntos del editor, alcance explícito, edición directa/herencia, versiones obsoletas, borrador sin asistencia y finalización bloqueada. Rollback local; cero cargas o correos reales.
+OK: 1 grupos de integración; bases temporales retiradas, sin correos ni cargas reales.
+PostgreSQL local/CI verificado: 18.7
+Integración: photo-uploads (base local desechable).
+(node:80677) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[sharepoint][diagnostic] {"stage":"sharepoint-upload","status":500,"codes":[]}
+OK: Graph simulado sin bloqueos, autorización previa, revalidación, reintentos, tiempos de espera/cargas tardías, compensación durable, referencias compartidas/fencing, editor/herencia y creación por bloques. Cero proveedores reales.
+OK: 1 grupos de integración; bases temporales retiradas, sin correos ni cargas reales.
+PostgreSQL local/CI verificado: 18.7
+Integración: summary (base local desechable).
+OK: Resumen filtra unidades, periodos, estados, 70, informes y cambios de inscripción.
+OK: 1 grupos de integración; bases temporales retiradas, sin correos ni cargas reales.
+PostgreSQL local/CI verificado: 18.7
+Integración: brief-contracts (base local desechable).
+(node:80696) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+OK: enlaces 70 tipados; inválidos/permisos/conflictos sin efectos, payload y vigencia, sustitución por persona, concurrencia, rollback de generación/revocación, reintentos y no-op auditado; sin red ni correo.
+OK: 1 grupos de integración; bases temporales retiradas, sin correos ni cargas reales.
+PostgreSQL local/CI verificado: 18.7
+Integración: legacy-operation-contracts (base local desechable).
+(node:80706) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+OK: contratos legacy explícitos, errores múltiples, redirects compatibles sin confirmaciones falsas, rollback/reintento, no-op, conflictos de unidad/serie, foto idempotente y terminales; sin red real.
+OK: 1 grupos de integración; bases temporales retiradas, sin correos ni cargas reales.
+PostgreSQL local/CI verificado: 18.7
+Integración: schema-migrations (base local desechable).
+OK: base vacía, estado/plan sin escrituras, registro/checksum/fecha y segunda ejecución.
+OK: adopción compatible, extensiones históricas, restricción validada y marcas/datos/cola/enlaces intactos.
+OK: migraciones de fotos/correo sobre baseline adoptada: contenido e historial intactos, intentos legados en revisión sin reenvío; segunda ejecución sin cambios.
+OK: adopción incompatible no escribe ni repara columnas/defaults/FK/índice/función/referencias.
+OK: checksum aplicado modificado detiene consulta y ejecución antes de escribir.
+OK: fallo intermedio revierte DDL/datos/marca de esa migración; reintento conserva pasos confirmados.
+OK: dos ejecutores simultáneos serializados; una aplicación y una marca por migración.
+OK: esquema de pruebas de importación usa el mismo ejecutor sin escribir en public.
+Bases y archivos temporales retirados; sin beta, mensajes ni proveedores reales.
+OK: 1 grupos de integración; bases temporales retiradas, sin correos ni cargas reales.
+Clúster desechable retirado; ninguna conexión a beta.

@@ -1,0 +1,63 @@
+{
+  "runtime": "v26.13.1",
+  "postgres": "18.7",
+  "method": "SQL real de la base ficticia comprobada",
+  "places": [
+    {
+      "id": "648cd482-a567-49af-a4f3-258b3ca27cc8",
+      "name": "Centro ficticio CUA editado",
+      "parent_id": null,
+      "active": true,
+      "version": "8",
+      "aliases": [
+        "Centro local",
+        "Sitio de prueba"
+      ],
+      "latitude": 0,
+      "longitude": 0,
+      "transport": "Transporte ficticio conservado",
+      "food": null
+    },
+    {
+      "id": "c32267c1-7010-409b-87bd-9933762a9dc7",
+      "name": "Estación móvil ficticia",
+      "parent_id": null,
+      "active": true,
+      "version": "5",
+      "aliases": [],
+      "latitude": null,
+      "longitude": null,
+      "transport": null,
+      "food": "Alimentación ficticia para revisión"
+    }
+  ],
+  "history": [
+    {
+      "operation": "activate",
+      "count": 2
+    },
+    {
+      "operation": "create",
+      "count": 2
+    },
+    {
+      "operation": "deactivate",
+      "count": 2
+    },
+    {
+      "operation": "move",
+      "count": 3
+    },
+    {
+      "operation": "update",
+      "count": 3
+    }
+  ],
+  "counts": {
+    "places": 30,
+    "audit": 12,
+    "mail": 0,
+    "outings": 0,
+    "volunteers": 0
+  }
+}

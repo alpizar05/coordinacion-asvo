@@ -1,8 +1,9 @@
-const detailPattern = /^\/coordinacion\/(?:registro\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|salidas\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?:\/resumen)?|colecciones\/(?:automaticas|manuales)\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/;
+const detailPattern = /^\/coordinacion\/(?:(?:registro|lugares)\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|salidas\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?:\/resumen)?|colecciones\/(?:automaticas|manuales)\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/;
 const criteria: Record<string, string[]> = {
   '/coordinacion': ['unidad','dias','pestana'],
   '/coordinacion/inscripciones': ['estado','unidad','desde','hasta'],
   '/coordinacion/informes': ['estado','unidad','desde','hasta'],
+  '/coordinacion/lugares': ['buscar','tipo','estado','pagina'],
   '/coordinacion/registro': ['buscar','unidad','pagina'],
   '/coordinacion/convocatorias': ['salidaBuscar','salidaUnidad','salidaEstado','salidaAcceso','salidaOrden','serieBuscar','serieTipo','serieDisponibilidad'],
 };
@@ -31,6 +32,8 @@ export function navigationLabel(destination: string): string {
   const path=destination.split('?')[0];
   if(path==='/coordinacion')return 'Volver a Resumen';
   if(path==='/coordinacion/inscripciones')return 'Volver a solicitudes de inscripción';
+  if(path==='/coordinacion/lugares')return 'Volver a lugares';
+  if(path.startsWith('/coordinacion/lugares/'))return 'Volver a la ficha del lugar';
   if(path==='/coordinacion/registro')return 'Volver a voluntariado';
   if(path==='/coordinacion/informes')return 'Volver a informes de salida';
   if(path==='/coordinacion/convocatorias')return 'Volver a convocatorias de salida';
@@ -46,7 +49,7 @@ function validFrame(value: unknown): value is NavigationFrame {
   if(!value || typeof value!=='object')return false;
   const c=value as NavigationFrame;
   return typeof c.destination==='string' && navigationDestination(c.destination)===c.destination
-    && typeof c.anchor==='string' && /^(?:inscripcion|salida|persona|informe|participacion|bloque|serie-automaticas|serie-manuales|summary-review|summary-no-lead|summary-report|summary-upcoming|transporte|alimentacion)-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(c.anchor)
+    && typeof c.anchor==='string' && /^(?:lugar|inscripcion|salida|persona|informe|participacion|bloque|serie-automaticas|serie-manuales|summary-review|summary-no-lead|summary-report|summary-upcoming|transporte|alimentacion)-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(c.anchor)
     && (c.list===undefined || /^[a-z-]{1,60}$/.test(c.list))
     && (c.index===undefined || (Number.isSafeInteger(c.index)&&c.index>=0))
     && (c.neighbors===undefined || (Array.isArray(c.neighbors)&&c.neighbors.length<=16&&c.neighbors.every(id=>typeof id==='string'&&/^[a-z-]+-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id))))
@@ -101,6 +104,7 @@ export function navigationResetList(before:string,after:string):string|undefined
     const old=new URL(before,'https://asvo.invalid');
     return ['serieBuscar','serieTipo','serieDisponibilidad'].some(key=>old.searchParams.get(key)!==url.searchParams.get(key))?'series':'outings';
   }
+  if(url.pathname==='/coordinacion/lugares')return 'places';
   if(url.pathname==='/coordinacion/registro')return 'volunteers';
   if(url.pathname==='/coordinacion/inscripciones')return 'requests';
   if(url.pathname==='/coordinacion/informes')return 'reports';

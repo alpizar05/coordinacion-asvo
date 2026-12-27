@@ -4,7 +4,7 @@ import {resolve,dirname,relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import parser from 'next/dist/compiled/babel/parser.js';
 const root=fileURLToPath(new URL('../',import.meta.url));
-const services=['volunteer-profile','outing-unit-conflict','staff-outing-management','outing-series','create-staff-outing','legacy-entry-management','staff-registration-cases','staff-registration-queries','staff-report-cases','staff-communications'].map(name=>'lib/'+name+'.ts');
+const services=['place-photo-sources','place-photo-management','outing-place-information','outing-place-association','place-store','place-management','place-queries','volunteer-profile','outing-unit-conflict','staff-outing-management','outing-series','create-staff-outing','legacy-entry-management','staff-registration-cases','staff-registration-queries','staff-report-cases','staff-communications'].map(name=>'lib/'+name+'.ts');
 const actions=readdirSync(resolve(root,'app/actions')).filter(name=>name.endsWith('.ts')).map(name=>'app/actions/'+name);
 const fresh=new Set([...actions,...services]),cache=new Map();
 function walk(node,visit){if(!node||typeof node!=='object')return;visit(node);for(const value of Object.values(node))if(Array.isArray(value))value.forEach(n=>walk(n,visit));else if(value&&typeof value==='object')walk(value,visit);}

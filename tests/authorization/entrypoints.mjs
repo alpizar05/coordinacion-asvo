@@ -1,5 +1,8 @@
 /** Surface inventory: exact public exports, including compatibility delegates. Not an authorization proof. */
 export const entrypoints={
+ 'app/actions/place-photos.ts':{loadPlacePhotoGallery:'places.select',savePlacePhoto:'places.photos.manage'},
+ 'app/api/lugares/fotos/[id]/route.ts':{GET:'places.select'},
+ 'app/actions/places.ts':{findOutingPlaces:'places.select',loadOutingPlaceInformation:'places.select',savePlace:'places.update',searchPlaceParents:'places.read',loadPlaceParent:'places.read',reviewPlaceStructure:'places.read'},
  'app/actions/session.ts':{login:'session.login',logout:'session.logout'},
  'app/actions/administration.ts':{grant:'permissions.manage'},
  'app/actions/communications.ts':{createOutingInvitation:'invitations.generate',generateBrief:'briefs.generate',revokeBrief:'briefs.revoke',sendReportReminder:'reports.remind'},

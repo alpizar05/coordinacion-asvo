@@ -1,0 +1,29 @@
+
+> coordinacion-asvo@1.0.0 test:places:photos:visual
+> node tests/places-photos-visual/fixture.mjs
+
+FIXTURE FOTOS listo: copia temporal y PostgreSQL 18.7 desechable; localhost:3049/audit/places
+▲ Next.js 16.4.5 (webpack)
+- Local:         http://127.0.0.1:3049
+- Network:       http://127.0.0.1:3049
+✓ Ready in 272ms
+✓ Running next.config.ts took 116ms
+[test-next-metadata-offline-double]
+[test-next-metadata-offline-double]
+- Experiments (use with caution):
+  · serverActions
+
+ GET /audit/places?target=catalogue 307 in 62ms (next.js: 34ms, application-code: 28ms)
+ GET /coordinacion/lugares/22222222-2222-4222-8222-000000000001 200 in 922ms (next.js: 690ms, application-code: 232ms)
+ POST /coordinacion/lugares/22222222-2222-4222-8222-000000000001 200 in 2.9s (next.js: 12ms, application-code: 2.9s)
+  └─ ƒ savePlacePhoto("22222222-2222-4222-8222-000000000001", {}) in 2302ms app/actions/place-photos.ts
+ POST /coordinacion/lugares/22222222-2222-4222-8222-000000000001 200 in 2.5s (next.js: 6ms, application-code: 2.5s)
+  └─ ƒ savePlacePhoto("22222222-2222-4222-8222-000000000001", {}) in 2290ms app/actions/place-photos.ts
+ GET /coordinacion/lugares/22222222-2222-4222-8222-000000000001 200 in 149ms (next.js: 5ms, application-code: 144ms)
+ GET /api/lugares/fotos/feea7872-09a9-4aa9-8191-40a59eff56e3?anchor=22222222-2222-4222-8222-000000000001&kind=catalogue&v=tarjeta&resource=22222222-2222-4222-8222-000000000001 200 in 256ms (next.js: 224ms, application-code: 32ms)
+ GET /coordinacion/lugares 200 in 103ms (next.js: 41ms, application-code: 63ms)
+ GET /coordinacion/lugares?buscar=Sector+ficticio+R%C3%ADo 200 in 27ms (next.js: 1.6ms, application-code: 25ms)
+ GET /coordinacion/lugares/22222222-2222-4222-8222-000000000003?navContext=dabcbe37-951b-42fd-b3b4-7504628527d5 200 in 63ms (next.js: 24ms, application-code: 39ms)
+ GET /coordinacion/lugares?buscar=Sector+ficticio+R%C3%ADo 200 in 27ms (next.js: 1.7ms, application-code: 25ms)
+[?25h
+Copia y clúster de Lugares retirados.

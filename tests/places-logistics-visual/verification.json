@@ -1,0 +1,45 @@
+{
+  "recordedAt": "2026-12-27T13:29:38.031485+00:00",
+  "runtime": {
+    "node": "26.13.1",
+    "npm": "11.7.0",
+    "postgres": "18.7"
+  },
+  "automated": {
+    "unit": {
+      "passed": 147,
+      "log": "unit.log"
+    },
+    "placeInformation": {
+      "checks": 34,
+      "log": "integration.log"
+    },
+    "previousAssociatedChecks": 30,
+    "regressionGroups": [
+      "outing-editor",
+      "outing-forms",
+      "photo-uploads",
+      "summary",
+      "brief-contracts",
+      "legacy-operation-contracts",
+      "schema-migrations"
+    ],
+    "authorization": "final-integration.log",
+    "types": "types.log",
+    "lint": "lint.log",
+    "format": "format.log",
+    "contracts": "contracts.log",
+    "build": "build.log"
+  },
+  "cua": {
+    "matrix": "../../docs/modulo-lugares/matriz-visual-logistica.json",
+    "persistence": "persistence.json",
+    "limited": true
+  },
+  "cleanup": "cleanup.json",
+  "revision": "revision.json",
+  "historicalMigration": "paused",
+  "betaAccess": false,
+  "published": false,
+  "providers": "simulated or blocked"
+}

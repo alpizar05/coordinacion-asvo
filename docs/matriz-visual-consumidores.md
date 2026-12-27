@@ -155,3 +155,21 @@ La [verificación de ocho recorridos en desktop y celular](matriz-visual-registr
 [Informe final](cierre-matriz-visual.md): revisión de todas las celdas, trazabilidad por ruta/viewport/rol, 40 celdas de distribución y una apertura de clonado devueltas a P, sin promover pendientes o bloqueadas. Nueva CUA de 92 observaciones/57 capturas y PostgreSQL 18.7; Escape durante pending conserva ahora el origen cuando no puede cerrar la operación. Types/lint/formato, 108 unitarias, ocho controles CI, contratos, 24 grupos SQL, 12 regresiones de efectos, siete DOM y siete controles de evidencia correctos. Fixtures retirados; sin publicación.
 
 Los balances de cada etapa anterior son históricos, no el total vigente: consultar JSON/cierre. Las aprobaciones conservan su afirmación acotada y rol realmente observado. Contextos completos, otras variantes y matrices externas siguen pendientes.
+
+## Extensión local: Lugares (etapa 3)
+
+La nueva familia se registra en la [matriz específica de Lugares](modulo-lugares/matriz-visual-gestion.json) y el [informe de implementación](modulo-lugares/gestion-coordinacion.md). Usa consumidores de producción en copia aislada, CUA 1366×900 y 390×844 y PostgreSQL 18.7 desechable. Sus celdas son una extensión de la matriz, no una reclasificación de las 1032 celdas históricas ni de sus contadores. CUA, SQL, simulación de fallos y controles no ejecutados están separados; no completa lectores hablados, dispositivos ni infraestructura.
+
+La [etapa 4 de Lugares y convocatorias](modulo-lugares/integracion-convocatorias.md) añade una [matriz específica](modulo-lugares/matriz-visual-convocatorias.json) de identidad/snapshots y sus consumidores. Mantiene separados SQL, Graph simulado, CUA y controles pendientes; no altera los totales históricos ni acredita la matriz global.
+
+### Extensión local — Lugares y logística (etapa 5)
+
+[Informe](modulo-lugares/logistica-y-snapshots.md) y [matriz específica](modulo-lugares/matriz-visual-logistica.json). CUA y commits ficticios de edición individual desktop/celular y cambio común móvil; PDP/70 móvil, sin metadata interna en las respuestas observadas. La consulta de Próximas salidas tiene regresión SQL; su nuevo desglose no se presenta como CUA. No se alteran los totales históricos ni se completan lectores hablados, dispositivos físicos u otros motores por esta extensión.
+
+### Extensión local — fotografías de Lugares (etapa 6)
+
+[Informe](modulo-lugares/fotografias.md) y [matriz específica](modulo-lugares/matriz-visual-fotografias.json): carga de catálogo con primer fallo y reintento, bloqueo de pestañas, copia/portada individual móvil, fotos comunes desktop y copia pública conservada tras edición maestra. SQL confirma originales compartidos y cero comunicaciones. La clasificación final del proveedor como error general se verificó por acción/SQL, pendiente de repetir su CUA; captura inicial histórica conservada. No modifica totales históricos ni completa lectores/dispositivos/otros motores.
+
+### Cierre local de Lugares — etapa 8
+
+[Auditoría integral](modulo-lugares/auditoria-final.md): regresión CUA nueva de edición/foco/ARIA, descarte, fotos con error general, pending/reintento y regreso a catálogo filtrado. SQL confirma una foto, un evento y cero comunicaciones. Solo se cierra la presentación general del error de proveedor en la matriz específica de fotos; no se alteran totales históricos ni se completa la matriz global, lectores, dispositivos o contactos.

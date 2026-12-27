@@ -1,0 +1,45 @@
+{
+  "recordedAt": "2026-12-27T12:40:20.967Z",
+  "runtime": {
+    "node": "v26.13.1",
+    "npm": "11.7.0",
+    "postgres": "18.7"
+  },
+  "automated": {
+    "unit": {
+      "passed": 143,
+      "log": "unit.log"
+    },
+    "associations": {
+      "checks": 30,
+      "log": "association-final.log",
+      "previousRegressionRun": "integration.log"
+    },
+    "regressionGroups": [
+      "outing-editor",
+      "outing-forms",
+      "photo-uploads",
+      "manual-series-contracts",
+      "staff-forms",
+      "schema-migrations"
+    ],
+    "placesAuthorization": {
+      "log": "places-authorization.log"
+    },
+    "types": "typecheck.log",
+    "lint": "lint.log",
+    "contracts": "contracts.log",
+    "format": "format.log",
+    "build": "build.log"
+  },
+  "cua": {
+    "matrix": "../../docs/modulo-lugares/matriz-visual-convocatorias.json",
+    "persistence": "persistence.json",
+    "scope": "Real local commits; no external services; not exhaustive"
+  },
+  "cleanup": "cleanup.json",
+  "revision": "revision.json",
+  "historicalMigration": "paused",
+  "betaAccess": false,
+  "published": false
+}

@@ -1,9 +1,13 @@
+import {parsePhotoMetadata} from './photo-metadata';
+import {selectedPhotoSource,insertSelectedPhoto,type PhotoSource} from './place-photo-sources';
+import {resolvePlaceInformation,writePlaceInformation,copyInformationFields} from './outing-place-information';
+import {resolveOutingPlace,storedPlaceGroup,writeOutingPlace} from './outing-place-association';
 import {outingSeriesVersion} from "./outing-editor";
 import {type FormResult} from "./form-result";
 import {allows, canOperate, requireStaff} from "./auth";
 import {inheritGeneralPhotos, saveGeneralPhotos} from "./outing-inheritance";
 import {registrationToday} from "./outing-invitations";
-import {commonOutingFields} from "./collection-fields";
+import {commonOutingFields,hasCommonField} from "./collection-fields";
 import {audit, field, outingIsEditable} from "./registration";
 import {outingUnitHasConflict} from "./outing-unit-conflict";
 
@@ -39,12 +43,12 @@ export async function saveCommonSeries(tx:import("./registration").Transaction,i
     if (fields.some(item => item.required && !field(form, item.name))) {
       return {error:'Completá el título y el lugar si los seleccionaste para actualizar.'};
     }
-    const [request] = await tx`select id from requests where id=${id} for update`;
+    const [request] = await tx`select id,place_id,place_snapshot,place_information,outing_defaults from requests where id=${id} for update`;
     await tx`select id from outings where request_id=${id} order by id for update`;
     if (!request) return {error:'La solicitud de apoyo ya no está disponible.'};
     if(field(form,'version')!==await outingSeriesVersion(tx,id))return {error:'Los datos comunes o sus bloques cambiaron. Recargá antes de guardar.'};
-    const blocks = await tx<{ id: string; unit: string; status: string; outing_overrides: string[] }[]>`
-      select id,unit,status,outing_overrides from outings where request_id=${id}`;
+    const blocks = await tx<{ id: string; unit: string; status: string; outing_overrides: string[];place_id:string|null;place_snapshot:unknown;place_information:unknown;location:string }[]>`
+      select id,unit,status,outing_overrides,place_id,place_snapshot,place_information,location from outings where request_id=${id}`;
     if (!allows(user,'series.common-edit',{units:blocks.map(block=>block.unit)})) {
       return {error:'Necesitás permiso para gestionar todos los bloques.'};
     }
@@ -63,8 +67,16 @@ export async function saveCommonSeries(tx:import("./registration").Transaction,i
         return {error:'El cambio de unidad afectaría inscripciones activas o pendientes en un bloque que hereda la unidad.'};
       }
     }
-    if(photos&&!blocks.some(block=>block.id===photoSource))return {fieldErrors:{photoSource:'Elegí un bloque de esta serie con portada.'}};
-    if(photos&&!(await tx`select 1 from outing_photos where outing_id=${photoSource} and position=1`).length)return {error:'La portada del bloque seleccionado ya no está disponible. Actualizá la serie.'};
+    const fromPlace=photos&&!!field(form,'commonPlacePhotos');
+    const photoPlan=fromPlace?parsePhotoMetadata(field(form,'commonPlacePhotos')):null;
+    if(photoPlan&&(Object.keys(photoPlan.fieldErrors).length||!photoPlan.photos.length||photoPlan.photos.some(p=>p.kind!=='gallery'||!p.place)))return {fieldErrors:photoPlan.fieldErrors.photos?photoPlan.fieldErrors:{...photoPlan.fieldErrors,photos:'Elegí entre una y seis fotos del lugar o superiores.'}};
+    if(photos&&!fromPlace&&!blocks.some(block=>block.id===photoSource))return {fieldErrors:{photoSource:'Elegí un bloque de esta serie con portada.'}};
+    if(photos&&!fromPlace&&!(await tx`select 1 from outing_photos where outing_id=${photoSource} and position=1`).length)return {error:'La portada del bloque seleccionado ya no está disponible. Actualizá la serie.'};
+    const oldPlace=storedPlaceGroup({...request,location:request.outing_defaults?.location??''});
+    const place=fields.some(f=>f.name==='location')?await resolveOutingPlace(tx,{actor:user.subject,context:{kind:'request',id},form,current:oldPlace,location:field(form,'location')}):null;
+    const placePhotoSources=new Map<string,PhotoSource>();
+    if(photoPlan)for(const p of photoPlan.photos)placePhotoSources.set(p.id!,await selectedPhotoSource(tx,user,{kind:'request',id},p.id!,p.place,place?place.group.place_id:oldPlace.place_id));
+    const info=await resolvePlaceInformation(tx,{form,actor:user.subject,context:{kind:'request',id},anchorId:place?place.group.place_id:oldPlace.place_id,before:request.place_information,values:{...request.outing_defaults,...Object.fromEntries(fields.map(f=>[f.name,field(form,f.name)]))},allowed:new Set(fields.map(f=>f.name))});
     if (support) {
       await tx`update requests set organization=${field(form,'organization')},contact=${field(form,'contact')},
         area=${field(form,'area')},activity=${field(form,'activity')},plan=${field(form,'plan')} where id=${id}`;
@@ -72,16 +84,21 @@ export async function saveCommonSeries(tx:import("./registration").Transaction,i
     }
     if (fields.length) {
       const updates = Object.fromEntries(fields.map(item => [item.name, field(form, item.name)]));
+      // Adding a common logistics key must not turn earlier block-owned conditions into inherited data.
+      for(const item of fields.filter(f=>!hasCommonField(request.outing_defaults??{},f.name))){const own=blocks.filter(b=>!b.outing_overrides.includes(item.name));if(own.length){await tx`update outings set outing_overrides=array_append(outing_overrides,${item.name}) where id=any(${own.map(b=>b.id)}::uuid[])`;await audit(tx,user.subject,'Conservó logística propia de bloques',id,JSON.stringify({field:item.name,blocks:own.map(b=>b.id)}));}}
       await tx`update requests set outing_defaults=coalesce(outing_defaults,'{}'::jsonb) || ${tx.json(updates)} where id=${id}`;
       for (const item of fields) {
-        const inheriting = editable.filter(block => !block.outing_overrides.includes(item.name));
+        const inheriting = editable.filter(block => hasCommonField(request.outing_defaults??{},item.name)&&!block.outing_overrides.includes(item.name));
         await tx`update outings set ${tx({ [item.name]: updates[item.name] })}
           where id=any(${inheriting.map(block => block.id)}::uuid[])`;
       }
+      await writePlaceInformation(tx,'request',id,request.place_information,info.information,user.subject);
+      for(const block of editable){const names=fields.filter(f=>hasCommonField(request.outing_defaults??{},f.name)&&!block.outing_overrides.includes(f.name)).map(f=>f.name);await writePlaceInformation(tx,'outing',block.id,block.place_information,copyInformationFields(block.place_information,info.information,names),user.subject);}
+      if(place){await writeOutingPlace(tx,'request',id,oldPlace,place.group,user.subject);for(const block of editable.filter(b=>!b.outing_overrides.includes('location')))await writeOutingPlace(tx,'outing',block.id,storedPlaceGroup(block),place.group,user.subject);}
       await audit(tx,user.subject,'Actualizó datos generales de convocatoria',id,fields.map(item => item.label).join(', '));
     }
     if (photos) {
-      await saveGeneralPhotos(tx,id,photoSource);
+      if(photoPlan){await tx`delete from request_outing_photos where request_id=${id}`;for(const [index,p]of photoPlan.photos.entries())await insertSelectedPhoto(tx,'request',id,index+1,placePhotoSources.get(p.id!)!,p.alt,p.credit,user.subject);await tx`update requests set outing_photos_initialized=true where id=${id}`;}else await saveGeneralPhotos(tx,id,photoSource);
       for (const block of editable.filter(block => !block.outing_overrides.includes('photos'))) {
         await inheritGeneralPhotos(tx,id,block.id);
       }

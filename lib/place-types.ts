@@ -1,0 +1,18 @@
+import type {FormResult} from './form-result';
+export const placeKinds=['conservation_area','protected_area','sector','station_project','education_site','community_site','other'] as const;
+export type PlaceKind=typeof placeKinds[number];
+export const placeTextFields=['shortName','description','technicalDescription','organizationLabel','internalNotes','province','canton','district','address','access','transport','food','lodging','equipment','source','verifiedOn'] as const;
+export type PlaceTextField=typeof placeTextFields[number];
+export type PlaceOwnFields={name:string;kind:PlaceKind;aliases:string[];latitude:number|null;longitude:number|null}&Record<PlaceTextField,string|null>;
+export type PlaceField=keyof PlaceOwnFields|'id'|'parentId'|'active'|'expectedVersion'|'expectedChainVersion'|'creationIntent'|'confirmEligibilityImpact'|'values'|'query';
+export type PlaceCreateCommand={creationIntent:string;parentId:string|null;active:boolean;expectedChainVersion:string|null;values:PlaceOwnFields};
+export type PlaceEditCommand={id:string;expectedVersion:string;values:PlaceOwnFields};
+export type PlaceMoveCommand={id:string;expectedVersion:string;parentId:string|null;expectedChainVersion:string;confirmEligibilityImpact:boolean};
+export type PlaceStatusCommand={id:string;expectedVersion:string;active:boolean;expectedChainVersion:string;confirmEligibilityImpact:boolean};
+export type PlaceNode={id:string;name:string;kind:PlaceKind;parentId:string|null;active:boolean;version:string};
+export type PlaceSelectionItem={id:string;name:string;kind:PlaceKind;path:{id:string;name:string}[];selectionVersion:string};
+export type PlaceDetail=PlaceNode&{values:PlaceOwnFields;path:PlaceNode[];eligible:boolean;chainVersion:string};
+export type PlaceImpact={id:string;version:string;parentId:string|null;chainVersion:string;descendants:number;affectedEligible:number;parentEligible:boolean;eligible:boolean};
+export type PlaceMutationResult=FormResult<PlaceField,{id:string;version:string;outcome:'created'|'updated'|'moved'|'status-changed'|'unchanged'|'replayed'}>;
+export type PlaceQueryResult<T>={data:T;error?:never}|{data?:never;error:string};
+export type PlaceSelectionContext={kind:'create';unit:string}|{kind:'outing'|'request';id:string};
