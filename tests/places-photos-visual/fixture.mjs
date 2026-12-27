@@ -9,7 +9,7 @@ try{
  await sql`insert into grants(subject,role,unit)values('local-coordination','general',''),('local-admin','admin','')`;
  const ids=['22222222-2222-4222-8222-000000000001','22222222-2222-4222-8222-000000000002','22222222-2222-4222-8222-000000000003'];
  for(let i=0;i<28;i++){const values=fixtureOwn(i===0?'Área ficticia del Norte':i===1?'Parque ficticio Verde':i===2?'Sector ficticio Río':`Sitio ficticio ${String(i).padStart(2,'0')}`);if(i===0){values.description='Descripción ficticia de área';values.transport='Transporte habitual del área; coordinar disponibilidad';values.food='Cocina habitual; confirmar provisiones';}if(i===1){values.access='Acceso ficticio por sendero principal';values.equipment='Botas y equipo habitual ficticio';values.internalNotes='INTERNAL-NOT-FOR-PUBLIC';}if(i===2){values.transport='Transporte habitual del sector; sin reserva';values.lodging='Refugio habitual; disponibilidad por confirmar';}const{name,kind,...fields}=values;await sql`insert into places(id,name,kind,parent_id,active,fields,created_by,creation_intent_id,creation_payload_hash)values(${ids[i]||crypto.randomUUID()},${name},${kind},${i===1?ids[0]:i===2?ids[1]:null},${i!==27},${sql.json(fields)},'fixture',${crypto.randomUUID()},${'a'.repeat(64)})`;}
- 
+
  const picture=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jXioAAAAASUVORK5CYII=','base64');
  const requests=['33333333-3333-4333-8333-000000000010','33333333-3333-4333-8333-000000000020'];
  const outingIds=['33333333-3333-4333-8333-000000000011','33333333-3333-4333-8333-000000000021','33333333-3333-4333-8333-000000000022'];

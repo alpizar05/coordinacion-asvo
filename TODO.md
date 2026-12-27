@@ -225,4 +225,3 @@ Auditoría visual local: [UI/UX de Coordinación](docs/auditoria-uiux-coordinaci
 - [ ] **Verificar visualmente el importador ampliado en desktop y celular.** Complementos, diferencias, campos desmarcados/vacíos, confirmación reiniciada, errores, foco y reintento; no sustituir esta revisión por SQL o compilación.
 
 - [x] **Aplicar únicamente 0005 en Neon con autorización.** Plan previo con una sola migración pendiente, respaldo lógico privado de las tablas afectadas y hashes de columnas anteriores conservados: 200 personas/199 pólizas; tablas de lotes y cambios vacías y ninguna migración pendiente. [Registro y límites del respaldo](docs/importacion-ampliada-voluntariado.md#aplicación-autorizada-de-0005-en-neon). No se ejecutó la importación real.
-
