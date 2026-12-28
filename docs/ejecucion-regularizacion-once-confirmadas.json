@@ -1,0 +1,127 @@
+{
+  "at": "2026-12-28T22:59:10.343Z",
+  "planHash": "323a19bd328bf3d4a3b7303fe8e72e41474343a142e625118c5de1ef0caaa75f",
+  "backupSha256": "144beef162786f69af7ef0574917795bfc2064847e1d0e808b345bfae207b465",
+  "migration": "0016_historical_operational_links",
+  "verificationOnly": true,
+  "outingsCreated": 7,
+  "registrationsLinked": 11,
+  "mailSent": false,
+  "originalsUnchanged": true,
+  "outings": [
+    {
+      "id": "05e523a0-ebce-500c-ae17-a34d50a774cb",
+      "title": "Voluntariado · Archipiélago Islas Murciélago · Estación Biológica Isla San José",
+      "unit": "Control y Protección/COVIRENA",
+      "starts": "2026-12-28",
+      "ends": "2027-01-03",
+      "capacity": 2,
+      "status": "confirmada",
+      "listed": false,
+      "registrations": 2,
+      "reports": 0
+    },
+    {
+      "id": "b5cd8a80-82e3-5e4b-a79f-bf805180d387",
+      "title": "Voluntariado · Parque Nacional Cahuita",
+      "unit": "Control y Protección/COVIRENA",
+      "starts": "2026-12-26",
+      "ends": "2026-12-27",
+      "capacity": 2,
+      "status": "completada",
+      "listed": false,
+      "registrations": 2,
+      "reports": 0
+    },
+    {
+      "id": "36af9935-5cbf-5788-a242-2d81b2056a3b",
+      "title": "Voluntariado · Parque Nacional Corcovado · Sector San Pedrillo",
+      "unit": "Voluntariado General",
+      "starts": "2026-12-27",
+      "ends": "2027-01-03",
+      "capacity": 2,
+      "status": "confirmada",
+      "listed": false,
+      "registrations": 2,
+      "reports": 0
+    },
+    {
+      "id": "88a38a2d-e126-5913-a9af-405bb150bf8f",
+      "title": "Voluntariado · Parque Nacional Guanacaste · Sector Pocosol",
+      "unit": "Control y Protección/COVIRENA",
+      "starts": "2026-12-27",
+      "ends": "2027-01-03",
+      "capacity": 2,
+      "status": "confirmada",
+      "listed": false,
+      "registrations": 2,
+      "reports": 0
+    },
+    {
+      "id": "7d64a174-6ef3-5416-a414-b47728249268",
+      "title": "Voluntariado · Parque Nacional La Cangreja",
+      "unit": "Voluntariado General",
+      "starts": "2026-12-30",
+      "ends": "2027-01-02",
+      "capacity": 1,
+      "status": "confirmada",
+      "listed": false,
+      "registrations": 1,
+      "reports": 0
+    },
+    {
+      "id": "fc1ab2ee-f467-51b0-a800-c1407e012439",
+      "title": "Voluntariado · Parque Nacional Volcán Tenorio",
+      "unit": "Voluntariado General",
+      "starts": "2026-12-22",
+      "ends": "2026-12-27",
+      "capacity": 1,
+      "status": "confirmada",
+      "listed": false,
+      "registrations": 1,
+      "reports": 0
+    },
+    {
+      "id": "ea57ce1a-1d43-5dcb-a74c-f81d9dc4786e",
+      "title": "Voluntariado · Refugio Nacional de Vida Silvestre Bahía Junquillal",
+      "unit": "Voluntariado General",
+      "starts": "2026-12-20",
+      "ends": "2026-12-27",
+      "capacity": 1,
+      "status": "confirmada",
+      "listed": false,
+      "registrations": 1,
+      "reports": 0
+    }
+  ],
+  "links": 11,
+  "protectedTablesUnchanged": 63,
+  "archive": {
+    "principal": 3079,
+    "reserve": 1296
+  },
+  "deployment": {
+    "commit": "48ad6d702bb94ee90cf276a7b74529862be480af",
+    "state": "success",
+    "url": "https://vercel.com/asvo-coordinacion/coordinacion-asvo/7GBy7PsBJAd9NShgo9Fhw6zBfSs4"
+  },
+  "backup": {
+    "bytes": 6511860,
+    "sha256": "144beef162786f69af7ef0574917795bfc2064847e1d0e808b345bfae207b465",
+    "structureReadable": true,
+    "restoreTestExecuted": false
+  },
+  "uiVerification": {
+    "method": "CUA Chrome, sesión Coordinación general, solo lectura",
+    "checks": [
+      "Estado Todos: 7 de 7 convocatorias",
+      "Cahuita completada con 2/2 inscripciones",
+      "Documento original ofrece Gestionar en salida vinculada",
+      "Resumen: Cahuita en Informes pendientes y sin 70 asignado"
+    ],
+    "limitations": [
+      "Matriz visual exhaustiva no ejecutada",
+      "Lectores hablados y dispositivos físicos no probados"
+    ]
+  }
+}

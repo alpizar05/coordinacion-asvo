@@ -37,6 +37,14 @@ Repetición: `source scripts/local-env.zsh`; `node tests/registry-import/run-loc
 
 ## Ejecución y pendientes
 
-El cotejo de solo lectura contra producción encontró exactamente las once referencias esperadas con persona vinculada. La aplicación productiva se registra por separado al confirmarse. Requiere respaldo y 0016 antes de publicar los lectores y ejecutar la creación. No se repite la importación.
+El cotejo de solo lectura contra producción encontró exactamente las once referencias esperadas con persona vinculada. La aplicación productiva quedó confirmada el 28/12/2026. Se creó respaldo privado de 6.511.860 bytes, con SHA-256 y estructura comprobados mediante pg_restore --list (sin prueba de restauración en esta ejecución), y se aplicó únicamente 0016 antes del despliegue. Vercel confirmó `48ad6d7`. Se crearon siete salidas y once inscripciones operativas vinculadas: no se repitió la creación. [Recibo agregado y evidencia](ejecucion-regularizacion-once-confirmadas.json). No se repite la importación.
 
 Cahuita queda pendiente de informe y de designación expresa de responsable; no se asigna uno por interés declarado. La matriz visual completa, lectores hablados y dispositivos físicos no están certificados por esta prueba SQL. Las 327 participaciones originalmente completadas son otra tarea de presentación/estadísticas, aún pendiente.
+
+### Comprobación posterior
+
+SQL de solo lectura confirmó 7 salidas, 11 vínculos, estados/cupos previstos y cero informes nuevos. Se conservaron las huellas de **63 tablas protegidas**, incluidas todas las tablas originales del lote, personas, pólizas, lugares, permisos y cola. Las seis tablas operativas que debían cambiar son requests, outings, registrations, audit y las dos proyecciones de destinos derivadas por triggers; esas proyecciones contienen los destinos de las nuevas fichas. No se presentan como alteración del archivo. El control del ejecutor se corrigió para distinguir esas proyecciones esperadas de las tablas protegidas; después del commit solo se ejecutó verificación, no otra creación.
+
+El balance archivístico permanece en 3079 documentos principales y 1296 de reserva. Los 11 originales siguen en la reserva documental como fuentes vinculadas, sin doble conteo de participaciones en Trayectoria. La reserva restante, las canceladas y Xinia no se modificaron.
+
+CUA de producción verificó la lista **7 de 7** con Estado → Todos, Cahuita completada con 2/2 inscripciones, el enlace del documento original a la salida y Cahuita en Informes pendientes con responsable 70 por definir. El filtro inicial de abiertas sigue funcionando como antes y no muestra las confirmadas/completadas: para ver las siete se usa `/coordinacion/convocatorias?salidaEstado=`. Junquillal y Tenorio también aparecen en seguimiento de informes por fecha finalizada, sin que el sistema haya cambiado automáticamente su estado confirmada.
