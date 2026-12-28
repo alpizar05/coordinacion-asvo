@@ -35,7 +35,7 @@ async function row(tx:Tx,id:string):Promise<ManagedRow>{
  const [r]=await tx<ManagedRow[]>`${historicalDocumentsQuery(tx,'management')} select d.*,m.overrides,m.places,m.queue_entered_at,
  (select e.parent_id from edges e join documents p on p.id=e.parent_id and p.batch_id=e.batch_id where e.child_id=d.id and e.batch_id=d.batch_id and p.entity='salidas' limit 1) outing_id
  from visible d left join asvo_history.management m on m.record_id=d.id where d.id=${id}`;
- if(!r||!editable(r.entity))fail('El registro no admite esta gestión.');if(r.management_conflict)fail('El lote cambió después de la última edición. Revisá las versiones antes de continuar.');return r;
+ if(!r||!editable(r.entity))fail('El registro no admite esta gestión.');if((await tx`select 1 from asvo_history.operational_links where record_id=${id}`).length)fail('La inscripción ya está vinculada a una salida operativa. Gestionála desde esa salida; el original histórico se conserva.');if(r.management_conflict)fail('El lote cambió después de la última edición. Revisá las versiones antes de continuar.');return r;
 }
 async function family(tx:Tx,outingId:string){const rows=await tx<ManagedRow[]>`${historicalDocumentsQuery(tx,'management')} select d.*,m.overrides,m.places,m.queue_entered_at,${outingId}::text outing_id from visible d left join asvo_history.management m on m.record_id=d.id where d.entity='inscripciones' and d.scope='principal' and exists(select 1 from edges e where e.child_id=d.id and e.batch_id=d.batch_id and e.parent_id=${outingId}) order by d.id`;if(rows.some(r=>r.management_conflict))fail('Una inscripción tiene cambios sobre otra versión del lote. Revisá esa fuente antes de gestionar cupos.');return rows;}
 function currentValues(r:ManagedRow):HistoricalValues{

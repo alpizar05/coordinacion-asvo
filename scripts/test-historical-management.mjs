@@ -6,7 +6,7 @@ const {seedHistoricalReading}=await import('../tests/fixtures/historical-review/
 const {selectPlaces}=await import('../lib/place-queries.ts');
 const db=postgres(requireDisposableTestDatabase().href,{max:6,onnotice(){}});let checks=0;
 const ok=(v,label)=>{assert(v,label);checks++;},data=r=>{assert(r.data,r.error);return r.data;};
-async function preserved(){const rows=await db`select schemaname,tablename from pg_tables where schemaname in('public','asvo_history') and tablename not in('management','management_events','audit','asvo_schema_migrations') order by schemaname,tablename`;const out={};for(const t of rows){const [r]=await db`select count(*)::int n,md5(coalesce(string_agg(to_jsonb(v)::text,E'\n' order by to_jsonb(v)::text collate "C"),'')) digest from ${db(t.schemaname+'.'+t.tablename)} v`;out[t.schemaname+'.'+t.tablename]=r;}return out;}
+async function preserved(){const rows=await db`select schemaname,tablename from pg_tables where schemaname in('public','asvo_history') and tablename not in('management','management_events','operational_runs','operational_links','audit','asvo_schema_migrations') order by schemaname,tablename`;const out={};for(const t of rows){const [r]=await db`select count(*)::int n,md5(coalesce(string_agg(to_jsonb(v)::text,E'\n' order by to_jsonb(v)::text collate "C"),'')) digest from ${db(t.schemaname+'.'+t.tablename)} v`;out[t.schemaname+'.'+t.tablename]=r;}return out;}
 try{
  const baseline=await mkdtemp(join(tmpdir(),'asvo-management-migrations-'));
  try{for(const name of await readdir('migrations'))if(name<'0015')await cp(join('migrations',name),join(baseline,name));await schemaMigrationOperation(db,{folder:pathToFileURL(baseline+'/')});}finally{await rm(baseline,{recursive:true,force:true});}

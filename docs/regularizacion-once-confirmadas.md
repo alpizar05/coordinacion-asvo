@@ -1,0 +1,42 @@
+# Siete salidas reales para once inscripciones confirmadas
+
+## Decisión y alcance
+
+Coordinación confirmó que las once inscripciones documentales corresponden a salidas reales nuevas sin informe en el lote. Autorizó agruparlas y crearlas, usar el número de inscritos como cupo y asignar Isla San José a Control y Protección/COVIRENA. Cahuita está completada y su informe sigue pendiente. No se convierte el resto de la reserva, ni las canceladas, ni las cuatro jornadas de Xinia.
+
+| Salida                   | Fechas                | Cupo | Unidad                        | Estado inicial                |
+| ------------------------ | --------------------- | ---- | ----------------------------- | ----------------------------- |
+| Cahuita                  | 26–27/12/2026         | 2    | Control y Protección/COVIRENA | Completada; informe pendiente |
+| Corcovado · San Pedrillo | 27/12/2026–03/01/2027 | 2    | Voluntariado General          | Confirmada                    |
+| Bahía Junquillal         | 20–27/12/2026         | 1    | Voluntariado General          | Confirmada                    |
+| Guanacaste · Pocosol     | 27/12/2026–03/01/2027 | 2    | Control y Protección/COVIRENA | Confirmada                    |
+| Isla San José            | 28/12/2026–03/01/2027 | 2    | Control y Protección/COVIRENA | Confirmada                    |
+| Volcán Tenorio           | 22–27/12/2026         | 1    | Voluntariado General          | Confirmada                    |
+| La Cangreja              | 30/12/2026–02/01/2027 | 1    | Voluntariado General          | Confirmada                    |
+
+Se usan fechas fijas porque los periodos documentados coinciden exactamente dentro de cada grupo; es configuración de la creación actual, no reconstrucción de una modalidad histórica. Las fichas de convocatoria operativa se crean bajo ASVO para estas siete salidas individuales, sin atribuir organización/contactos históricos no documentados. No se publican en el catálogo público. Junquillal y Tenorio conservan confirmada: haber terminado el periodo no se toma como confirmación de ejecución.
+
+## Persistencia y conservación
+
+La migración aditiva **0016** añade `asvo_history.operational_runs` y `operational_links`, sin cargas automáticas. El servicio `lib/historical-regularization.ts` revalida Coordinación general, fuentes/revisiones/versiones, identidad exacta, fechas, estado original Confirmada, catálogo y lugares. Cada creación y vínculo queda auditado en una única transacción. La clave del plan y los UUID estables evitan repetir la creación; un plan distinto con la misma clave se rechaza.
+
+Las once inscripciones operativas conservan confirmación, recepción y detalles documentados; no se inventan validación de póliza, validación administrativa, 70, informes o asistencia. Esta regularización conserva una confirmación existente: no sustituye las validaciones de futuras altas o cambios de fechas. No cambia personas, pólizas, permisos ni unidades personales. No invoca Graph, correo, enlaces privados o cola.
+
+El archivo original sigue inmutable. En las vistas habituales se ofrece el acceso a la salida operativa vinculada y se bloquea la edición de la copia histórica. Trayectoria excluye esos once documentos de su sección histórica porque la participación ya aparece en la sección operativa, evitando doble conteo. El balance documental del lote se conserva. Los vínculos persisten aparte de `details`, por lo que una edición normal no pierde la procedencia.
+
+## Verificación local
+
+Node 26.13.1 y PostgreSQL 18.7 mediante `scripts/local-env.zsh`:
+
+- **18 controles SQL ficticios**: creación, autorización real en DB, confirmación de plan, límites/cupo, origen obsoleto, rollback después de un grupo ya insertado, primera creación simultánea, reintento, fuente intacta, ausencia de correo/informe inventado, no duplicación de Trayectoria y bloqueo de gestión de la copia vinculada.
+- **43 controles SQL** de lectura histórica y **35 de gestión** sin regresiones. El test de upgrade ahora distingue las dos tablas aditivas vacías de las originales, cuya integridad sigue verificando.
+- Tipos, lint y fronteras server-only. Sin instalación de dependencias ni pruebas amplias ajenas al cambio.
+- Clústeres ficticios retirados. Los archivos del lote no se modificaron.
+
+Repetición: `source scripts/local-env.zsh`; `node tests/registry-import/run-local.mjs historical-regularization historical-reading historical-management`.
+
+## Ejecución y pendientes
+
+El cotejo de solo lectura contra producción encontró exactamente las once referencias esperadas con persona vinculada. La aplicación productiva se registra por separado al confirmarse. Requiere respaldo y 0016 antes de publicar los lectores y ejecutar la creación. No se repite la importación.
+
+Cahuita queda pendiente de informe y de designación expresa de responsable; no se asigna uno por interés declarado. La matriz visual completa, lectores hablados y dispositivos físicos no están certificados por esta prueba SQL. Las 327 participaciones originalmente completadas son otra tarea de presentación/estadísticas, aún pendiente.
