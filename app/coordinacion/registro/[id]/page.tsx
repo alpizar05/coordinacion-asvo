@@ -1,3 +1,5 @@
+import {historicalTrajectory} from '../../../../lib/historical-queries';
+import {HistoricalTrajectory} from '../historical-trajectory';
 import { ContextReturnLink } from '../../navigation-context';
 import { RegistryModal,RegistryForm } from '../../registry-form';
 import { FormField } from '../../../form-feedback/form-feedback';
@@ -18,7 +20,7 @@ import { recordVolunteerIncident, verifyPolicy } from '../../../actions/voluntee
 
 export default async function VolunteerProfile({ params, searchParams }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ incidente?: string }>;
+  searchParams: Promise<{ incidente?: string; archivoPagina?:string }>;
 }) {
   const { id } = await params;
   const user = await staff();
@@ -27,7 +29,7 @@ export default async function VolunteerProfile({ params, searchParams }: {
   if (!uuid(id) || !allows(user,'volunteers.read')) notFound();
   const [person] = await sql`select *,birth::text from volunteers where id=${id}`;
   if (!person) notFound();
-  const { incidente } = await searchParams;
+  const { incidente,archivoPagina } = await searchParams;
   const showIncidentForm = coordinates && (incidente === 'nuevo' || incidente === 'datos' || incidente === 'vinculo');
   const incidentSection = `/coordinacion/registro/${id}`;
   const [units, policies, incidents, outings] = await Promise.all([
@@ -40,7 +42,7 @@ export default async function VolunteerProfile({ params, searchParams }: {
       where exists (select 1 from registrations r where r.volunteer_id = ${id} and r.outing_id = o.id)
       order by o.starts desc, o.title, o.id`,
   ]);
-  const participations = await volunteerParticipations(id);
+  const [participations,history] = await Promise.all([volunteerParticipations(id),historicalTrajectory(sql,user,id,Number(archivoPagina||1))]);
   return <>
     <ContextReturnLink />
     <CoordinationBreadcrumb current={`${person.name} ${person.surname} ${person.second_surname ?? ""}`.trim()} parent={{ href: "/coordinacion/registro", label: "Voluntariado" }} />
@@ -81,7 +83,7 @@ export default async function VolunteerProfile({ params, searchParams }: {
     </div>
 </>},
       {key:'participations',label:'Participaciones',content:<>    <Participations rows={participations} canManage={coordinates} name={`${person.name} ${person.surname} ${person.second_surname ?? ""}`.trim()} />
-</>},
+<HistoricalTrajectory result={history} canReadArchive={allows(user,'history.read')} personId={id}/></>},
       {key:'units',label:'Unidades',content:<section className="card"><h2>Unidades de voluntariado</h2><p>Voluntariado General es obligatorio y no puede removerse.</p><ul>{person.units.map((unit:string)=><li key={unit}>{unit}</li>)}</ul>{coordinates&&<VolunteerUnits volunteerId={id} units={units.map(unit=>unit.name)} selected={person.units}/>}</section>},
       {key:'policies',label:'Pólizas',content:<>    <section className="card">
       <h2>Historial de pólizas</h2>

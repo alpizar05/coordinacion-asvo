@@ -102,18 +102,18 @@ export function NavigationResults({revision}:{revision:unknown}){
   return null;
 }
 /** The server already clamps the page. Reflect that effective page without a second query. */
-export function NavigationPageBoundary({page}:{page:number}){
+export function NavigationPageBoundary({page,parameter='pagina'}:{page:number;parameter?:'pagina'|'archivoPagina'}){
   const context=useContext(NavigationContext),query=useSearchParams();
   useEffect(()=>{
-    const requested=query.get('pagina');
+    const requested=query.get(parameter);
     if(requested===null||requested===String(page))return;
     const url=new URL(location.href),before=navigationDestination(url.pathname+url.search);
-    url.searchParams.set('pagina',String(page));
+    url.searchParams.set(parameter,String(page));
     const request=context?.pending.current;
     if(request?.frame.destination===before){request.frame.destination=navigationDestination(url.pathname+url.search)!;if(Number(requested)>page)request.frame.index=Number.MAX_SAFE_INTEGER;}
     window.dispatchEvent(new CustomEvent('asvo:page-corrected',{detail:navigationDestination(url.pathname+url.search)}));
     window.history.replaceState(null,'',url.href);
-  },[page,query]);
+  },[page,query,parameter]);
   return null;
 }
 export function ContextDetailLink({href,anchor,children,className}:{href:string;anchor:string;children:ReactNode;className?:string}){
@@ -155,9 +155,9 @@ export function useTableCriteria(){
 }
 
 /** Same-detail transitions (editing/discarding) keep the existing trail instead of nesting it. */
-export function ContextStateLink({href,children,className}:{href:string;children:ReactNode;className?:string}){
+export function ContextStateLink({href,children,className,scroll}:{href:string;children:ReactNode;className?:string;scroll?:boolean}){
   const path=usePathname(),query=useSearchParams();
-  return <Link className={className} href={preserveNavigationUrl(href,`${path}?${query}`)}>{children}</Link>;
+  return <Link scroll={scroll} className={className} href={preserveNavigationUrl(href,`${path}?${query}`)}>{children}</Link>;
 }
 export function useMutationDestination(){
   const context=useContext(NavigationContext),path=usePathname(),query=useSearchParams();

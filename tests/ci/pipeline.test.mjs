@@ -252,6 +252,10 @@ test('archival writer is explicitly local-only and does not enter default CI int
     true,
   );
   assert.equal(
+    integrationScripts.find((item) => item.name === 'historical-reading')?.localOnly,
+    true,
+  );
+  assert.equal(
     integrationScripts.find((item) => item.name === 'historical-archive')?.localOnly,
     true,
   );
@@ -260,6 +264,7 @@ test('archival writer is explicitly local-only and does not enter default CI int
       .filter(
         (item) =>
           ![
+            'historical-reading',
             'historical-archive',
             'historical-place-creation',
             'local-place-catalogue',

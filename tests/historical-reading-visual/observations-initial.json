@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-28T19:50:27.923Z",
+  "method": "CUA · Chrome · consumidor real y SQL ficticio",
+  "desktop": [
+    1440,
+    900
+  ],
+  "mobile": [
+    390,
+    844
+  ],
+  "passed": [
+    "Reserva completa",
+    "Cuatro destinos de reserva sin salida",
+    "Cadena archivo-documento-persona-documento-archivo con filtros/foco",
+    "Trayectoria separada: asistencia0",
+    "Admin resumen sin enlaces y archivo404",
+    "Móvil sin overflow",
+    "Hasta inválido: foco/ARIA/resumen y corrección",
+    "Escape devuelve foco al disparador"
+  ],
+  "found": [
+    "Página2 vuelve a página1: revisar normalización doble de criterios"
+  ],
+  "limitations": [
+    "Sin lector hablado",
+    "Sin dispositivo físico",
+    "Sin otros motores"
+  ]
+}

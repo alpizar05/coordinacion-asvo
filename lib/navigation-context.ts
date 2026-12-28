@@ -1,8 +1,9 @@
-const detailPattern = /^\/coordinacion\/(?:(?:registro|lugares)\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|salidas\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?:\/resumen)?|colecciones\/(?:automaticas|manuales)\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/;
+const detailPattern = /^\/coordinacion\/(?:(?:registro|lugares)\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|archivo\/[0-9a-f]{64}|salidas\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?:\/resumen)?|colecciones\/(?:automaticas|manuales)\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/;
 const criteria: Record<string, string[]> = {
   '/coordinacion': ['unidad','dias','pestana'],
   '/coordinacion/inscripciones': ['estado','unidad','desde','hasta'],
   '/coordinacion/informes': ['estado','unidad','desde','hasta'],
+  '/coordinacion/archivo':['buscar','tipo','ambito','desde','hasta','pagina','relacion'],
   '/coordinacion/lugares': ['buscar','tipo','estado','pagina'],
   '/coordinacion/registro': ['buscar','unidad','pagina'],
   '/coordinacion/convocatorias': ['salidaBuscar','salidaUnidad','salidaEstado','salidaAcceso','salidaOrden','serieBuscar','serieTipo','serieDisponibilidad'],
@@ -14,7 +15,7 @@ export function navigationDestination(value: string): string | null {
   const url = new URL(value, 'https://asvo.invalid');
   if (url.origin !== 'https://asvo.invalid') return null;
   const keys = criteria[url.pathname] ?? (detailPattern.test(url.pathname)
-    ? url.pathname.includes('/registro/') ? ['seccion'] : url.pathname.endsWith('/resumen') ? ['informe'] : ['estado','pestana','desglose'] : null);
+    ? url.pathname.includes('/registro/') ? ['seccion','archivoPagina'] : url.pathname.endsWith('/resumen') ? ['informe'] : ['estado','pestana','desglose'] : null);
   if (!keys) return null;
   const query = new URLSearchParams();
   for (const key of keys) {
@@ -32,6 +33,8 @@ export function navigationLabel(destination: string): string {
   const path=destination.split('?')[0];
   if(path==='/coordinacion')return 'Volver a Resumen';
   if(path==='/coordinacion/inscripciones')return 'Volver a solicitudes de inscripción';
+  if(path==='/coordinacion/archivo')return 'Volver al archivo histórico';
+  if(path.startsWith('/coordinacion/archivo/'))return 'Volver al documento histórico';
   if(path==='/coordinacion/lugares')return 'Volver a lugares';
   if(path.startsWith('/coordinacion/lugares/'))return 'Volver a la ficha del lugar';
   if(path==='/coordinacion/registro')return 'Volver a voluntariado';
@@ -49,10 +52,10 @@ function validFrame(value: unknown): value is NavigationFrame {
   if(!value || typeof value!=='object')return false;
   const c=value as NavigationFrame;
   return typeof c.destination==='string' && navigationDestination(c.destination)===c.destination
-    && typeof c.anchor==='string' && /^(?:lugar|inscripcion|salida|persona|informe|participacion|bloque|serie-automaticas|serie-manuales|summary-review|summary-no-lead|summary-report|summary-upcoming|transporte|alimentacion)-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(c.anchor)
+    && typeof c.anchor==='string' && (/^archivo-[a-f0-9]{64}$/.test(c.anchor)||/^(?:lugar|inscripcion|salida|persona|informe|participacion|bloque|serie-automaticas|serie-manuales|summary-review|summary-no-lead|summary-report|summary-upcoming|transporte|alimentacion)-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(c.anchor))
     && (c.list===undefined || /^[a-z-]{1,60}$/.test(c.list))
     && (c.index===undefined || (Number.isSafeInteger(c.index)&&c.index>=0))
-    && (c.neighbors===undefined || (Array.isArray(c.neighbors)&&c.neighbors.length<=16&&c.neighbors.every(id=>typeof id==='string'&&/^[a-z-]+-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id))))
+    && (c.neighbors===undefined || (Array.isArray(c.neighbors)&&c.neighbors.length<=16&&c.neighbors.every(id=>typeof id==='string'&&(/^archivo-[a-f0-9]{64}$/.test(id)||/^[a-z-]+-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id)))))
     && (c.panelY===undefined||(Number.isFinite(c.panelY)&&c.panelY>=0))
     && Number.isFinite(c.offset) && Number.isFinite(c.y) && c.y>=0;
 }
@@ -104,6 +107,8 @@ export function navigationResetList(before:string,after:string):string|undefined
     const old=new URL(before,'https://asvo.invalid');
     return ['serieBuscar','serieTipo','serieDisponibilidad'].some(key=>old.searchParams.get(key)!==url.searchParams.get(key))?'series':'outings';
   }
+  if(url.pathname==='/coordinacion/archivo')return 'historical-documents';
+  if(/^\/coordinacion\/registro\//.test(url.pathname))return 'historical-trajectory';
   if(url.pathname==='/coordinacion/lugares')return 'places';
   if(url.pathname==='/coordinacion/registro')return 'volunteers';
   if(url.pathname==='/coordinacion/inscripciones')return 'requests';

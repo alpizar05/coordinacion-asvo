@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-28T20:05:40.861Z",
+  "scope": "Implementación y pruebas exclusivamente locales",
+  "gitHead": "d585937bed3e0781507fed6cc0efb35e6fbfa5f1",
+  "workingTreeChanges": true,
+  "productionAccess": false,
+  "productionWrites": false,
+  "published": false,
+  "newSchemaMigrations": false,
+  "unitTests": 206,
+  "newSqlChecks": 35,
+  "authorizationRegression": "passed",
+  "types": "passed",
+  "lint": "passed",
+  "format": "passed",
+  "contracts": "passed",
+  "ciLocal": 9,
+  "protectedBuild": "passed",
+  "cua": [
+    "observations-initial.json",
+    "observations-final.json"
+  ],
+  "sqlAfterUi": {
+    "method": "SELECT tras CUA en clúster ficticio; no base real",
+    "postgres": "18.7",
+    "counts": {
+      "principal": 99,
+      "reserve": 4,
+      "place_links": 100,
+      "outings": 0,
+      "registrations": 0,
+      "reports": 0,
+      "outbox": 0,
+      "attendance": 0
+    }
+  },
+  "fixtureRemoved": true,
+  "sourceHashes": {
+    "lib/historical-reading.ts": "0054df026644dc77fe8ed3db8c0b1a47b59e9b8b96a13934e529af74ef4de087",
+    "lib/historical-queries.ts": "3f6b26a718887356b04ccd63a79403676626750f271842b897a34bdd0687bc94",
+    "lib/authorization.ts": "5fa095a54387ba8fdc7077492610770a30863d1b8bb476b7f4b64729bc9f77aa",
+    "lib/navigation-context.ts": "38b3f26fb1bbe0e9c8e2428fc8bd821f74e818b8d5ddaa5d856b9d40c9afc91f",
+    "app/coordinacion/navigation-context.tsx": "c4946680bfdb4b18d63b3346b84595ea6df54ac529b9d84697961bd2ea2cf621",
+    "app/coordinacion/coordination-nav.tsx": "4103e9dc74a23cb974dc85ee1f62121aa63bdb9401bce298211a3b84f4f217e8",
+    "app/coordinacion/layout.tsx": "bacddeb08ec710917a75a498397f61d94033babb385dacffb9481c6c9a35a0f5",
+    "app/coordinacion/registro/[id]/page.tsx": "16eca0f829b18586557d3158bb755c3410e926aa1e956fcbeccbc394cad67ed2",
+    "app/coordinacion/registro/historical-trajectory.tsx": "38df1074b4668f7c4ae61da156af0495ed01f3232bba80e4354434c41b0c59db",
+    "app/coordinacion/archivo/filters.tsx": "6f100e63088e0282996cbf55e30e43162f49bde6d552af2fed44ec981267bb9f",
+    "app/coordinacion/archivo/history.css": "cbbaab6922e2d09abe82223ee06a961384bad4f2a86659ef658a67d6c66126ee",
+    "app/coordinacion/archivo/page.tsx": "41a53c45534cdd85c0b21005c54a885a0844c230d12e94a67b982da0f72ad95b",
+    "app/coordinacion/archivo/table.tsx": "f94fb7a1d5259346af77c9287c61104aacd51796eddaaa9e6397d4f3888fe3ae",
+    "app/coordinacion/archivo/[id]/page.tsx": "2e80e7dc389cbf0d968686c1a5deb9a4c482b774d849678286415baa798fc539"
+  },
+  "limits": [
+    "Sin publicación",
+    "Sin lectura de la base real",
+    "Sin lectores hablados/dispositivos físicos/otros motores",
+    "Sin selector de revisiones anteriores"
+  ]
+}

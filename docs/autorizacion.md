@@ -81,3 +81,7 @@ npm run build
 - TypeScript, compilación y `git diff --check` correctos. El ejecutor elimina las bases temporales; no se accede a beta ni a proveedores, ni se envían mensajes reales.
 
 Las pruebas directas se ejecutan en Node 25; el loader usa `stripTypeScriptTypes` en modo `transform` para las propiedades de constructor existentes y conserva el código real. Esa API genera una advertencia experimental en Node. No reemplaza una prueba HTTP de extremo a extremo con una sesión Entra real, ni una prueba de penetración o revisión de privilegios efectivos de proveedores. El inventario cubre todas las exportaciones actuales; las llamadas directas representativas y suites existentes no equivalen a probar cada combinación de cada función. No se cambiaron reglas de negocio, esquema ni permisos externos.
+
+## Consulta histórica local (28/12/2026)
+
+`history.read` conserva el archivo completo para Coordinación general; `history.trajectory` permite el resumen de inscripciones de una persona a General/Administración, como el registro actual. Unidad sola y anónimo se rechazan; ninguna equivalencia por literal histórico concede acceso. Los servicios revalidan concesiones en DB dentro de transacciones de solo lectura y no devuelven raw en el resumen. [Matriz, pruebas y límites](consulta-archivo-historico.md). Sin cambios de permisos reales ni publicación.

@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-28T19:56:36.613Z",
+  "method": "CUA con fuente corregida · Chrome · PostgreSQL ficticio18.7",
+  "desktop": [
+    1440,
+    900
+  ],
+  "mobile": [
+    390,
+    844
+  ],
+  "passed": [
+    "Página2 mantiene25filas distintas",
+    "Página2 → documento → regreso restaura pagina2 y foco en C-FICT-27",
+    "Teclado Enter sobre Siguiente en móvil muestra pagina3",
+    "Sin desbordamiento en desktop/celular"
+  ],
+  "corrected": "Normalización repetida conservaba solo páginas string; ahora acepta números normalizados y cuenta con unitaria/integración de regresión",
+  "previousEvidence": "observations-initial.json",
+  "limitations": [
+    "Sin lector hablado",
+    "Sin dispositivo físico",
+    "Sin otros motores"
+  ]
+}

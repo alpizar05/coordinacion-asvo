@@ -15,8 +15,8 @@ const operations = [
   { path: '/coordinacion/inscripciones', title: 'Solicitudes de inscripción', detail: 'Revisá y resolvé las solicitudes.' },
 ];
 
-export default function CoordinationNav({ showOperations, showVolunteers, showDemoInbox, showAdministration, showPlaces }: {
-  showPlaces?: boolean; showOperations: boolean; showVolunteers: boolean; showDemoInbox: boolean; showAdministration: boolean;
+export default function CoordinationNav({ showOperations, showVolunteers, showDemoInbox, showAdministration, showPlaces, showHistory }: {
+  showHistory?:boolean; showPlaces?: boolean; showOperations: boolean; showVolunteers: boolean; showDemoInbox: boolean; showAdministration: boolean;
 }) {
   const pathname = usePathname();
   const [menuSlot, setMenuSlot] = useState<HTMLElement | null>(null);
@@ -27,6 +27,7 @@ export default function CoordinationNav({ showOperations, showVolunteers, showDe
   if (showVolunteers) sections.push({
     path: '/coordinacion/registro', title: 'Voluntariado', detail: 'Consultá el registro de personas voluntarias.',
   });
+  if(showHistory)sections.push({path:'/coordinacion/archivo',title:'Archivo histórico',detail:'Consultá historia principal y reserva documental.'});
   if (showPlaces) sections.push({path:'/coordinacion/lugares',title:'Lugares',detail:'Gestioná lugares y su jerarquía.'});
   if (showAdministration) sections.push({ path: '/coordinacion/administracion', title: 'Administración', detail: 'Gestioná accesos e importaciones.' });
   const items = <ul>

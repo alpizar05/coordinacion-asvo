@@ -1,0 +1,14 @@
+{
+  "method": "SELECT tras CUA en clúster ficticio; no base real",
+  "postgres": "18.7",
+  "counts": {
+    "principal": 99,
+    "reserve": 4,
+    "place_links": 100,
+    "outings": 0,
+    "registrations": 0,
+    "reports": 0,
+    "outbox": 0,
+    "attendance": 0
+  }
+}
