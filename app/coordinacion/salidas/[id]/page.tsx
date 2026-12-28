@@ -1,4 +1,6 @@
 import {hasCommonField} from '../../../../lib/collection-fields';
+import {historicalId} from '../../../../lib/historical-reading';
+import {HistoricalRecordView} from '../../historical-record-view';
 import {placeReference} from '../../../../lib/place-association';
 import {PlaceReferenceSummary} from '../../outing-place-picker';
 import { NavigationResults } from '../../navigation-context';
@@ -44,6 +46,7 @@ const receivedFormat = new Intl.DateTimeFormat('es-CR', {
 export default async function Page({params,searchParams}: {params:Promise<{id:string}>;searchParams:Promise<{error?:string;inscripcion?:string;gestion?:string;editar?:string;estado?:string;unidadPropuesta?:string;grupoCreado?:string;errorGrupo?:string;destacadaError?:string;gestionada?:string;completada?:string;guardada?:string;pestana?:string}>}) {
   const {id} = await params;
   const user = await staff();
+  if(historicalId(id))return <HistoricalRecordView user={user} id={id} entity="salidas" query={await searchParams}/>;
   if (!uuid(id)) notFound();
   const [outing] = await sql`select o.*,starts::text as first_day,ends::text as last_day,
     md5(to_jsonb(o)::text || (select to_jsonb(r)::text from requests r where r.id=o.request_id) || coalesce((select jsonb_agg(jsonb_build_array(p.id,p.position,p.alt,p.credit) order by p.position)::text from outing_photos p where p.outing_id=o.id and p.position is not null),'[]')) as edit_version,

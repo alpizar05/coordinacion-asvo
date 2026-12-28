@@ -1,12 +1,12 @@
-const detailPattern = /^\/coordinacion\/(?:(?:registro|lugares)\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|archivo\/[0-9a-f]{64}|salidas\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?:\/resumen)?|colecciones\/(?:automaticas|manuales)\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/;
+const detailPattern = /^\/coordinacion\/(?:(?:registro|lugares)\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|(?:archivo|convocatorias|salidas|inscripciones|informes|revisiones)\/[0-9a-f]{64}|salidas\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?:\/resumen)?|colecciones\/(?:automaticas|manuales)\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/;
 const criteria: Record<string, string[]> = {
   '/coordinacion': ['unidad','dias','pestana'],
-  '/coordinacion/inscripciones': ['estado','unidad','desde','hasta'],
-  '/coordinacion/informes': ['estado','unidad','desde','hasta'],
+  '/coordinacion/inscripciones': ['estado','unidad','desde','hasta','vista','buscar','tipo','ambito','pagina','relacion'],
+  '/coordinacion/informes': ['estado','unidad','desde','hasta','vista','buscar','tipo','ambito','pagina','relacion'],
   '/coordinacion/archivo':['buscar','tipo','ambito','desde','hasta','pagina','relacion'],
   '/coordinacion/lugares': ['buscar','tipo','estado','pagina'],
   '/coordinacion/registro': ['buscar','unidad','pagina'],
-  '/coordinacion/convocatorias': ['salidaBuscar','salidaUnidad','salidaEstado','salidaAcceso','salidaOrden','serieBuscar','serieTipo','serieDisponibilidad'],
+  '/coordinacion/convocatorias': ['vista','buscar','tipo','ambito','desde','hasta','pagina','relacion','salidaBuscar','salidaUnidad','salidaEstado','salidaAcceso','salidaOrden','serieBuscar','serieTipo','serieDisponibilidad'],
 };
 /** Explicit route/criteria allowlist. Never retain tokens, messages or nested return URLs. */
 export function navigationDestination(value: string): string | null {
@@ -15,7 +15,7 @@ export function navigationDestination(value: string): string | null {
   const url = new URL(value, 'https://asvo.invalid');
   if (url.origin !== 'https://asvo.invalid') return null;
   const keys = criteria[url.pathname] ?? (detailPattern.test(url.pathname)
-    ? url.pathname.includes('/registro/') ? ['seccion','archivoPagina'] : url.pathname.endsWith('/resumen') ? ['informe'] : ['estado','pestana','desglose'] : null);
+    ? /\/[a-f0-9]{64}$/.test(url.pathname) ? ['buscar','tipo','ambito','desde','hasta','pagina','relacion'] : url.pathname.includes('/registro/') ? ['seccion','archivoPagina'] : url.pathname.endsWith('/resumen') ? ['informe'] : ['estado','pestana','desglose'] : null);
   if (!keys) return null;
   const query = new URLSearchParams();
   for (const key of keys) {
@@ -31,6 +31,11 @@ export function registrationListDestination(value: string) {
 }
 export function navigationLabel(destination: string): string {
   const path=destination.split('?')[0];
+  if(/^\/coordinacion\/convocatorias\/[a-f0-9]{64}$/.test(path))return 'Volver a la convocatoria histórica';
+  if(/^\/coordinacion\/salidas\/[a-f0-9]{64}$/.test(path))return 'Volver a la salida histórica';
+  if(/^\/coordinacion\/inscripciones\/[a-f0-9]{64}$/.test(path))return 'Volver a la inscripción histórica';
+  if(/^\/coordinacion\/informes\/[a-f0-9]{64}$/.test(path))return 'Volver al informe histórico';
+  if(/^\/coordinacion\/revisiones\/[a-f0-9]{64}$/.test(path))return 'Volver a la revisión histórica';
   if(path==='/coordinacion')return 'Volver a Resumen';
   if(path==='/coordinacion/inscripciones')return 'Volver a solicitudes de inscripción';
   if(path==='/coordinacion/archivo')return 'Volver al archivo histórico';
@@ -103,6 +108,7 @@ export function preserveNavigationUrl(href:string,current:string):string {
 export function navigationResetList(before:string,after:string):string|undefined {
   const url=new URL(after,'https://asvo.invalid');
   if(url.pathname==='/coordinacion')return 'summary-attention';
+  if(url.searchParams.get('vista')==='historia'||/^\/coordinacion\/(?:convocatorias|salidas|inscripciones|informes|revisiones)\/[a-f0-9]{64}$/.test(url.pathname))return 'historical-documents';
   if(url.pathname==='/coordinacion/convocatorias'){
     const old=new URL(before,'https://asvo.invalid');
     return ['serieBuscar','serieTipo','serieDisponibilidad'].some(key=>old.searchParams.get(key)!==url.searchParams.get(key))?'series':'outings';

@@ -13,13 +13,15 @@ import { notFound, redirect } from 'next/navigation';
 import { staff, staffScope } from '../../../lib/auth';
 import { sql } from '../../../lib/db';
 import { date, displayDate, outingIsEditable, uuid } from '../../../lib/registration';
+import {showHistoricalWorkspace} from '../../../lib/historical-reading';
+import {HistoryModeSwitch,HistoricalWorkspacePage} from '../history-integration';
 
 const receivedFormat = new Intl.DateTimeFormat('es-CR', {
   timeZone: 'America/Costa_Rica', dateStyle: 'short', timeStyle: 'short',
 });
 
 export default async function Registrations({ searchParams }: {
-  searchParams: Promise<{ estado?: string; unidad?: string; desde?: string; hasta?: string; error?: string; inscripcion?: string; gestionada?: string }>;
+  searchParams: Promise<Record<string,string|string[]|undefined>>;
 }) {
   const user = await staff();
   if (!user) redirect('/coordinacion');
@@ -27,7 +29,10 @@ export default async function Registrations({ searchParams }: {
   const scopes = staffScope(user).units;
   if (!general && !scopes.length) notFound();
 
-  const { estado, unidad, desde, hasta, error, inscripcion, gestionada } = await searchParams;
+  const query=await searchParams;
+  if(general){const [current]=await sql<{present:boolean}[]>`select exists(select 1 from registrations) present`;if(showHistoricalWorkspace(query.vista,current.present?1:0,['estado','unidad','desde','hasta'].some(k=>query[k]!==undefined)))return <HistoricalWorkspacePage user={user} workspace="inscripciones" query={query}/>;}
+  const text=(key:string)=>typeof query[key]==='string'?query[key]:undefined;
+  const estado=text('estado'),unidad=text('unidad'),desde=text('desde'),hasta=text('hasta'),error=text('error'),inscripcion=text('inscripcion'),gestionada=text('gestionada');
   const filter = estado === 'todos' || (typeof estado === 'string' && statusLabels.has(estado)) ? estado : 'revisión';
   const status = filter === 'todos' ? '' : filter;
   const units = general ? (await sql<{ name: string }[]>`select name from units order by name`).map(row => row.name) : scopes;
@@ -58,6 +63,7 @@ export default async function Registrations({ searchParams }: {
   return <><ContextReturnLink/><NavigationResults revision={randomUUID()}/>
     <CoordinationBreadcrumb current="Solicitudes de inscripción" />
     <h1>Solicitudes de inscripción</h1>
+    {general&&<HistoryModeSwitch workspace="inscripciones"/>}
     {gestionada && uuid(gestionada) && <StatusRibbon key={gestionada} message="Inscripción actualizada." />}
     <section className="card">
       <div className="coordination-table-toolbar"><StatusFilter value={filter} statuses={statuses} units={units} unit={unit} from={from} to={to} />

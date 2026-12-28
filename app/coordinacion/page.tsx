@@ -15,6 +15,7 @@ import CoordinationBreadcrumb from './breadcrumb';
 import { RegistrationActions } from './registration-actions';
 import { SummaryPreferences, SummaryRefresh } from './summary-preferences';
 import { StatusRibbon } from '../status-ribbon';
+import {HistoricalBalance} from './history-integration';
 
 const startLabel = (days: number) => days < 0 ? `Comenzó hace ${-days} días` : days === 0 ? 'Comienza hoy' : days === 1 ? 'Comienza mañana' : `Comienza en ${days} días`;
 export default async function Page({ searchParams }: { searchParams: Promise<{ unidad?: string; dias?: string; pestana?: string; gestionada?: string; inscripcion?: string; error?: string }> }) {
@@ -50,6 +51,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ u
     </div>
     <div id="summary-active-filters" />
     {params.gestionada && <StatusRibbon message="Inscripción gestionada. Los pendientes se actualizaron." />}
+    {general&&<HistoricalBalance user={user}/>}
     <div className="summary-dashboard">
       <section className="card" aria-labelledby="summary-attention" data-navigation-list-container="summary-attention" tabIndex={-1}><h2 id="summary-attention">Requiere atención</h2>
         {!reviewCount && !withoutLead.length && !reportCount && <p className="summary-clear">Todo al día. No hay pendientes para esta selección.</p>}

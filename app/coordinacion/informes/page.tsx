@@ -9,18 +9,23 @@ import { date, displayDate } from '../../../lib/registration';
 import { compactParticipationDates } from '../../../lib/participation-dates';
 import CoordinationBreadcrumb from '../breadcrumb';
 import { StatusFilter } from '../inscripciones/status-filter';
+import {showHistoricalWorkspace} from '../../../lib/historical-reading';
+import {HistoryModeSwitch,HistoricalWorkspacePage} from '../history-integration';
 
 const statuses = [['borrador','Borrador'],['finalizado','Finalizado']] as const;
 const timestamp = new Intl.DateTimeFormat('es-CR',{timeZone:'America/Costa_Rica',dateStyle:'short',timeStyle:'short'});
 export const metadata = { title: 'Informes de salida | ASVO' };
 
-export default async function Reports({ searchParams }: { searchParams: Promise<{estado?:string;unidad?:string;desde?:string;hasta?:string}> }) {
+export default async function Reports({ searchParams }: { searchParams: Promise<Record<string,string|string[]|undefined>> }) {
   const user = await staff();
   if (!user) redirect('/coordinacion');
   const general = staffScope(user).general;
   const scopes = staffScope(user).units;
   if (!general && !scopes.length) notFound();
-  const query = await searchParams;
+  const input = await searchParams;
+  if(general){const [current]=await sql<{present:boolean}[]>`select exists(select 1 from outing_reports) present`;if(showHistoricalWorkspace(input.vista,current.present?1:0,['estado','unidad','desde','hasta'].some(k=>input[k]!==undefined)))return <HistoricalWorkspacePage user={user} workspace="informes" query={input}/>;}
+  const text=(key:string)=>typeof input[key]==='string'?input[key]:undefined;
+  const query={estado:text('estado'),unidad:text('unidad'),desde:text('desde'),hasta:text('hasta')};
   const status = statuses.some(([value])=>value===query.estado) ? query.estado! : 'todos';
   const units = general ? (await sql<{name:string}[]>`select name from units order by name`).map(row=>row.name) : scopes;
   const unit = units.includes(query.unidad || '') ? query.unidad! : '';
@@ -52,6 +57,7 @@ export default async function Reports({ searchParams }: { searchParams: Promise<
   ];
   return <><NavigationResults revision={randomUUID()}/>
     <CoordinationBreadcrumb current="Informes de salida" /><h1>Informes de salida</h1>
+    {general&&<HistoryModeSwitch workspace="informes"/>}
     <section className="card">
       <div className="coordination-table-toolbar">
         <StatusFilter path="/coordinacion/informes" title="Filtrar informes" value={status} statuses={statuses} units={units} unit={unit} from={from} to={to} />

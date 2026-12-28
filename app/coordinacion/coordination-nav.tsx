@@ -33,7 +33,7 @@ export default function CoordinationNav({ showOperations, showVolunteers, showDe
   const items = <ul>
       {sections.map(({ path, title, detail }) => {
         const active = pathname === path || (path !== '/coordinacion' && pathname.startsWith(path + '/')) ||
-          (path === '/coordinacion/convocatorias' && (pathname.startsWith('/coordinacion/salidas/') || pathname.startsWith('/coordinacion/colecciones/')));
+          (path === '/coordinacion/convocatorias' && (pathname.startsWith('/coordinacion/salidas/') || pathname.startsWith('/coordinacion/colecciones/') || pathname.startsWith('/coordinacion/revisiones/')));
         return <li key={path}>
           <Link href={path} aria-current={active ? (pathname === path ? 'page' : 'true') : undefined}>
             <strong>{title}</strong>

@@ -1,0 +1,14 @@
+{
+  "method": "SELECT READ ONLY tras CUA ficticia; clúster y PG18.7 comprobados",
+  "counts": {
+    "principal": 99,
+    "reserve": 4,
+    "requests": 0,
+    "outings": 0,
+    "registrations": 0,
+    "reports": 0,
+    "attendance": 0,
+    "outbox": 0,
+    "links": 0
+  }
+}

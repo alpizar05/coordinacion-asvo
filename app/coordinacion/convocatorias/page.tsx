@@ -9,9 +9,13 @@ import Link from 'next/link';
 import { staff, staffScope } from '../../../lib/auth';
 import { registrationToday } from '../../../lib/outing-invitations';
 import { sql } from '../../../lib/db';
+import {showHistoricalWorkspace} from '../../../lib/historical-reading';
+import {HistoryModeSwitch,HistoricalWorkspacePage} from '../history-integration';
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ creadas?: string; destacadaError?:string; error?:string }> }) {
-  const { creadas, destacadaError, error } = await searchParams;
+export default async function Page({ searchParams }: { searchParams: Promise<Record<string,string|string[]|undefined>> }) {
+  const query=await searchParams;
+  const text=(key:string)=>typeof query[key]==='string'?query[key]:undefined;
+  const creadas=text('creadas'),destacadaError=text('destacadaError'),error=text('error');
   const user = await staff();
   if (!user) redirect('/coordinacion');
 
@@ -24,6 +28,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ c
   const available = units.filter(unit => general || scopes.includes(unit.name));
   const outings = await sql<OutingRow[]>`select id,title,location,unit,status,listed,starts::text,ends::text from outings
     where ${general} or unit=any(${scopes}::text[]) order by starts desc`;
+  if(general&&showHistoricalWorkspace(query.vista,outings.length,['salidaBuscar','salidaUnidad','salidaEstado','salidaAcceso','serieBuscar'].some(k=>query[k]!==undefined)))return <HistoricalWorkspacePage user={user} workspace="convocatorias" query={query}/>;
   const collections = operates ? await sql<CollectionRow[]>`
     with scoped_outings as (
       select id,request_id,title,starts,
@@ -44,6 +49,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ c
     from scoped_outings o join requests r on r.id=o.request_id
     group by r.id having count(*) > 1` : [];
   return <><ContextReturnLink/>{operates && <CoordinationBreadcrumb current="Convocatorias de salida" />}<h1>{operates ? "Convocatorias de salida" : "Coordinación"}</h1>
+  {general&&<HistoryModeSwitch workspace="convocatorias"/>}
   {error && <p className="note" role="alert">{error}</p>}
   {destacadaError && <p id="destacada" className="note" role="alert">{destacadaError}</p>}
   {!user.grants.length && <p>Tu cuenta está a la espera de permisos de ASVO.</p>}

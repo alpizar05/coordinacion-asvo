@@ -9,6 +9,7 @@ type Db=postgres.Sql;type Tx=postgres.TransactionSql;
 type DocumentRow={id:string;namespace:string;batch_id:string;entity:HistoricalEntity;scope:HistoricalScope;source_ref:string;raw:unknown;fields:unknown;parent_title:string|null;parent_unit:string|null;lead_report:boolean;volunteer_id:string|null;person_name:string|null};
 export type HistoricalItem={id:string;namespace:string;reference:string;entity:HistoricalEntity;scope:HistoricalScope;title:string;unit:string;starts:string|null;ends:string|null;status:string;personId:string|null;personName:string|null;lead:boolean;leadReport:boolean};
 export type HistoricalPage={items:HistoricalItem[];total:number;principal:number;reserve:number;page:number;criteria:HistoricalCriteria};
+export type HistoricalCount={entity:HistoricalEntity;principal:number;reserve:number;total:number};
 const denied='No tenés permiso para consultar este archivo histórico.';
 async function authorize(tx:Tx,user:StaffPrincipal,operation:'history.read'|'history.trajectory'){
  if(!user?.subject)throw Error('HISTORY_DENIED');
@@ -57,6 +58,12 @@ async function page(tx:Tx,criteria:HistoricalCriteria,volunteerId:string|null):P
 }
 export async function listHistorical(db:Db,user:StaffPrincipal,input:Record<string,unknown>){
  if(!user?.subject)return {error:denied};try{return {data:await db.begin('isolation level repeatable read read only',async tx=>{await authorize(tx,user,'history.read');return page(tx,historicalCriteria(input),null);})};}catch(e){return {error:e instanceof Error&&e.message==='HISTORY_DENIED'?denied:'No se pudo consultar el archivo histórico. Volvé a intentar.'};}
+}
+/** Same immutable source as list/detail; counts are never added to operational KPIs. */
+export async function historicalOverview(db:Db,user:StaffPrincipal):Promise<ReadResult<HistoricalCount[]>>{
+ if(!user?.subject)return {error:denied};
+ try{return {data:await db.begin('isolation level repeatable read read only',async tx=>{await authorize(tx,user,'history.read');return tx<HistoricalCount[]>`${documents(tx)} select entity,count(*) filter(where scope='principal')::int principal,count(*) filter(where scope='reserva')::int reserve,count(*)::int total from documents group by entity order by entity`;})};}
+ catch(e){return {error:e instanceof Error&&e.message==='HISTORY_DENIED'?denied:'No se pudo consultar el balance histórico. Volvé a intentar.'};}
 }
 export async function historicalTrajectory(db:Db,user:StaffPrincipal,volunteerId:string,requestedPage=1){
  if(!user?.subject||typeof volunteerId!=='string'||!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/iu.test(volunteerId))return {error:denied};

@@ -4,4 +4,8 @@
 .coordination-content .historical-fields dt{font-weight:700;text-transform:capitalize}
 .coordination-content .historical-fields dd{margin:.35rem 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .coordination-content .historical-fields small{display:block;color:var(--muted)}
+.coordination-content .history-view-switch{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.coordination-content .history-view-switch a{padding:.65rem .9rem;border:1px solid var(--line);border-radius:.5rem;text-decoration:none;background:white}
+.coordination-content .history-view-switch a[aria-current]{color:var(--coord-primary,#536942);background:var(--coord-soft,#edf2e6);border-color:var(--coord-primary,#536942);font-weight:700}
+.coordination-content .history-balance{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;list-style:none;padding:0}
 @media(max-width:700px){.coordination-content .historical-fields{grid-template-columns:1fr}}
