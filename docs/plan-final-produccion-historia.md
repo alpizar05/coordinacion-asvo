@@ -67,7 +67,7 @@ node --env-file=.env.production.local scripts/backup-production-history.mjs \
   --output RUTA_PRIVADA_0700/asvo-before-history.dump
 ```
 
-Se usa `pg_dump` 18.7 en formato custom de toda la base, sin contraseña en argumentos o registros; el archivo queda 0600. Conserva el dump original con propietarios/ACL; para la **prueba de restauración aislada** usar `pg_restore --no-owner --no-privileges --single-transaction` contra un destino nuevo, autorizado y sin aplicación/workers conectados. No restaurar sobre producción para probarlo. La restauración de un respaldo real contiene datos reales y deberá ejecutarse únicamente en el entorno privado aprobado para esa prueba; **no se hizo en esta tarea**.
+Se usa un cliente de respaldo con TLS explícitamente fijado en la aprobación (en esta Mac, `pg_dump` 19.0 de Homebrew; el runtime local 18.7 no tiene SSL), en formato custom de toda la base, sin contraseña en argumentos o registros; el archivo queda 0600. Conserva el dump original con propietarios/ACL; para la **prueba de restauración aislada** usar `pg_restore --no-owner --no-privileges --single-transaction` contra un destino nuevo, autorizado y sin aplicación/workers conectados. No restaurar sobre producción para probarlo. La restauración de un respaldo real contiene datos reales y deberá ejecutarse únicamente en el entorno privado aprobado para esa prueba; **no se hizo en esta tarea**.
 
 Verificar esquema, conteos y muestras de relaciones en el destino restaurado, y registrar responsable, fecha, huella del dump y resultado. Solo entonces completar el recibo de recuperación a partir de los metadatos generados. No fingir una recuperación por el solo hecho de que `pg_restore --list` funcione.
 
@@ -135,3 +135,7 @@ Instantánea de solo lectura: `.local-postgres/reviews/production-history-previe
 - **No realizado:** restauración de un respaldo real, publicación, ejecución de las migraciones pendientes o escritura remota. El ensayo de identidad remota simulada no se presenta como escritura real a Neon. No hay nueva UI/CUA ni prueba con lector hablado.
 
 La única selección pendiente del usuario para completar la aprobación operativa es **el actor general y la ventana de ejecución**, además de autorizar expresamente los pasos anteriores. No hay identidades o lugares pendientes de conciliación en el plan actual. [Verificación resumida](verificacion-preparacion-produccion-historia.json).
+
+## Ajuste de herramienta al ejecutar el plan autorizado
+
+El primer respaldo fue rechazado antes de crear un dump válido: el cliente 18.7 del runtime de pruebas fue compilado sin SSL. Se fijó expresamente el cliente Homebrew 19.0 con TLS para respaldo/lectura del dump, sin modificar el servidor PostgreSQL 18.7. La restauración hacia un clúster privado 18.7 debe comprobarse antes de migrar; no se rebaja SSL ni se usa una conexión insegura.
