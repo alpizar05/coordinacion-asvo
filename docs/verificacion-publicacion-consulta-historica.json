@@ -29,6 +29,9 @@
   "countsUnchanged": true,
   "elapsedMs": 4765,
   "publicationAuthorized": true,
-  "deployment": "pending",
-  "scope": "Publicación de lectores; sin migraciones, importación ni conversión a operaciones"
+  "deployment": "success",
+  "scope": "Publicación de lectores; sin migraciones, importación ni conversión a operaciones",
+  "implementationCommit": "e2d2b0aa2bf319bc8c3b2e903966356f3e02dd79",
+  "deploymentUrl": "https://vercel.com/asvo-coordinacion/coordinacion-asvo/CXHL1qFihWzux3GEQmc8FkYE75e8",
+  "deploymentConfirmedAt": "2026-12-28T20:15:36.230205+00:00"
 }
