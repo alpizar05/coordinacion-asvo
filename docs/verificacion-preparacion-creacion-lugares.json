@@ -1,0 +1,32 @@
+{
+  "aplicable": false,
+  "authorizesDatabaseWrite": false,
+  "realDataInserted": false,
+  "realDatabaseAccessed": false,
+  "preparedCandidates": 93,
+  "preparedCorrespondences": 1345,
+  "unspecifiedWithoutTargets": 32,
+  "planFingerprint": "d605aa737030d51f30f78ade255cffdf1544a12e8d4643a0acbf135bfd0a4f91",
+  "twoIdenticalPreparations": true,
+  "checks": {
+    "unit": 198,
+    "historicalCli": 15,
+    "localCi": 9,
+    "disposablePostgresIntegration": 108,
+    "types": "passed",
+    "lint": "passed",
+    "format": "passed",
+    "contracts": "passed"
+  },
+  "testFixturesOnly": true,
+  "postgres": "18.7",
+  "node": "26.13.1",
+  "temporaryDatabaseAndClusterRemoved": true,
+  "limits": [
+    "Commit por ficha, sin atomicidad global",
+    "Idempotencia existente por actor e intención",
+    "Aplicador real no habilitado",
+    "Persistencia de correspondencias principales con cuatro destinos probada; no aplicación real del lote ni nueva prueba SQL de reserva"
+  ],
+  "privatePlan": ".local-postgres/reviews/places-creation-prepared-01/plan-creacion.json"
+}

@@ -27,7 +27,7 @@ function scan(args, input) {
   const child = spawnSync(
     process.execPath,
     ['node_modules/secretlint/bin/secretlint.js', '--format', 'json', '--no-color', ...args],
-    { cwd, env, input, encoding: 'utf8', maxBuffer: 16_000_000 },
+    { cwd, env, input, encoding: 'utf8', maxBuffer: 64_000_000 },
   );
   if (child.error || ![0, 1].includes(child.status)) {
     failures.push('scanner_unavailable');

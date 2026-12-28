@@ -1,0 +1,27 @@
+{
+  "scope": "Fase 2, solo análisis/documentación local",
+  "at": "2026-12-27T15:51:44.595676+00:00",
+  "sourceFiles": 106,
+  "sourceBytesUnchanged": true,
+  "aggregateFingerprint": "ba11e00436ed792da458784ad7eb33a45fdc17260751399001a383ebf811474e",
+  "referenceLinksChecked": 14,
+  "methods": [
+    "Lectura de código/esquema y documentación del lote",
+    "Comprobación estática de referencias",
+    "Comparación SHA-256 de archivos fuente antes/después del tramo de diseño",
+    "git diff --check"
+  ],
+  "notExecuted": [
+    "SQL",
+    "consulta de destino",
+    "revisor CLI/importador",
+    "migraciones",
+    "unitarias/integración/build",
+    "CUA",
+    "correo/Graph",
+    "publicación"
+  ],
+  "aplicable": false,
+  "institutionalModelApproval": false,
+  "nextStage": "Propuesta: contratos/revisión local ampliada con fixtures, requiere nueva instrucción"
+}

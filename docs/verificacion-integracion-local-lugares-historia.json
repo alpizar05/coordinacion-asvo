@@ -1,0 +1,32 @@
+{
+  "scope": "flujo local completo con fixtures ficticios",
+  "realDatabaseAccessed": false,
+  "realDataImported": false,
+  "published": false,
+  "syntheticPlaces": 93,
+  "principalDocuments": 99,
+  "reserveDocuments": 4,
+  "correspondences": 95,
+  "placeLinks": 100,
+  "endToEndChecks": 29,
+  "catalogueRegressionChecks": 116,
+  "archiveRegressionChecks": 111,
+  "unitTests": 199,
+  "localCiTests": 9,
+  "types": "passed",
+  "lint": "passed",
+  "format": "passed",
+  "contracts": "passed",
+  "protectedBuild": "passed",
+  "migration": "0014_local_history_catalogue_pipeline",
+  "migrationSha256": "7fcc161930a15dbdca626508aaa53768872b2be58b34e876e5e821400e3995a2",
+  "migrationAppliedToRealDatabase": false,
+  "fixtureDatabasesRemoved": true,
+  "limits": [
+    "Sin transacción global: fases confirmadas y recuperables",
+    "Solo base local desechable",
+    "No catálogo preexistente o cambios de plan automáticos",
+    "Sin prueba con datos reales ni volumen completo del lote",
+    "Lecturas del archivo en portal pendientes"
+  ]
+}

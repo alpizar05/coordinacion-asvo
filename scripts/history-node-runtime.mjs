@@ -1,0 +1,3 @@
+/** Explicit Node server runtime for maintenance tools; application bundler markers remain intact. */
+import{registerHooks}from'node:module';import{existsSync}from'node:fs';
+export function registerHistoryNodeRuntime(){if(!process.execArgv.includes('--conditions=react-server'))throw Error('CONDICION_REACT_SERVER_REQUERIDA');registerHooks({resolve(s,c,next){if(s==='server-only')return next(new URL('../node_modules/next/dist/compiled/server-only/empty.js',import.meta.url).href,c);if(s.startsWith('.')&&c.parentURL&&!/\.[a-z]+$/u.test(s)){const u=new URL(s+'.ts',c.parentURL);if(existsSync(u))return next(u.href,c);}return next(s,c);}});}

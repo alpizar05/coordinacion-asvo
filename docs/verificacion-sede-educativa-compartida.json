@@ -1,0 +1,28 @@
+{
+  "aplicable": false,
+  "comparisonPerformed": false,
+  "candidates": 93,
+  "sharedVenuePath": [
+    "San José",
+    "Moravia",
+    "Instituto de Psicopedagogía Integral y Colegio Isaac Martin"
+  ],
+  "confirmedNames": [
+    "Instituto de Psicopedagogía Integral",
+    "Colegio Isaac Martin"
+  ],
+  "pendingCatalogue": [
+    "CAT_ALTAS"
+  ],
+  "rawDocumentsAndAssignmentsUnchanged": true,
+  "candidateIdentitiesUnchanged": true,
+  "sourcesUnchanged": true,
+  "sourceFingerprint": "e769ad6c8f2a7ddcc703c6da15bd64dbc4046516f584f496a657e7516670bdbc",
+  "decisionsFingerprint": "6e3da1200784596c69e4ddd042c82e52df3a2a4739a0d0d928789a33207c69b6",
+  "privateArtifacts": ".local-postgres/reviews/full-lot-shared-venue-01",
+  "checks": {
+    "affectedTests": 32,
+    "types": "passed",
+    "lint": "passed"
+  }
+}

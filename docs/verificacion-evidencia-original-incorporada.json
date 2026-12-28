@@ -1,0 +1,55 @@
+{
+  "scope": "lectura local de archivos; sin base, importación ni proveedores",
+  "runtime": "Node.js 26.13.1",
+  "summary": {
+    "entityPlaceCorrespondences": 416,
+    "entityPlaceLinks": 434,
+    "principalRegistrations": 531,
+    "reserveRegistrations": 398,
+    "totalRegistrations": 929,
+    "totalReviews": 3030,
+    "inventoryRows": 464,
+    "assignedOriginal": 857,
+    "unspecifiedOriginal": 32,
+    "documentedFromReport": 40,
+    "recoveredOriginal": 426,
+    "missingOriginalEvidence": 0,
+    "conflicts": 0,
+    "reserveWithoutOuting": 398
+  },
+  "catalogueCandidates": 94,
+  "sameOutputsOnTwoRuns": true,
+  "sameRawRecordsAndIdentities": true,
+  "sameEntityAssignmentsAndClosedDecisions": true,
+  "sameExistingFindings": true,
+  "sourceFilesUnchanged": true,
+  "externalSourcesUnchanged": true,
+  "aplicable": false,
+  "comparisonPerformed": false,
+  "reserveApplied": false,
+  "sourceFingerprint": "e769ad6c8f2a7ddcc703c6da15bd64dbc4046516f584f496a657e7516670bdbc",
+  "evidenceFingerprint": "d2864cf971fcc2582de5c2d216a63aa6d1e19720cd21aaa116a9f2fd5beba9b8",
+  "sources": {
+    "outputs/conciliacion-salidas/Solicitudes de salida FINAL.xlsx": "f8f9fa89366ac0c9a67393c4a0593fa8268c0427759583d74935c2841ee43863",
+    "outputs/conciliacion-salidas/Informe de salidas 2026 FINAL.xlsx": "cff285faaa03ad86e70f2579f6aff8a18257629ade7152bfc586a79eaddf177b",
+    "outputs/migracion-final-asvo-2026/consolidado/antecedentes/decisiones/Autorizacion inscripciones historicas derivadas de informes.json": "e6c17511b25e90d7da6f80741d2b418de88c12caa98cdf5cab61901da6fdade6"
+  },
+  "checks": {
+    "unitSuite": 191,
+    "cliSuite": 14,
+    "finalTargeted": 27,
+    "pythonFictitiousWorkbooks": 2,
+    "types": "passed",
+    "lint": "passed",
+    "format": "passed",
+    "contracts": "passed"
+  },
+  "notExecuted": [
+    "SQL o integración de persistencia",
+    "base real o proveedores",
+    "build Next.js y CUA: sin cambios de UI/runtime de aplicación"
+  ],
+  "privateArtifacts": ".local-postgres/reviews/full-lot-recovered-2026-12-28-05",
+  "decisionsFingerprint": "1bf66cd5ff1493a5183a3ec6d65fa93dbbbfdad3637133b91db53d7619ebf4f4",
+  "packageSourceFiles": 106
+}

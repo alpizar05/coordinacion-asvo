@@ -1,0 +1,89 @@
+{
+  "aplicable": false,
+  "comparisonPerformed": false,
+  "sourceFingerprint": "e769ad6c8f2a7ddcc703c6da15bd64dbc4046516f584f496a657e7516670bdbc",
+  "decisionsFingerprint": "17e253011ad2c5e7b867811bf8210c5fe404ea4273bc5cf56e51e655a17cd4a4",
+  "candidates": 93,
+  "confirmedGeographicParents": 17,
+  "geographicPaths": [
+    [
+      "Cartago",
+      "Oreamuno"
+    ],
+    [
+      "Guanacaste"
+    ],
+    [
+      "San José",
+      "Montes de Oca"
+    ],
+    [
+      "Heredia",
+      "Santo Domingo"
+    ],
+    [
+      "Guanacaste",
+      "Bagaces"
+    ],
+    [
+      "Limón"
+    ],
+    [
+      "Cartago"
+    ],
+    [
+      "San José"
+    ],
+    [
+      "Heredia"
+    ],
+    [
+      "Puntarenas"
+    ],
+    [
+      "San José",
+      "San José"
+    ],
+    [
+      "San José",
+      "Alajuelita"
+    ],
+    [
+      "Cartago",
+      "Oreamuno",
+      "San Juan de Chicuá"
+    ],
+    [
+      "Limón",
+      "Pococí"
+    ],
+    [
+      "Puntarenas",
+      "Quepos"
+    ],
+    [
+      "San José",
+      "Goicoechea"
+    ],
+    [
+      "San José",
+      "Moravia"
+    ]
+  ],
+  "pendingCatalogue": [
+    "CAT_ESTACIONES",
+    "CAT_SEDE_EDUCATIVA",
+    "CAT_ALTAS"
+  ],
+  "rawRecordsUnchanged": true,
+  "assignmentsUnchanged": true,
+  "entityAssignmentsUnchanged": true,
+  "candidateIdentitiesUnchanged": true,
+  "sourceFilesUnchanged": true,
+  "tests": {
+    "affected": 30,
+    "types": "passed",
+    "lint": "passed"
+  },
+  "privateArtifacts": ".local-postgres/reviews/full-lot-geographic-parents-01"
+}

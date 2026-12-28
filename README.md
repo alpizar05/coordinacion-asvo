@@ -6,6 +6,14 @@ Plataforma de coordinación e inscripción de voluntariado. La beta está desple
 
 La [guía de migración histórica 2026](docs/migracion-historica-2026.md) documenta el contrato de importación, los supuestos del demo, los informes pendientes, la asignación de portadas y las comprobaciones de integridad. Los archivos de datos originales se mantienen privados y fuera del repositorio.
 
+Las [plantillas para preparar la migración final](docs/preparacion-migracion-final.md) incluyen siete CSV vacíos, ejemplos ficticios relacionados, un diccionario de campos y un ZIP descargable. Son un formato de revisión: no ejecutan ni autorizan importaciones y requieren adaptar el antiguo importador DEMO antes de su uso.
+
+El [modo de revisión local de los siete CSV](docs/revision-historica-siete-csv.md) ya está implementado como `npm run historical:review`: genera plan, diferencias, validación y resumen sin credenciales, red ni SQL. Conserva la reserva documental y los desconocidos históricos; siempre informa `aplicable=false` y no incluye aplicación.
+
+La [fase 2 de representación histórica](docs/representacion-historica-asvo.md) entrega solo diseño documental: archivo separado de operaciones, correspondencias exactas con personas y jerarquía de Lugares revisable, sin catálogo paralelo. No implementa esquema ni aplicación, no compara destino ni altera los siete CSV. La importación real continúa pausada. La [etapa 3 de contratos y revisión ampliada](docs/revision-historica-ampliada.md) incorpora `--extended` y tres anexos de archivo/Lugares, verificados solo con fixtures ficticios, sin DB ni coincidencias actuales; el modo anterior de cuatro archivos se conserva. La [etapa 4 de esquema/aplicación archivística local](docs/aplicacion-archivistica-local.md) implementa 0010 y un escritor exclusivo de bases temporales, con pruebas SQL de integridad, idempotencia y ausencia de efectos. No se aplicó 0010 en beta ni se habilitó la importación real.
+
+La [comparación autorizada de solo lectura con el destino](docs/comparacion-historica-destino.md) contrastó el lote real con padrón, lugares, esquema y marcas anteriores: 145 identificaciones con coincidencia única, catálogo de Lugares vacío, 0001–0009 coincidentes y 0010 pendiente. Los artefactos detallados permanecen privados; `aplicable=false`, sin importación ni escrituras remotas.
+
 El módulo de Lugares tiene [prompts de implementación local por etapas](docs/modulo-lugares/prompts-implementacion.md), con gestión por Coordinación general, jerarquía e integración con convocatorias. La [etapa 1 de diseño y contrato](docs/modulo-lugares/diseno.md) está documentada y la [base local de modelo, jerarquía y permisos (etapa 2)](docs/modulo-lugares/base-y-permisos.md) está implementada y probada exclusivamente en PostgreSQL desechable. La [gestión de Lugares en Coordinación (etapa 3)](docs/modulo-lugares/gestion-coordinacion.md) ya incluye catálogo, ficha, alta, edición, estructura y estado, con CUA y persistencia ficticia local. La [integración local con convocatorias (etapa 4)](docs/modulo-lugares/integracion-convocatorias.md) permite elegir un lugar y conservar vínculo, ruta/versiones y etiqueta aprobada, con herencia por `location`. La [etapa 5 de logística y snapshots](docs/modulo-lugares/logistica-y-snapshots.md) incorpora revisión por campo y origen, aprobación pública y copias con procedencia, conservando personalizaciones y condiciones antiguas de bloques. La [etapa 6 local de fotografías](docs/modulo-lugares/fotografias.md) añade galería propia, reutilización explícita desde superiores, snapshots y protección de originales compartidos, con Graph simulado y CUA acotada. La [etapa 7 documenta la dependencia de funcionarios/contactos](docs/modulo-lugares/dependencia-funcionarios.md): falta el módulo maestro; la asociación no está implementada. La [auditoría integral local de etapa 8](docs/modulo-lugares/auditoria-final.md) registra 151 unitarias, 15 grupos de integración y CUA acotada sobre consumidores reales, sin cambios funcionales nuevos. La matriz visual ampliada y los contactos siguen pendientes. La migración histórica permanece pausada.
 
 ## Manual de despliegue y configuración
@@ -417,3 +425,43 @@ El importador administrativo admite ambos apellidos, teléfono principal y adici
 
 
 La [publicación autorizada de Lugares](docs/modulo-lugares/publicacion.md) aplica exclusivamente el esquema 0006–0009, con respaldo privado y conservación comprobada de las tablas previas. El catálogo comienza vacío; la migración histórica sigue pausada.
+
+El [soporte local de múltiples lugares por salida](docs/lugares-multiples-por-salida.md) conserva una salida con varios destinos, jerarquías y snapshots, herencia de series y correspondencias archivísticas múltiples. Migración 0011 verificada solo en bases desechables; 173 unitarias, 11 suites SQL y CUA del editor individual desktop/móvil, con commit ficticio comprobado. No se modificó el lote conciliado ni se aplicaron 0010/0011 en la base real.
+
+El [anexo conciliado de Lugares](docs/anexo-lugares-conciliados.md) aplica las decisiones confirmadas sin alterar los CSV: 76 nodos documentales, 416 correspondencias y 434 vínculos terminales, sin UUID ni altas aprobadas. Incluye jerarquía corregida, evidencia de nombres de centros y solo pendientes de catálogo; procesamiento local sin base o red.
+
+La [reevaluación CSV/importador](docs/reevaluacion-csv-migracion.md) distingue estructura válida de cobertura completa: 531 inscripciones principales y 398 reservadas; el inventario auxiliar conserva asignaciones omitidas del anexo de Lugares. Recomienda anexo versionado y revisión de alcance antes de una migración final, sin mover registros ni tocar fuentes.
+
+La [revisión documental de historia completa](docs/revision-historia-completa.md) agrega `--all-history`: conserva 929 inscripciones (incluidas 398 reservadas sin salida inventada), 3030 revisiones y un anexo de lugares asignados por referencia/evidencia, con destinos múltiples. Solo revisión de archivos; sin cambios de base o aplicación real. Los modos anteriores se conservan.
+
+La [persistencia local de reserva](docs/persistencia-local-reserva-historica.md) añade 0012 y revisión/confirmación de documentos sin salida inventada, con versiones inmutables, ámbitos protegidos y asignaciones conservadas. Verificada solo con fixtures y PostgreSQL desechable; no habilita importación real ni cambia el escritor principal.
+
+La [revisión actual del lote completo y jerarquía de lugares asignados](docs/revision-lote-completo-lugares-asignados.md) incluye principal y reserva: 92 nodos documentales, sin extraer destinos de hospedajes narrativos ni crear salidas. Expone procedencia y pendientes de catálogo/evidencia, sin escrituras de base.
+
+La [auditoría de recuperación de asignaciones](docs/recuperacion-asignaciones-originales.md) localiza evidencia para las 466 inscripciones ausentes del inventario auxiliar: 426 asignaciones de solicitudes originales y 40 lugares de informes para inscripciones derivadas autorizadas. La [incorporación al revisor y al anexo](docs/evidencia-original-incorporada.md) ya fue verificada localmente: 857 originales, 40 de informes y 32 desconocidos, con fuentes intactas y sin importación ni cambios de base.
+
+La propuesta de Lugares se actualizó a **93 nodos** tras la [confirmación de identidad del Parque Municipal Centenario](docs/decisiones-lugares-historicos.md#parque-municipal-centenario-identidad-confirmada): ambos nombres originales se conservan y apuntan a San José → Goicoechea → Parque Municipal Centenario, Guadalupe. Solo revisión local, sin importación.
+
+Los niveles geográficos de la propuesta histórica están confirmados como fichas padre del módulo de lugares: 17 nodos anotados dentro de los 93 candidatos. [Decisión y verificación local](docs/verificacion-fichas-padre-geograficas.json). Persisten los demás pendientes de catálogo, sin cambios de base ni importación.
+
+Estaciones de Conservación de ASVO está confirmada como ficha padre de sus tres estaciones en la propuesta histórica local. [Verificación](docs/verificacion-padre-estaciones.json). La jerarquía conserva 93 nodos; quedan pendientes la sede educativa conjunta y tipos/estado activo de las fichas, sin cambios de base.
+
+El Instituto de Psicopedagogía Integral y el Colegio Isaac Martin están confirmados como una sede física compartida en la propuesta histórica: ambos nombres conservados, 93 nodos. [Verificación local](docs/verificacion-sede-educativa-compartida.json). Solo queda pendiente aprobar clasificación y vigencia de las fichas; no se modificó la base.
+
+La [propuesta de clasificación y estado para los 93 lugares](docs/propuesta-clasificacion-lugares.md) incluye tabla completa, CSV y JSON revisables. Todas las clasificaciones y estados propuestos requieren confirmación; no se deduce vigencia de registros históricos y `CAT_ALTAS` permanece abierta.
+
+Las [93 clasificaciones de Lugares](docs/propuesta-clasificacion-lugares.md) están confirmadas por el usuario. Solo queda pendiente el estado activo/inactivo de los 93 candidatos; la política de inactivo preventivo sigue sin aprobar. Sin escritura en base ni importación.
+
+Los 93 candidatos de Lugares tienen clasificación y estado inicial activo confirmados para la propuesta local. [Verificación](docs/verificacion-estados-activos-propuesta.json). No se activaron fichas reales ni se autorizaron altas, importación o publicación.
+
+El [revisor y anexo vigentes](docs/evidencia-original-incorporada.md#incorporación-de-tipos-y-estados-confirmados-al-revisor) incorporan los 93 tipos y estados activos confirmados, con cero pendientes de catálogo. Revisión completa y 71 pruebas, sin escritura; cotejo de UUID/destino y aplicación siguen pendientes.
+
+El [cotejo actual de los 93 lugares](docs/cotejo-actual-93-lugares.md), mediante transacción de solo lectura, encontró el catálogo maestro vacío: 93 candidatos sin ficha y ningún UUID/versión para vincular. Sin altas ni importación.
+
+La [preparación y ensayo local de creación de 93 lugares](docs/preparacion-creacion-local-93-lugares.md) genera un plan sin escrituras y verifica los servicios con 93 fichas ficticias en PostgreSQL desechable: 108 controles, padres/reintentos/concurrencia y vínculos históricos múltiples. No habilita aplicación real.
+
+El [aplicador local duradero de Lugares](docs/aplicador-local-duradero-lugares.md) añade 0013 y verifica 93 fichas/1345 correspondencias ficticias, recuperación de commits inciertos, rollback y reanudación entre actores. 116 controles locales; sin ejecución del lote real ni habilitación para beta.
+
+La [integración local de Lugares con historia principal y reserva](docs/integracion-local-lugares-historia-reserva.md) añade fases revisables y 0014: verificada con 93 lugares ficticios, 95 correspondencias y 100 vínculos, recuperación e idempotencia. No habilita importación real ni cambia lectores operativos.
+
+El [plan final de producción de Lugares e historia](docs/plan-final-produccion-historia.md) incluye ejecutor con autorización acotada, previsualización real solo lectura y procedimiento de respaldo/publicación/fases. 93 fichas nuevas, 929 coincidencias de inscripción exactas, 4375 documentos y migraciones 0010–0014 pendientes. Borrador deshabilitado: no se modificó producción ni se importó.

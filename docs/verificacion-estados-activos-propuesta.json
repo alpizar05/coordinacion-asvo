@@ -1,0 +1,11 @@
+{
+  "aplicable": false,
+  "authorizesDatabaseWrite": false,
+  "records": 93,
+  "approvedClassifications": 93,
+  "approvedProposedActiveStates": 93,
+  "currentDatabaseStatesNotConsulted": 93,
+  "namesPathsTypesAndIdentitiesUnchanged": true,
+  "csvJsonMatch": true,
+  "method": "Cotejo documental local; sin base, proveedores, importación o publicación"
+}

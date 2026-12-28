@@ -1,0 +1,30 @@
+{
+  "scope": "aplicador exclusivamente local y datos sintéticos",
+  "realDatabaseAccessed": false,
+  "realDataImported": false,
+  "published": false,
+  "syntheticPlaces": 93,
+  "syntheticCorrespondences": 1345,
+  "localApplicatorChecks": 116,
+  "creationRegressionChecks": 108,
+  "placesRegressionChecks": 51,
+  "archiveRegressionChecks": 111,
+  "unitTests": 198,
+  "localCiTests": 9,
+  "types": "passed",
+  "lint": "passed",
+  "format": "passed",
+  "contracts": "passed",
+  "protectedBuild": "passed",
+  "migration": "0013_local_place_catalogue_application",
+  "migrationSha256": "f58dc0eec4170369abe834d5615952ad3eb714177cead3b92a88b8361138dc1c",
+  "migrationAppliedToRealDatabase": false,
+  "migrationRegression": "empty/adoption/checksum/rollback/concurrency passed locally",
+  "fixtureClustersRemoved": true,
+  "limits": [
+    "Local-only guard remains mandatory",
+    "Empty catalogue or exact same durable plan required",
+    "End-to-end composition with real historical import not enabled",
+    "No deployment, approval or production bypass"
+  ]
+}

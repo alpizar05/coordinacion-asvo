@@ -1,3 +1,4 @@
+import {OutingDestinationList} from './outing-destination-list';
 import { OutingLogistics } from './outing-logistics';
 import Link from 'next/link';
 import { outingBrief } from '../lib/outing-brief';
@@ -31,7 +32,7 @@ export function OutingBriefView({ brief, leadRegistrationId, report }: {
     <header className="card brief-overview">
       <p className="eyebrow">Tu guía de salida · 70</p>
       <h1>{outing.title}</h1>
-      <p className="brief-place">{outing.location}</p>
+      <p className="brief-place">{outing.location}</p><OutingDestinationList place={outing.placeReference}/>
       <p><strong>{displayDate(outing.starts)} al {displayDate(outing.ends)}</strong> · {outing.unit}</p>
       <p className="muted">{outing.flexible ? 'Fechas flexibles' : 'Fechas fijas'} · {outing.status}</p>
       <p><strong>{lead ? 'Tu asignación como 70:' : '70 asignado:'}</strong> {lead?.name || leads.map(person => person.name).join(', ') || 'Pendiente de asignar'}</p>

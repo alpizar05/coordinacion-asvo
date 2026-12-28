@@ -1,0 +1,13 @@
+{
+  "aplicable": false,
+  "authorizesDatabaseWrite": false,
+  "records": 93,
+  "classificationsConfirmedThisStage": 82,
+  "approvedClassifications": 93,
+  "remainingClassifications": 0,
+  "unknownCurrentStates": 93,
+  "approvedStates": 0,
+  "typesPathsNamesAndIdentitiesUnchanged": true,
+  "csvJsonMatch": true,
+  "method": "Cotejo estático de documentos locales; sin pruebas funcionales, base o proveedores"
+}

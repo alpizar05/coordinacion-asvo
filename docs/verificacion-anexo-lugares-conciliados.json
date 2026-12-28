@@ -1,0 +1,35 @@
+{
+  "sourceFingerprint": "e769ad6c8f2a7ddcc703c6da15bd64dbc4046516f584f496a657e7516670bdbc",
+  "decisionsFingerprint": "0a84603b16eeea943fb8f62f105fa085bde6c23875b770b64a7a3da6874ed655",
+  "annexFingerprint": "133957ccdc1349b1f5cc0db74393011c58bd71dfc372b92eca8a6bed1f2fdbac",
+  "summary": {
+    "beforeCandidates": 77,
+    "candidates": 76,
+    "correspondences": 416,
+    "terminalLinks": 434,
+    "uniqueTerminals": 49,
+    "confirmedCorrespondences": 24,
+    "multipleCorrespondences": 12,
+    "unresolvedRoutes": 0,
+    "unusedDecisions": 0
+  },
+  "sourceFilesUnchanged": true,
+  "sourceFileCount": 106,
+  "database": false,
+  "network": false,
+  "aplicable": false,
+  "tests": {
+    "unit": 178,
+    "filesCli": 12,
+    "types": true,
+    "lint": true,
+    "format": true
+  },
+  "finalArtifacts": ".local-postgres/reviews/historical-places-reconciled-2026-12-28-02",
+  "pendingCatalogue": [
+    "CAT_GEOGRAFIA",
+    "CAT_ESTACIONES",
+    "CAT_SEDE_EDUCATIVA",
+    "CAT_ALTAS"
+  ]
+}

@@ -5,6 +5,6 @@ export const coverageModules = [
  'outing-form-validation.ts','outing-report-validation.ts','outing-report-options.ts','registration-rules.ts',
  'participation-rules.ts','volunteer-search-criteria.ts','registration-logistics.ts','registration-changes.ts',
  'participation-dates.ts','outing-logistics.ts','historical-import-plan.mjs','registration-mail-template.mjs','mail-cron.ts',
- 'migration-sql.mjs','local-demo.mjs','place-photo-types.ts','place-information.ts','place-association.ts','place-presentation.ts','place-validation.ts','place-hierarchy.ts',
+ 'migration-sql.mjs','local-demo.mjs','place-photo-types.ts','place-information.ts','place-association.ts','place-presentation.ts','place-validation.ts','place-hierarchy.ts','historical-review/csv.mjs','historical-review/plan.mjs','historical-review/archive-review.mjs','historical-review/place-review.mjs','historical-review/extended-contract.mjs','historical-review/destination-comparison.mjs','historical-review/reconciled-places.mjs','historical-review/original-place-evidence.mjs','historical-review/all-history.mjs','historical-review/reserve-projection.mjs',
  'navigation-context.ts','navigation-store.ts',
 ].map(name=>'lib/'+name);

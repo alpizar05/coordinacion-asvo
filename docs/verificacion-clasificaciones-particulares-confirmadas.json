@@ -1,0 +1,24 @@
+{
+  "aplicable": false,
+  "authorizesDatabaseWrite": false,
+  "records": 93,
+  "specificClassificationsConfirmedThisStage": [
+    5,
+    11,
+    14,
+    28,
+    34,
+    36,
+    48,
+    50,
+    70,
+    71
+  ],
+  "approvedClassifications": 11,
+  "remainingProposedClassifications": 82,
+  "specificReviewsRemaining": 0,
+  "unknownCurrentStates": 93,
+  "approvedStates": 0,
+  "typesAndIdentitiesUnchanged": true,
+  "checks": "Cotejo documental JSON/CSV; sin pruebas funcionales porque no cambió código funcional"
+}

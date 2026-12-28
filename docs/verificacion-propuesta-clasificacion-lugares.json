@@ -1,0 +1,31 @@
+{
+  "scope": "propuesta documental local, no implementación ni aprobación",
+  "aplicable": false,
+  "comparisonPerformed": false,
+  "authorizesDatabaseWrite": false,
+  "records": 93,
+  "uniqueCandidateIds": 93,
+  "sameNamesPathsAndConfirmedNames": true,
+  "sourceAnnexUnchanged": true,
+  "sourceAnnexSha256": "6f55b5b5fdae054ed3e18ef58b981ea782f280c304c1008923f96dd834e46263",
+  "proposedKinds": {
+    "other": 22,
+    "education_site": 8,
+    "station_project": 4,
+    "community_site": 5,
+    "conservation_area": 10,
+    "protected_area": 31,
+    "sector": 13
+  },
+  "specificClassificationReviews": 11,
+  "unknownCurrentStates": 93,
+  "proposedPreventiveInactive": 93,
+  "approvedStates": 0,
+  "approvedClassifications": 0,
+  "csvJsonMatch": true,
+  "notExecuted": [
+    "Base de datos",
+    "Proveedores o verificación de vigencia externa",
+    "Pruebas funcionales, compilación y CUA: documentación únicamente"
+  ]
+}

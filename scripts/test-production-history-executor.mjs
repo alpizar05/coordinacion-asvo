@@ -1,0 +1,1 @@
+import {requireDisposableTestDatabase}from'../tests/integration/target.mjs';requireDisposableTestDatabase();process.env.ASVO_TEST_PRODUCTION_PERMIT='1';await import('./test-local-history-catalogue.mjs');

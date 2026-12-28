@@ -11,7 +11,8 @@ const args=process.argv.slice(2),skipContracts=args.includes('--skip-contracts')
 const choices=args.filter(arg=>arg.startsWith('--only='));
 const selected=choices[0]?.slice(7)??null;
 if(new Set(args).size!==args.length||choices.length>1||args.some(arg=>arg!=='--skip-contracts'&&!arg.startsWith('--only='))||(selected!==null&&!integrationScripts.some(item=>item.name===selected)))throw Error('Grupo u opción de integración desconocidos.');
-const jobs=selected?integrationScripts.filter(item=>item.name===selected):integrationScripts;
+// Local-only writers must be requested explicitly; CI default keeps all preexisting suites.
+const jobs=selected?integrationScripts.filter(item=>item.name===selected):integrationScripts.filter(item=>item.localOnly!==true);
 const admin=postgres(source.href,{max:1,onnotice(){}}),controller=new AbortController();
 const interrupt=()=>controller.abort();process.once('SIGINT',interrupt);process.once('SIGTERM',interrupt);
 try{

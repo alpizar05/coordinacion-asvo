@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { mkdtemp, readFile, writeFile, cp, rm, readdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { pathToFileURL, fileURLToPath } from 'node:url';
 import postgres from 'postgres';
 import { requireLocalDemo } from '../lib/local-demo.mjs';
 import { loadSchemaMigrations, schemaMigrationOperation as runMigrations } from '../lib/schema-migrations.mjs';
@@ -43,6 +43,32 @@ async function businessSnapshot(sql){
 try{
   baselineFolder=await folder();
   assert.equal(manifest.sourceChecksum,initial.checksum);
+  {
+  const previousFolder=await folder();for(const f of await readdir(new URL('../migrations/',import.meta.url)))if(!['0011_multiple_place_destinations.sql','0012_historical_reserve_documents.sql','0013_local_place_catalogue_application.sql','0014_local_history_catalogue_pipeline.sql'].includes(f))await cp(new URL('../migrations/'+f,import.meta.url),join(fileURLToPath(previousFolder),f));
+  const previous=await database();await runMigrations(previous,{folder:previousFolder});
+  const place=randomUUID(),request=randomUUID(),outing=randomUUID(),label='Destino único ficticio';
+  await previous`insert into places(id,name,kind,active,fields,created_by,creation_intent_id,creation_payload_hash)values(${place},${label},'other',true,'{}','fixture',${randomUUID()},${'a'.repeat(64)})`;
+  const snap={format:1,placeId:place,version:'1',name:label,path:[{id:place,name:label,version:'1'}],label,labelSource:'catalogue',fields:{location:{value:label,sourceId:place,sourceVersion:'1'}},actor:'fixture',incorporatedAt:'2035-01-01T00:00:00Z'};
+  await previous`insert into requests(id,organization,activity,outing_defaults,place_id,place_snapshot)values(${request},'Institución ficticia','Actividad ficticia',${previous.json({location:label})},${place},${previous.json(snap)})`;
+  await previous`insert into outings(id,request_id,title,location,unit,starts,ends,flexible,capacity,status,place_id,place_snapshot)values(${outing},${request},'Salida ficticia',${label},'Voluntariado General','2035-01-01','2035-01-02',false,4,'borrador',${place},${previous.json(snap)})`;
+  const archivedId='b'.repeat(64),archivedBatch='c'.repeat(64),archivedRevision='d'.repeat(64);
+  await previous.begin(async tx=>{await tx`insert into asvo_history.namespaces(name,version)values('old-archive-fixture',1)`;
+  await tx`insert into asvo_history.batches(id,review_hash,namespace,namespace_version,content_hash,package_hash,contract_version,profile_version,actor,reserve_summary,source_review,place_annex,review_snapshot)values(${archivedBatch},${archivedBatch},'old-archive-fixture',1,${archivedBatch},${archivedBatch},'fixture','fixture','fixture','{}','{}','{}','{}')`;
+  await tx`insert into asvo_history.records(id,namespace,entity,source_ref)values(${archivedId},'old-archive-fixture','convocatorias','CV-OLD-FIXTURE')`;
+  await tx`insert into asvo_history.revisions(id,record_id,transformer_version,raw,fields)values(${archivedRevision},${archivedId},'fixture','{"titulo":"Documento ficticio previo"}','{}')`;
+  await tx`insert into asvo_history.members(batch_id,namespace,record_id,revision_id,entity)values(${archivedBatch},'old-archive-fixture',${archivedId},${archivedRevision},'convocatorias')`;
+  await tx`insert into asvo_history.convocatorias(batch_id,record_id)values(${archivedBatch},${archivedId})`;await tx`insert into asvo_history.events(batch_id,actor,operation)values(${archivedBatch},'fixture','stored-local-archive')`;});
+  const archivedBefore=await previous`select r.id,v.raw,m.scope from asvo_history.records r join asvo_history.revisions v on v.record_id=r.id join asvo_history.members m on m.record_id=r.id`;
+  const prior=await previous`select to_jsonb(o) row from outings o where id=${outing}`;
+  assert.deepEqual((await runMigrations(previous)).executed,['0011_multiple_place_destinations','0012_historical_reserve_documents','0013_local_place_catalogue_application','0014_local_history_catalogue_pipeline']);
+  assert.deepEqual(await previous`select to_jsonb(o) row from outings o where id=${outing}`,prior);
+  assert.equal((await previous`select * from outings_place_destinations where owner_id=${outing}`).length,1);
+  assert.equal((await previous`select * from requests_place_destinations where owner_id=${request}`).length,1);
+  assert.deepEqual(await previous`select r.id,v.raw,m.scope from asvo_history.records r join asvo_history.revisions v on v.record_id=r.id join asvo_history.members m on m.record_id=r.id`,archivedBefore);
+  assert.equal((await previous`select scope from asvo_history.document_scopes where record_id=${archivedId}`)[0].scope,'principal');
+  assert.deepEqual((await runMigrations(previous)).executed,[]);
+  console.log('OK: 0011 conserva filas/snapshots previos, deriva vínculos FK de destino único y no repite el backfill.');
+  }
   const empty=await database();
   for(const action of ['status','plan'])assert.equal((await operate(empty,{action})).kind,'empty');
   assert.equal(await exists(empty,'asvo_schema_migrations'),false,'Read-only plan wrote a registry');
@@ -90,7 +116,7 @@ try{
   console.log('OK: adopción compatible, extensiones históricas, restricción validada y marcas/datos/cola/enlaces intactos.');
 
   // Apply the real additive photo migration to an adopted legacy database, retaining business data.
-  assert.deepEqual((await runMigrations(legacy)).executed,['0002_photo_upload_lifecycle','0003_mail_attempt_outcomes','0004_private_link_revocation','0005_registry_import_details','0006_places','0007_outing_place_snapshots','0008_place_information','0009_place_photos']);
+  assert.deepEqual((await runMigrations(legacy)).executed,['0002_photo_upload_lifecycle','0003_mail_attempt_outcomes','0004_private_link_revocation','0005_registry_import_details','0006_places','0007_outing_place_snapshots','0008_place_information','0009_place_photos','0010_historical_archive','0011_multiple_place_destinations','0012_historical_reserve_documents','0013_local_place_catalogue_application','0014_local_history_catalogue_pipeline']);
   assert.deepEqual(await businessSnapshot(legacy),oldData);
   assert.deepEqual((await runMigrations(legacy)).executed,[]);
   assert.equal(await exists(legacy,'photo_upload_items'),true);

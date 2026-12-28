@@ -1,0 +1,21 @@
+{
+  "aplicable": false,
+  "comparisonPerformed": false,
+  "reserveApplied": false,
+  "candidates": 93,
+  "canonicalPath": [
+    "San José",
+    "Goicoechea",
+    "Parque Municipal Centenario, Guadalupe"
+  ],
+  "originalLiterals": {
+    "San José — Goicoechea — Parque Municipal Centenario, Guadalupe": 5,
+    "Parque Municipal Centenario, Guadalupe, Goicoechea": 3
+  },
+  "rawRecordsUnchanged": true,
+  "summaryUnchanged": true,
+  "sourcesUnchanged": true,
+  "privateArtifacts": ".local-postgres/reviews/full-lot-centenario-unified-01",
+  "sourceFingerprint": "e769ad6c8f2a7ddcc703c6da15bd64dbc4046516f584f496a657e7516670bdbc",
+  "decisionsFingerprint": "6d7f848d265646dc7f5588225e51c75b576a626fae5f8c23b7a44eca07961462"
+}

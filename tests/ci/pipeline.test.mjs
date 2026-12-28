@@ -233,3 +233,45 @@ test('UI harness models offline Next metadata without allowing other network or 
   assert.match(result.stderr, /\[test-network-blocked\]/);
   assert.match(result.stderr, /\[test-database-blocked\]/);
 });
+
+test('archival writer is explicitly local-only and does not enter default CI integration', () => {
+  assert.equal(
+    integrationScripts.find((item) => item.name === 'production-history-executor')?.localOnly,
+    true,
+  );
+  assert.equal(
+    integrationScripts.find((item) => item.name === 'local-history-catalogue')?.localOnly,
+    true,
+  );
+  assert.equal(
+    integrationScripts.find((item) => item.name === 'local-place-catalogue')?.localOnly,
+    true,
+  );
+  assert.equal(
+    integrationScripts.find((item) => item.name === 'historical-place-creation')?.localOnly,
+    true,
+  );
+  assert.equal(
+    integrationScripts.find((item) => item.name === 'historical-archive')?.localOnly,
+    true,
+  );
+  assert.equal(
+    integrationScripts
+      .filter(
+        (item) =>
+          ![
+            'historical-archive',
+            'historical-place-creation',
+            'local-place-catalogue',
+            'local-history-catalogue',
+            'production-history-executor',
+          ].includes(item.name),
+      )
+      .some((item) => item.localOnly === true),
+    false,
+  );
+  assert.match(
+    file('scripts/test-integration.mjs'),
+    /integrationScripts\.filter\(item=>item\.localOnly!==true\)/,
+  );
+});

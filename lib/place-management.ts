@@ -22,8 +22,7 @@ async function mutation(db:PlaceDb,user:StaffPrincipal,operation:'places.create'
   return callback(tx,principal.subject);
  });}catch(error){return error instanceof PlaceFailure?error.feedback:{error:'No se pudo confirmar el guardado del lugar. Conservá los datos para reintentar.'};}
 }
-export async function createPlace(db:PlaceDb,user:StaffPrincipal,input:unknown):Promise<PlaceMutationResult>{
- return mutation(db,user,'places.create',async(tx,actor)=>{
+async function createPlaceRecord(tx:Transaction,actor:string,input:unknown):Promise<PlaceMutationResult>{
   const parsed=parsePlaceCommand(input,'create');if(!parsed.data)return placeInputFeedback(parsed.fieldErrors);const c=parsed.data;
   const payload=placeFingerprint(c);
   const [previous]=await tx<{id:string;version:string;creation_payload_hash:string}[]>`select id,version::text,creation_payload_hash from places where created_by=${actor} and creation_intent_id=${c.creationIntent}`;
@@ -37,8 +36,16 @@ export async function createPlace(db:PlaceDb,user:StaffPrincipal,input:unknown):
   const changes:Changes={name:{before:null,after:name},kind:{before:null,after:kind},parentId:{before:null,after:c.parentId},active:{before:null,after:c.active}};
   for(const key of Object.keys(fields) as (keyof typeof fields)[])if(fields[key]!==null&&(!Array.isArray(fields[key])||fields[key].length))changes[key]={before:null,after:fields[key]};
   await recordChange(tx,actor,created.id,'create',null,created.version,changes);return saved(created,'created');
- });
 }
+/** Shared transaction boundary for the guarded local catalogue applicator. */
+export async function createPlaceInTransaction(tx:Transaction,user:StaffPrincipal,input:unknown):Promise<PlaceMutationResult>{
+ const principal=await requirePlaceOperation(tx,user,'places.create',true);await placeLock(tx,true);
+ return createPlaceRecord(tx,principal.subject,input);
+}
+export async function createPlace(db:PlaceDb,user:StaffPrincipal,input:unknown):Promise<PlaceMutationResult>{
+ return mutation(db,user,'places.create',(tx,actor)=>createPlaceRecord(tx,actor,input));
+}
+
 export async function editPlace(db:PlaceDb,user:StaffPrincipal,input:unknown):Promise<PlaceMutationResult>{
  return mutation(db,user,'places.update',async(tx,actor)=>{
   const parsed=parsePlaceCommand(input,'update');if(!parsed.data)return placeInputFeedback(parsed.fieldErrors);const c=parsed.data,p=await requirePlaceDetail(tx,c.id,c.expectedVersion);

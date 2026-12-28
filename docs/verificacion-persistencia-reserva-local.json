@@ -1,0 +1,38 @@
+{
+  "migration": "0012_historical_reserve_documents",
+  "environment": {
+    "node": "26.13.1",
+    "postgres": "18.7",
+    "disposable": true,
+    "data": "synthetic fixtures only"
+  },
+  "tests": {
+    "unit": 187,
+    "historicalArchiveSqlChecks": 111,
+    "sqlSuites": [
+      "historical-archive",
+      "schema-migrations",
+      "authorization",
+      "workflow-transitions"
+    ],
+    "filesCli": 13,
+    "localCi": 9,
+    "types": true,
+    "lint": true,
+    "format": true,
+    "contracts": true,
+    "isolatedBuild": true
+  },
+  "publicTablesUnchanged": true,
+  "fixturesRemoved": true,
+  "realDataRead": false,
+  "realDatabaseAccess": false,
+  "providers": false,
+  "published": false,
+  "limitations": [
+    "No real application adapter or migration",
+    "No CUA: no new UI",
+    "No full-scale or recovery performance test",
+    "Institutional privileges and retention remain pending"
+  ]
+}

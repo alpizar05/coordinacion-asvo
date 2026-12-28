@@ -1,0 +1,35 @@
+{
+  "aplicable": false,
+  "comparisonPerformed": false,
+  "authorizesDatabaseWrite": false,
+  "candidates": 93,
+  "confirmedKinds": 93,
+  "confirmedProposedActiveStates": 93,
+  "pendingCatalogue": [],
+  "sourcesUnchanged": true,
+  "rawDocumentsAndAssignmentsUnchanged": true,
+  "summary": {
+    "entityPlaceCorrespondences": 416,
+    "entityPlaceLinks": 434,
+    "principalRegistrations": 531,
+    "reserveRegistrations": 398,
+    "totalRegistrations": 929,
+    "totalReviews": 3030,
+    "inventoryRows": 464,
+    "assignedOriginal": 857,
+    "unspecifiedOriginal": 32,
+    "documentedFromReport": 40,
+    "recoveredOriginal": 426,
+    "missingOriginalEvidence": 0,
+    "conflicts": 0,
+    "reserveWithoutOuting": 398
+  },
+  "tests": {
+    "historicalAndCli": 71,
+    "types": "passed",
+    "lint": "passed"
+  },
+  "privateArtifacts": ".local-postgres/reviews/full-lot-confirmed-catalogue-01",
+  "sourceFingerprint": "e769ad6c8f2a7ddcc703c6da15bd64dbc4046516f584f496a657e7516670bdbc",
+  "decisionsFingerprint": "1b6cb18ce8606290293e50e71b5a82170c6875ae0a291b6dcc3b9fe46dcca0ac"
+}

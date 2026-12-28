@@ -1,3 +1,5 @@
+import {OutingDestinationList} from '../../outing-destination-list';
+import {placeReference} from '../../../lib/place-association';
 import { OutingLogistics } from '../../outing-logistics';
 import { SaveRegistrationPreferences, RememberRegistrationForm } from '../../remember-registration';
 import { RegistrationResultModal } from '../../registration-result-modal';
@@ -89,7 +91,7 @@ export default async function Page({ params, searchParams }: {
         <h2 id="outing-summary">Resumen de la salida</h2>
         <CapacitySummary capacity={outing.capacity} occupied={outing.occupied} detail />
         <dl>
-          <div><dt>Lugar</dt><dd>{outing.location}</dd></div>
+          <div><dt>Lugar</dt><dd>{outing.location}<OutingDestinationList place={placeReference(outing.place_snapshot)}/></dd></div>
           <div><dt>Fechas</dt><dd>{period}</dd></div>
           <div><dt>Fecha límite de inscripción pública</dt><dd>{displayDate(outing.deadline)}</dd></div>
           <div><dt>Modalidad</dt><dd>{outing.flexible ? 'Fechas flexibles' : 'Fechas fijas'}</dd></div>

@@ -49,7 +49,7 @@ const optionsFor=(id,f,extra={})=>({sql,principal:actor,scope:'test-photo:'+id,f
 const add=()=>form({action:'agregar',photo:file(),alt:'Foto ficticia',credit:'ASVO DEMO',permission:'on',photoOperation:randomUUID()});
 const countPhotos=async id=>(await sql`select count(*)::int as n from outing_photos where outing_id=${id} and position is not null`)[0].n;
 try{
- assert.deepEqual((await sql`select id from asvo_schema_migrations order by id`).map(r=>r.id),['0001_initial','0002_photo_upload_lifecycle','0003_mail_attempt_outcomes','0004_private_link_revocation','0005_registry_import_details','0006_places','0007_outing_place_snapshots','0008_place_information','0009_place_photos']);
+ assert.deepEqual((await sql`select id from asvo_schema_migrations order by id`).map(r=>r.id),['0001_initial','0002_photo_upload_lifecycle','0003_mail_attempt_outcomes','0004_private_link_revocation','0005_registry_import_details','0006_places','0007_outing_place_snapshots','0008_place_information','0009_place_photos','0010_historical_archive']);
  await sql`insert into grants(subject,role,unit)values(${actor.subject},'general','')`;
  const o=await outing();monitored=o.id;
  await sql`insert into grants(subject,role,unit)values(${demoCoordinator},'general','') on conflict do nothing`;

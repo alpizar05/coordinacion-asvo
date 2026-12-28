@@ -1,0 +1,5 @@
+export type PlaceCreationNode={candidateRef:string;parentCandidateRef:string|null;path:string[];name:string;kind:'conservation_area'|'protected_area'|'sector'|'station_project'|'education_site'|'community_site'|'other';active:boolean;aliases:string[];creationIntent:string};
+export type PlaceCreationCorrespondence={reference:string;originId:string|null;entity:string;recordReference:string|null;original:unknown;documentedReportPlace:unknown;other:unknown;evidence:unknown;decisionId:unknown;field:unknown;scope:unknown;targetCandidateRefs:string[]};
+export type PlaceCreationPlan={version:'asvo-place-creation-plan-v1';namespace:string;aplicable:false;authorizesDatabaseWrite:false;sourceFingerprint:unknown;annexFingerprint:string;nodes:PlaceCreationNode[];correspondences:PlaceCreationCorrespondence[];planFingerprint:string};
+export function preparePlaceCreation(annex:unknown):PlaceCreationPlan;
+export function bindPlaceCorrespondences(plan:PlaceCreationPlan,bindings:{candidateRef:string;id:string;version:string}[]):(PlaceCreationCorrespondence&{targets:{candidateRef:string;placeId:string;placeVersion:string}[];aplicable:false})[];

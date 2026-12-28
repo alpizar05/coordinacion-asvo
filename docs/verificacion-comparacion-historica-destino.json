@@ -1,0 +1,112 @@
+{
+  "snapshotAt": "2026-12-28T01:05:05.682Z",
+  "method": "Una transacción remota REPEATABLE READ READ ONLY; evaluación posterior local sobre instantánea. No SQL de escritura.",
+  "session": {
+    "readOnly": "on",
+    "isolation": "repeatable read",
+    "postgres": "18.7 (70668ff2)"
+  },
+  "sourceFingerprint": "e769ad6c8f2a7ddcc703c6da15bd64dbc4046516f584f496a657e7516670bdbc",
+  "sourceFilesUnchanged": true,
+  "sourceFiles": 106,
+  "summary": {
+    "reserve": {
+      "inscripciones": 398,
+      "revisiones": 898
+    },
+    "sourceStructurallyValid": true,
+    "sourceRelationIssues": 0,
+    "sourceCounts": {
+      "convocatorias": 135,
+      "salidas": 142,
+      "inscripciones": 531,
+      "informes": 139,
+      "revisiones": 2132
+    },
+    "people": {
+      "coincidencia_exacta": 145
+    },
+    "registrationsCompared": 531,
+    "places": {
+      "sin_coincidencia": 77
+    },
+    "correspondences": {
+      "sin_coincidencia": 416
+    },
+    "legacyRecords": 1961,
+    "legacyDangling": 1574,
+    "legacyKeyCandidates": 0,
+    "archiveRecords": 0
+  },
+  "operationCounts": {
+    "volunteers": 201,
+    "policies": 199,
+    "requests": 0,
+    "outings": 0,
+    "registrations": 0,
+    "outing_reports": 0,
+    "places": 0,
+    "registration_mail_outbox": 0
+  },
+  "migrations": [
+    {
+      "id": "0001_initial",
+      "status": "checksum_coincide"
+    },
+    {
+      "id": "0002_photo_upload_lifecycle",
+      "status": "checksum_coincide"
+    },
+    {
+      "id": "0003_mail_attempt_outcomes",
+      "status": "checksum_coincide"
+    },
+    {
+      "id": "0004_private_link_revocation",
+      "status": "checksum_coincide"
+    },
+    {
+      "id": "0005_registry_import_details",
+      "status": "checksum_coincide"
+    },
+    {
+      "id": "0006_places",
+      "status": "checksum_coincide"
+    },
+    {
+      "id": "0007_outing_place_snapshots",
+      "status": "checksum_coincide"
+    },
+    {
+      "id": "0008_place_information",
+      "status": "checksum_coincide"
+    },
+    {
+      "id": "0009_place_photos",
+      "status": "checksum_coincide"
+    },
+    {
+      "id": "0010_historical_archive",
+      "status": "pendiente"
+    }
+  ],
+  "blockers": [
+    "ESQUEMA_ARCHIVISTICO_NO_DISPONIBLE",
+    "LUGARES_REQUIEREN_REVISION_EXPLICITA"
+  ],
+  "checks": {
+    "unit": 170,
+    "filesCli": 11,
+    "types": true,
+    "contracts": true,
+    "lint": true,
+    "format": true
+  },
+  "notExecuted": [
+    "Escrituras, migraciones e importación remotas",
+    "Graph, correos, cargas y publicación",
+    "Prueba de privilegios futuros de escritura o retención",
+    "Build/CUA: sin cambios Next/UI ni adaptador de aplicación",
+    "Jobs externos, políticas RLS/grants exhaustivos y configuración de proveedores"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "stage": "3: contratos y revisión local ampliada",
+  "at": "2026-12-27T16:05:27.419882+00:00",
+  "runtimes": {
+    "node": "26.13.1",
+    "npm": "11.7.0",
+    "postgresql": "No iniciado ni utilizado"
+  },
+  "checks": {
+    "types": "passed",
+    "lint": "passed: 1020 archivos",
+    "format": "passed, alcance configurado",
+    "unit": {
+      "passed": 165,
+      "new": 14
+    },
+    "filesAndCli": {
+      "passed": 11,
+      "new": 5
+    },
+    "contracts": "passed; inventarios existentes y contratos negativos TypeScript"
+  },
+  "methods": [
+    "Fixtures ficticios; procesos CLI reales bajo deny-external",
+    "7 artefactos con permisos 0700/0600 y repetición byte a byte",
+    "Modo anterior conservado; 3 archivos originales idénticos y resumen ampliado como prefijo",
+    "Fuentes ficticias comprobadas intactas; temporales retirados por finally"
+  ],
+  "sourceHashes": {
+    "lib/historical-review/archive-review.mjs": "083218176f8e2b2a29c581de7e4b54803c21231d8c400746a8b441bf563c9313",
+    "lib/historical-review/archive-review.d.mts": "d4daab262bf521e890eb86578bc6c7d11262707613058fe7128be5f161708cd4",
+    "lib/historical-review/place-review.mjs": "6a38fc29eefaf342cfbf2c10f73676334563601c5c1fd63a3bdbf590784b348c",
+    "lib/historical-review/place-review.d.mts": "4669ccea14c1b3e83ea551841e2d51db754a3d864719144ce7ca331d559c342f",
+    "lib/historical-review/extended-contract.mjs": "836eb36fd509b1f0f4b2bd2441a5ab444f4f3beef130e2b1810e5c2c86a0ed9d",
+    "lib/historical-review/extended-contract.d.mts": "7be73aef6eb5d53c70f15c6084ed8a130fe48d540af682b4a9dfd3ae57e59eba",
+    "lib/historical-review/artifacts.mjs": "41929e2d65314a18e06423d123250f39fd6f66916409213d9c7afd2b040837a9",
+    "scripts/review-historical-csv.mjs": "1f5e8d2202e8109a0fc7a811138aaa5472da4696ce2233a20140b68321f17273",
+    "tests/unit/historical-extended.test.mjs": "e878484cd79923182917668e39a0d2782eb029101224ecfd60af7dc4bdbfe83b",
+    "tests/historical-review/extended.test.mjs": "52727ee44d6807de9f5eb1b01cfb85f16a29b827034e58971a27ec13df9a3597",
+    "tests/types/historical-review-contract.ts": "3a4a6389df7f97f809b5cd1fe83e47bb4b524b7394fcb238da47f760d636fcdc"
+  },
+  "realPackageReviewed": false,
+  "destinationCompared": false,
+  "databaseUsed": false,
+  "providersUsed": false,
+  "published": false,
+  "aplicable": false,
+  "notImplemented": [
+    "Esquema/persistencia archivística",
+    "Ingreso de decisiones humanas o UUID maestros revisados",
+    "Comparación de destino",
+    "Aplicación de lote o creación de lugares reales"
+  ],
+  "logs": ".local-postgres/reviews/historical-extended-verification/ (local ignorado)"
+}

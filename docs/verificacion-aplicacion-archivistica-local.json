@@ -1,0 +1,66 @@
+{
+  "stage": "4: esquema/aplicación archivística solo local",
+  "at": "2026-12-27T21:06:51.053971+00:00",
+  "baseCommit": "d0c3639a8eba7980935440de26da3d0b9260c718",
+  "runtimes": {
+    "node": "26.13.1",
+    "npm": "11.7.0",
+    "postgresql": "18.7 desechable"
+  },
+  "migration": "0010_historical_archive, solo bases de pruebas",
+  "earlierMigrationsUnchanged": true,
+  "sql": {
+    "suite": "historical-archive",
+    "checks": 58,
+    "disposable": true,
+    "publicTablesUnchanged": true,
+    "providers": "blocked",
+    "historicalData": "synthetic only"
+  },
+  "integrationGroups": [
+    "historical-archive",
+    "schema-migrations",
+    "authorization",
+    "workflow-transitions"
+  ],
+  "checks": {
+    "types": "passed",
+    "lint": "passed",
+    "format": "passed alcance configurado",
+    "unit": 165,
+    "filesCli": 11,
+    "ciStaticLocal": 9,
+    "contracts": "passed: 16 server-only / 18 services / 83 entrypoints",
+    "isolatedBuild": "passed",
+    "secretlint": "passed, solo servicio/SQL nuevos"
+  },
+  "cleanup": {
+    "disposableClusterRemoved": true,
+    "temporaryDatabasesRemoved": true,
+    "isolatedBuildCopyRemoved": true
+  },
+  "sourceHashes": {
+    "migrations/0010_historical_archive.sql": "a92b4bca06cae94188d608508b0071308315f3e32eaaa56fdeb2d5af9f31ee37",
+    "lib/historical-archive.ts": "9fc7f4e2bb4f2d8e9dd341d6279d2d72a303f4db73fc28050e3697aff2df9ce5",
+    "lib/authorization.ts": "a90f5dd2456ffc23d16957183906e450265d71e784e45549464b32757ceb31a2",
+    "lib/historical-review/extended-contract.mjs": "4618800d5ea7bccc922d71be24d9c2732eca24bcd628586f62cc0f4ee58dc8a5",
+    "lib/historical-review/extended-contract.d.mts": "24e3636c97bf39dfcb6dbbacb6d9d4c95d49013361288be412c65ffbb6641199",
+    "scripts/test-historical-archive.mjs": "dcdf673d4602be10ef566bbfea4446b894f6a4888337a089b8ace3cd6c13ab05",
+    "scripts/test-integration.mjs": "b67a2cff92962bd5a727f88c8ede6378f601affa55c6c31b621d7708645db516",
+    "tests/integration/manifest.mjs": "076a4c470ac9330bbc02d314e90db265d3db374313ae46422c002e50a58d2fcc",
+    "tests/ci/pipeline.test.mjs": "5fb4dd3eacd9e774a43ac2a695c88f04801e7c0455a5d081a42240d05265ae49",
+    "tests/historical-review/cli.test.mjs": "e739eae871e7f42eb9ea3a65b8eaf20dd48ec573cfd9a0b6b5db58847bdd8cc2"
+  },
+  "notExecuted": [
+    "beta",
+    "base local persistente",
+    "datos reales/lote real",
+    "comparación de destino remoto",
+    "correo/Graph/cargas",
+    "publicación/deploy/GitHub/workflows",
+    "CUA nueva/UI",
+    "mínimo privilegio SQL institucional"
+  ],
+  "scope": "FormResult saved=true solo acredita commit/replay ficticio; revisión real mantiene aplicable=false",
+  "logs": ".local-postgres/reviews/historical-archive-verification"
+}

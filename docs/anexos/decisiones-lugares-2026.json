@@ -1,0 +1,1058 @@
+{
+  "version": "asvo-place-decisions-v1",
+  "sourceFingerprint": "e769ad6c8f2a7ddcc703c6da15bd64dbc4046516f584f496a657e7516670bdbc",
+  "destinationSnapshot": {
+    "at": "2026-12-28T01:05:05.682Z",
+    "evidence": "docs/comparacion-historica-destino.md",
+    "revalidated": false
+  },
+  "rules": [
+    {
+      "id": "CIPANCI_ACAT",
+      "literal": "Área de Conservación Arenal Tempisque; Área de Conservación Tempisque — Refugio Nacional de Vida Silvestre Cipancí",
+      "destinations": [
+        [
+          "Área de Conservación Arenal Tempisque",
+          "Refugio Nacional de Vida Silvestre Cipancí"
+        ]
+      ],
+      "evidence": "docs/decisiones-lugares-historicos.md — confirmación explícita del usuario"
+    },
+    {
+      "id": "IRAZU_DOS_SECTORES",
+      "literal": "Área de Conservación Central — Parque Nacional Volcán Irazú — Sector Prusia; Cráteres",
+      "destinations": [
+        [
+          "Área de Conservación Central",
+          "Parque Nacional Volcán Irazú",
+          "Sector Prusia"
+        ],
+        [
+          "Área de Conservación Central",
+          "Parque Nacional Volcán Irazú",
+          "Cráteres"
+        ]
+      ],
+      "evidence": "docs/decisiones-lugares-historicos.md — confirmación explícita del usuario"
+    },
+    {
+      "id": "QUEPOS_CUATRO_CENTROS",
+      "literal": "Puntarenas — Quepos — Centros educativos Finca La Mona, Finca Marítima, El Pasito y El Silencio",
+      "destinations": [
+        [
+          "Puntarenas",
+          "Quepos",
+          "Centro Educativo Finca La Mona"
+        ],
+        [
+          "Puntarenas",
+          "Quepos",
+          "Centro Educativo Finca Marítima"
+        ],
+        [
+          "Puntarenas",
+          "Quepos",
+          "Centro Educativo El Pasito"
+        ],
+        [
+          "Puntarenas",
+          "Quepos",
+          "Centro Educativo El Silencio"
+        ]
+      ],
+      "evidence": "docs/decisiones-lugares-historicos.md — confirmación explícita del usuario; informes.csv: INF-0E16FEF08ACB64ED, acciones (nombres documentados de los cuatro centros); antecedentes/decisiones/Correcciones confirmadas Quepos junio 2026.json (salida y periodo)"
+    },
+    {
+      "id": "TORTUGUERO_ACTIVIDAD_PARENTESIS",
+      "literal": "Limón — Pococí — Pueblo de Tortuguero (apoyo a Humane World for Animals)",
+      "destinations": [
+        [
+          "Limón",
+          "Pococí",
+          "Pueblo de Tortuguero"
+        ]
+      ],
+      "evidence": "docs/decisiones-lugares-historicos.md — confirmación explícita del usuario",
+      "activity": "Apoyo a Humane World for Animals"
+    },
+    {
+      "id": "TORTUGUERO_ACTIVIDAD_SEPARADOR",
+      "literal": "Pueblo de Tortuguero — Apoyo a Humane World for Animals",
+      "destinations": [
+        [
+          "Limón",
+          "Pococí",
+          "Pueblo de Tortuguero"
+        ]
+      ],
+      "evidence": "docs/decisiones-lugares-historicos.md — confirmación explícita del usuario",
+      "activity": "Apoyo a Humane World for Animals"
+    },
+    {
+      "id": "CENTENARIO_GUADALUPE_UNIFICADO",
+      "literal": "Parque Municipal Centenario, Guadalupe, Goicoechea",
+      "destinations": [
+        [
+          "San José",
+          "Goicoechea",
+          "Parque Municipal Centenario, Guadalupe"
+        ]
+      ],
+      "evidence": "docs/decisiones-lugares-historicos.md — usuario confirma que los nodos 18 y 29 son el mismo parque; conservar ambos nombres originales"
+    }
+  ],
+  "pendingCatalogue": [],
+  "catalogueDecisions": [
+    {
+      "id": "CAT_GEOGRAFIA",
+      "representation": "ficha_padre_geografica",
+      "paths": [
+        [
+          "Cartago"
+        ],
+        [
+          "Cartago",
+          "Oreamuno"
+        ],
+        [
+          "Cartago",
+          "Oreamuno",
+          "San Juan de Chicuá"
+        ],
+        [
+          "Limón"
+        ],
+        [
+          "Limón",
+          "Pococí"
+        ],
+        [
+          "Puntarenas"
+        ],
+        [
+          "Puntarenas",
+          "Quepos"
+        ],
+        [
+          "San José"
+        ],
+        [
+          "San José",
+          "Alajuelita"
+        ],
+        [
+          "San José",
+          "Montes de Oca"
+        ],
+        [
+          "San José",
+          "Moravia"
+        ],
+        [
+          "San José",
+          "Goicoechea"
+        ],
+        [
+          "Guanacaste"
+        ],
+        [
+          "Guanacaste",
+          "Bagaces"
+        ],
+        [
+          "Heredia"
+        ],
+        [
+          "Heredia",
+          "Santo Domingo"
+        ],
+        [
+          "San José",
+          "San José"
+        ]
+      ],
+      "evidence": "docs/decisiones-lugares-historicos.md — confirmación del usuario: los niveles geográficos deben ser fichas padre del módulo de lugares",
+      "authorizesDatabaseWrite": false
+    },
+    {
+      "id": "CAT_ESTACIONES",
+      "representation": "ficha_padre_estaciones",
+      "paths": [
+        [
+          "Estaciones de Conservacion de ASVO"
+        ]
+      ],
+      "evidence": "docs/decisiones-lugares-historicos.md — confirmación explícita del usuario: Estaciones de Conservación de ASVO debe ser una ficha padre de las estaciones",
+      "authorizesDatabaseWrite": false
+    },
+    {
+      "id": "CAT_SEDE_EDUCATIVA",
+      "representation": "sede_compartida",
+      "paths": [
+        [
+          "San José",
+          "Moravia",
+          "Instituto de Psicopedagogía Integral y Colegio Isaac Martin"
+        ]
+      ],
+      "names": [
+        "Instituto de Psicopedagogía Integral",
+        "Colegio Isaac Martin"
+      ],
+      "evidence": "docs/decisiones-lugares-historicos.md — el usuario confirma que Instituto y Colegio comparten la misma sede; conservar ambos nombres",
+      "authorizesDatabaseWrite": false
+    }
+  ],
+  "confirmedCatalogue": [
+    {
+      "candidateRef": "6bda523db552a132b77a43f583aa35347464ff6775fb0961d0aa418be69d75c8",
+      "path": [
+        "Cartago"
+      ],
+      "kind": "other",
+      "active": true
+    },
+    {
+      "candidateRef": "07a25f585d56b14d81ee924ef7ef2a9f88747330646444306890101fa4df6801",
+      "path": [
+        "Cartago",
+        "Oreamuno"
+      ],
+      "kind": "other",
+      "active": true
+    },
+    {
+      "candidateRef": "94d71016540a526a935d45c4159fbcec29a8c9e5d4d633f4b21e0de96f9ebd52",
+      "path": [
+        "Cartago",
+        "Oreamuno",
+        "Escuela San Pablo"
+      ],
+      "kind": "education_site",
+      "active": true
+    },
+    {
+      "candidateRef": "d37158427364095035ec519a50fa93bd6d483ae9097e204688d79d9308a72a37",
+      "path": [
+        "Cartago",
+        "Oreamuno",
+        "San Juan de Chicuá"
+      ],
+      "kind": "other",
+      "active": true
+    },
+    {
+      "candidateRef": "f96e264ab435b59f8db7ff5f9ac4f95c5d80160f074ccf516b03b9e88cb106fe",
+      "path": [
+        "Estaciones de Conservacion de ASVO"
+      ],
+      "kind": "other",
+      "active": true
+    },
+    {
+      "candidateRef": "65c6a7ec9f971f0a6e649bf28c93c62275ac6e799e744bb645eb56671a562387",
+      "path": [
+        "Estaciones de Conservacion de ASVO",
+        "Estación Robles-Kaufman en Tortuguero"
+      ],
+      "kind": "station_project",
+      "active": true
+    },
+    {
+      "candidateRef": "aa99d6ef8017696e443db643921622199c74cb5cef7d043095384003f4c7a3fb",
+      "path": [
+        "Estaciones de Conservacion de ASVO",
+        "La Estación de Conservación de Tortugas Marinas en Playa Buena Vista"
+      ],
+      "kind": "station_project",
+      "active": true
+    },
+    {
+      "candidateRef": "c9f658645d979bcc75b66cb95b46724ba806c659254582248e9569702c69df00",
+      "path": [
+        "Estaciones de Conservacion de ASVO",
+        "La Estación de Conservación e Investigación de Tortugas Marinas en Playa Montezuma"
+      ],
+      "kind": "station_project",
+      "active": true
+    },
+    {
+      "candidateRef": "0b7f26f424608bec6eed4db57bcd53c9c6ce1f7bbaf00f0101e40ba33a751515",
+      "path": [
+        "Guanacaste"
+      ],
+      "kind": "other",
+      "active": true
+    },
+    {
+      "candidateRef": "44c9f4b43ad09e97683710afc5d94eb874b20676c170ad3f6efc4d3054cb8c49",
+      "path": [
+        "Guanacaste",
+        "Bagaces"
+      ],
+      "kind": "other",
+      "active": true
+    },
+    {
+      "candidateRef": "4abf9c0825701cfd54195f2049fc7b833b747a473e8bc4d63876246ddc5f3376",
+      "path": [
+        "Guanacaste",
+        "Bagaces",
+        "Parque Medardo Guido Acevedo"
+      ],
+      "kind": "community_site",
+      "active": true
+    },
+    {
+      "candidateRef": "7ac3af851e6e275623371810c001c9561901683f58e826920538cb4031d67051",
+      "path": [
+        "Heredia"
+      ],
+      "kind": "other",
+      "active": true
+    },
+    {
+      "candidateRef": "3790aaf5d6b5710c0e5fe4ae2e7434d66443a80451b2736bfb25b11cc680c8c2",
+      "path": [
+        "Heredia",
+        "Santo Domingo"
+      ],
+      "kind": "other",
+      "active": true
+    },
+    {
+      "candidateRef": "e30a3aa93ebf740b34548ebd9d7f2db47491f296df9898599a5ced1aae0da76f",
+      "path": [
+        "Heredia",
+        "Santo Domingo",
+        "Parque Ecológico del Sistema Nacional de Áreas de Conservación, Santa Rosa"
+      ],
+      "kind": "community_site",
+      "active": true
+    },
+    {
+      "candidateRef": "51ccba627201a4a462ded713ce3c5184a2b47483a32e021befc0ef318ab971fb",
+      "path": [
+        "Limón"
+      ],
+      "kind": "other",
+      "active": true
+    },
+    {
+      "candidateRef": "dbbc54cf3fe589912e88655adccd55f2ed043745793065c8def74d8e00b81c8b",
+      "path": [
+        "Limón",
+        "Pococí"
+      ],
+      "kind": "other",
+      "active": true
+    },
+    {
+      "candidateRef": "1f8060669d1724289f7c5c52ccc30d4a249910f10202e90f3ead6fc66c842c89",
+      "path": [
+        "Limón",
+        "Pococí",
+        "Pueblo de Tortuguero"
+      ],
+      "kind": "community_site",
+      "active": true
+    },
+    {
+      "candidateRef": "7f269a12c2d1005501db2fadbeab3c1d4bd0f3e3f07e97265a7c5736c1d79ff2",
+      "path": [
+        "Puntarenas"
+      ],
+      "kind": "other",
+      "active": true
+    },
+    {
+      "candidateRef": "dca53f5dfbc38e37a5af03b00dfb6fa7eeb2848dcb7d10c6fb7f39314ed369e2",
+      "path": [
+        "Puntarenas",
+        "Quepos"
+      ],
+      "kind": "other",
+      "active": true
+    },
+    {
+      "candidateRef": "c20351128198f7f8b28c447bc03f659b463c7d7a3463dede27bda8afd5336891",
+      "path": [
+        "Puntarenas",
+        "Quepos",
+        "Centro Educativo El Pasito"
+      ],
+      "kind": "education_site",
+      "active": true
+    },
+    {
+      "candidateRef": "7d7b5d5f5bb9167704390174c462ac33ee2f2eb3848b06487252932abd5365fe",
+      "path": [
+        "Puntarenas",
+        "Quepos",
+        "Centro Educativo El Silencio"
+      ],
+      "kind": "education_site",
+      "active": true
+    },
+    {
+      "candidateRef": "36d652e45d9bed1d512705459a8d2e42fca1ab42e92f73835d2c0cb5e177624a",
+      "path": [
+        "Puntarenas",
+        "Quepos",
+        "Centro Educativo Finca La Mona"
+      ],
+      "kind": "education_site",
+      "active": true
+    },
+    {
+      "candidateRef": "d8626b284996eecd18b3e87701a42f4eb046c391382c70db2a5c6c18c716f908",
+      "path": [
+        "Puntarenas",
+        "Quepos",
+        "Centro Educativo Finca Marítima"
+      ],
+      "kind": "education_site",
+      "active": true
+    },
+    {
+      "candidateRef": "73080f34507121f1ac1cb1f7b735aae26eeaf209bccb1c05b1c43275b2c525b0",
+      "path": [
+        "San José"
+      ],
+      "kind": "other",
+      "active": true
+    },
+    {
+      "candidateRef": "d30c115e93327aa7bd6aedabb24b2d0f3a3831fbd8cbdd32f245d1ae53cf2de3",
+      "path": [
+        "San José",
+        "Alajuelita"
+      ],
+      "kind": "other",
+      "active": true
+    },
+    {
+      "candidateRef": "6c5b1a8fcdb7bc9b20fb532c46eed65d813cd7e162508932236ba889967666a9",
+      "path": [
+        "San José",
+        "Alajuelita",
+        "Centro de Educación Salesiana Don Bosco"
+      ],
+      "kind": "education_site",
+      "active": true
+    },
+    {
+      "candidateRef": "f6f15aec3556fb5581939bdf44c2a8b088090384d0efbb1d20ab282b089e4f52",
+      "path": [
+        "San José",
+        "Goicoechea"
+      ],
+      "kind": "other",
+      "active": true
+    },
+    {
+      "candidateRef": "a2ac03fab484aed0f99c72deacf08db0b89d182c10fc12d4834c2faf151ab6e6",
+      "path": [
+        "San José",
+        "Goicoechea",
+        "Parque Municipal Centenario, Guadalupe"
+      ],
+      "kind": "community_site",
+      "active": true
+    },
+    {
+      "candidateRef": "33213b497afc034611b4a72baf6491955bee68b9752eff1115f314c68349db6b",
+      "path": [
+        "San José",
+        "Montes de Oca"
+      ],
+      "kind": "other",
+      "active": true
+    },
+    {
+      "candidateRef": "57d8f37d44938fe3bbaa0fb74aa8665c265cdf16cb892e37f0b1b281a2731c2d",
+      "path": [
+        "San José",
+        "Montes de Oca",
+        "Universidad de Costa Rica, Ciudad Universitaria Rodrigo Facio Brenes, San Pedro"
+      ],
+      "kind": "education_site",
+      "active": true
+    },
+    {
+      "candidateRef": "facf3c3214bbdbb411e19c6fbe4f584458a03a85094cbe218e8f752ae7db2891",
+      "path": [
+        "San José",
+        "Moravia"
+      ],
+      "kind": "other",
+      "active": true
+    },
+    {
+      "candidateRef": "f21d0d70152fd81d8c579d4b39a945bafee2efb7b7c70fc9c7e123971657ab59",
+      "path": [
+        "San José",
+        "Moravia",
+        "Instituto de Psicopedagogía Integral y Colegio Isaac Martin"
+      ],
+      "kind": "education_site",
+      "active": true
+    },
+    {
+      "candidateRef": "b907009d2d1ed12f6230aae94a116b43b56e2779489faca755ffd92803d40b8f",
+      "path": [
+        "San José",
+        "San José"
+      ],
+      "kind": "other",
+      "active": true
+    },
+    {
+      "candidateRef": "aec6c4b10c61eb79ce718039fab4e556e9db7f867e3a44ffbe43e89adfe1ed2c",
+      "path": [
+        "San José",
+        "San José",
+        "Oficinas de la Asociación de Voluntarios para el Servicio en Áreas Protegidas"
+      ],
+      "kind": "other",
+      "active": true
+    },
+    {
+      "candidateRef": "9e7eb24e9a44bc4663e12b4e566d41e3248fdde316109c138a4eb98d3b9d0cd6",
+      "path": [
+        "Área de Conservación Arenal Huetar Norte"
+      ],
+      "kind": "conservation_area",
+      "active": true
+    },
+    {
+      "candidateRef": "c127e4c6c436a4eecf466801eabe7118bf2432a09c9e61c79ce5f2f8cfbbd55d",
+      "path": [
+        "Área de Conservación Arenal Huetar Norte",
+        "Oficina administrativa en Pital"
+      ],
+      "kind": "other",
+      "active": true
+    },
+    {
+      "candidateRef": "9bd376caed379a805982d278aaa15d8be134a0d01498469f37f691043ae49b07",
+      "path": [
+        "Área de Conservación Arenal Huetar Norte",
+        "Parque Nacional del Agua Juan Castro Blanco"
+      ],
+      "kind": "protected_area",
+      "active": true
+    },
+    {
+      "candidateRef": "49762e40f1a6e6fb47616f727f4447859037ada1c9d4b20a472d2a10d8d1cb24",
+      "path": [
+        "Área de Conservación Arenal Huetar Norte",
+        "Parque Nacional del Agua Juan Castro Blanco",
+        "Sector Volcán Viejo"
+      ],
+      "kind": "sector",
+      "active": true
+    },
+    {
+      "candidateRef": "accf960eccd7665715404bb4e7d084f50d73ef6cf1247f7c418dee075dca9039",
+      "path": [
+        "Área de Conservación Arenal Huetar Norte",
+        "Parque Nacional Volcán Arenal"
+      ],
+      "kind": "protected_area",
+      "active": true
+    },
+    {
+      "candidateRef": "9003b9f31ec34b01d2b3f216b0f0a1a9c7e92a45d7b56ed4518b4e07b65aa41d",
+      "path": [
+        "Área de Conservación Arenal Huetar Norte",
+        "Refugio Nacional de Vida Silvestre Mixto Caño Negro"
+      ],
+      "kind": "protected_area",
+      "active": true
+    },
+    {
+      "candidateRef": "0cfc4b990f9b6b725567c1cc2a6b9b0e363d2ad9e31c4b35659e2eaaf2e2ea47",
+      "path": [
+        "Área de Conservación Arenal Huetar Norte",
+        "Refugio Nacional de Vida Silvestre Mixto Maquenque"
+      ],
+      "kind": "protected_area",
+      "active": true
+    },
+    {
+      "candidateRef": "b5092e3e00ffa1d3f1265a6c7d0a46a0942f7a26b43a931e4c0ff58b7f3ffbb6",
+      "path": [
+        "Área de Conservación Arenal Tempisque"
+      ],
+      "kind": "conservation_area",
+      "active": true
+    },
+    {
+      "candidateRef": "329dd0ce0de369428cfeb4542b935fda552768c29830f8123ffaafea9b2eb1f4",
+      "path": [
+        "Área de Conservación Arenal Tempisque",
+        "Parque Nacional Palo Verde"
+      ],
+      "kind": "protected_area",
+      "active": true
+    },
+    {
+      "candidateRef": "5b7a72f89999923199b9ff7797ebd233fada785dd2bd5f3e134c8a0d608a2b48",
+      "path": [
+        "Área de Conservación Arenal Tempisque",
+        "Parque Nacional Volcán Tenorio"
+      ],
+      "kind": "protected_area",
+      "active": true
+    },
+    {
+      "candidateRef": "8255dd50714f9f3d4dd44cbe7e72600f600966f197abe8145c67ba1ab5978193",
+      "path": [
+        "Área de Conservación Arenal Tempisque",
+        "Refugio Nacional de Vida Silvestre Cipancí"
+      ],
+      "kind": "protected_area",
+      "active": true
+    },
+    {
+      "candidateRef": "100204b93303a3addfe32c3310ae0ffa9469615df63ee68dc78fd62044aef352",
+      "path": [
+        "Área de Conservación Arenal Tempisque",
+        "Reserva Biológica Lomas de Barbudal"
+      ],
+      "kind": "protected_area",
+      "active": true
+    },
+    {
+      "candidateRef": "c0ec51261e06b183a362ab30b30cdf21cc8a386c20564863e38857177e0aa774",
+      "path": [
+        "Área de Conservación Arenal Tempisque",
+        "Zona Protectora Abangares"
+      ],
+      "kind": "protected_area",
+      "active": true
+    },
+    {
+      "candidateRef": "ff346e0e6760bff81b00996081f707099b015ebe75b8661a4308a162c89a6957",
+      "path": [
+        "Área de Conservación Arenal Tempisque",
+        "Zona Protectora Abangares",
+        "Sitio: Finca Experimental Cerritos"
+      ],
+      "kind": "other",
+      "active": true
+    },
+    {
+      "candidateRef": "950af7c5ba8ef4e42da0623e86bb000d092147b2f3b14a1a15c4b92beedeb59a",
+      "path": [
+        "Área de Conservación Central"
+      ],
+      "kind": "conservation_area",
+      "active": true
+    },
+    {
+      "candidateRef": "b803b47bf9d48bcdeb39257e5f2eba2fa39b39c94be5e23956a571cf9763a447",
+      "path": [
+        "Área de Conservación Central",
+        "Finca Cerro Rayo, Turrubares"
+      ],
+      "kind": "other",
+      "active": true
+    },
+    {
+      "candidateRef": "4b3033da4cbbe3b81341c638743877e6e24b5424f0256d3340e4f17ad98dab1e",
+      "path": [
+        "Área de Conservación Central",
+        "Monumento Nacional Guayabo"
+      ],
+      "kind": "protected_area",
+      "active": true
+    },
+    {
+      "candidateRef": "222e7a0783811dec3867c0bddfc213b047479fd653184ea0be040da8d836eb4c",
+      "path": [
+        "Área de Conservación Central",
+        "Parque Nacional Braulio Carrillo"
+      ],
+      "kind": "protected_area",
+      "active": true
+    },
+    {
+      "candidateRef": "8b786f2f37227de785b26c7e21ba38b5ee35c62e2a1ecaf56bb13cf2dc9d6fca",
+      "path": [
+        "Área de Conservación Central",
+        "Parque Nacional Braulio Carrillo",
+        "Sector Volcán Barva"
+      ],
+      "kind": "sector",
+      "active": true
+    },
+    {
+      "candidateRef": "db695c229d0083217904d3b60153e17803a56c96d76b5642c87f16427f37df57",
+      "path": [
+        "Área de Conservación Central",
+        "Parque Nacional La Cangreja"
+      ],
+      "kind": "protected_area",
+      "active": true
+    },
+    {
+      "candidateRef": "165fbdc86fe0cec1b04745b353cdcbf114b1431b30fb522876ce7ed312f2a5f1",
+      "path": [
+        "Área de Conservación Central",
+        "Parque Nacional Los Quetzales"
+      ],
+      "kind": "protected_area",
+      "active": true
+    },
+    {
+      "candidateRef": "7dfc68b3269a8fdeecfb6fb5cb1195bfaa99b9d2d0e1f65593c1c25bd7300383",
+      "path": [
+        "Área de Conservación Central",
+        "Parque Nacional Volcán Irazú"
+      ],
+      "kind": "protected_area",
+      "active": true
+    },
+    {
+      "candidateRef": "009952e7e10c9f33130308667deaa3a93e36ca76d4a424f23ef2bbd4a10db121",
+      "path": [
+        "Área de Conservación Central",
+        "Parque Nacional Volcán Irazú",
+        "Cráteres"
+      ],
+      "kind": "sector",
+      "active": true
+    },
+    {
+      "candidateRef": "390cfa472600de2af1fe82757b9485f7f6b0a6ba943cf06223d467e4d6b4f75e",
+      "path": [
+        "Área de Conservación Central",
+        "Parque Nacional Volcán Irazú",
+        "Sector Prusia"
+      ],
+      "kind": "sector",
+      "active": true
+    },
+    {
+      "candidateRef": "505d24cf5945339d57bcb7d3ae7bc210c0c40509f4f5dfc1cbc638f4a509cce7",
+      "path": [
+        "Área de Conservación Central",
+        "Parque Nacional Volcán Poás"
+      ],
+      "kind": "protected_area",
+      "active": true
+    },
+    {
+      "candidateRef": "5fd671349be1432595c010d630f2111cef4aa58ea8f6262be0c503cc9f41e245",
+      "path": [
+        "Área de Conservación Central",
+        "Parque Nacional Volcán Turrialba"
+      ],
+      "kind": "protected_area",
+      "active": true
+    },
+    {
+      "candidateRef": "32ad6f9c17929b0eb0ecf583d8db5ca9120bb4ebc998f5bf2da2c8dae6c5dad5",
+      "path": [
+        "Área de Conservación Central",
+        "Parque Natural Urbano Lorne Ross Ashley"
+      ],
+      "kind": "protected_area",
+      "active": true
+    },
+    {
+      "candidateRef": "946773c1cbfea9578ef4927aaab5d212e71254c5e26eb779c297a242314ffd31",
+      "path": [
+        "Área de Conservación Central",
+        "Reserva Forestal Grecia"
+      ],
+      "kind": "protected_area",
+      "active": true
+    },
+    {
+      "candidateRef": "0b69f2d7c83a66b56af48fba5307791674b1f3763f86afec0ac8b58e3dcdad09",
+      "path": [
+        "Área de Conservación Central",
+        "Reserva Forestal Grecia",
+        "Sector Bosque del Niño"
+      ],
+      "kind": "sector",
+      "active": true
+    },
+    {
+      "candidateRef": "b7a7224c10d96901e70cb2be7e446eed95227c710e54da03981e70d66e451aec",
+      "path": [
+        "Área de Conservación Guanacaste"
+      ],
+      "kind": "conservation_area",
+      "active": true
+    },
+    {
+      "candidateRef": "4d4694a4cc7cb621d5abb61b7112ea61072a011d8608c18680ad5a3bc9149657",
+      "path": [
+        "Área de Conservación Guanacaste",
+        "Parque Nacional Guanacaste"
+      ],
+      "kind": "protected_area",
+      "active": true
+    },
+    {
+      "candidateRef": "50fb92a07091546c64fb36b7c15f71259650958838253093f9ae8797e25363b0",
+      "path": [
+        "Área de Conservación Guanacaste",
+        "Parque Nacional Guanacaste",
+        "Sector Pocosol"
+      ],
+      "kind": "sector",
+      "active": true
+    },
+    {
+      "candidateRef": "5e3ba5ab050b6f3373a791472c46eefa7d1f86bf88c81d17193475c18f6a12bd",
+      "path": [
+        "Área de Conservación Guanacaste",
+        "Parque Nacional Rincón de la Vieja"
+      ],
+      "kind": "protected_area",
+      "active": true
+    },
+    {
+      "candidateRef": "00985ebc854ca54858284d5a49993000cdc97a54675a2c9b15219e7976be646d",
+      "path": [
+        "Área de Conservación Guanacaste",
+        "Parque Nacional Rincón de la Vieja",
+        "Sector Las Pailas"
+      ],
+      "kind": "sector",
+      "active": true
+    },
+    {
+      "candidateRef": "50c18d695e30b95c547169d40dcb8d4b3ee91e24b6b094bfeb9ceaa10b758af4",
+      "path": [
+        "Área de Conservación Guanacaste",
+        "Parque Nacional Santa Rosa"
+      ],
+      "kind": "protected_area",
+      "active": true
+    },
+    {
+      "candidateRef": "fda29dd04e349794bcf5e45e20f151b01e541d305b30bdcea59dce78c8faa685",
+      "path": [
+        "Área de Conservación Guanacaste",
+        "Parque Nacional Santa Rosa",
+        "Sector Marino, Archipiélago Islas Murciélago"
+      ],
+      "kind": "sector",
+      "active": true
+    },
+    {
+      "candidateRef": "6dae43ffef9186f648ee1d6944282c68376396315dd111ea3642676b720f0964",
+      "path": [
+        "Área de Conservación Guanacaste",
+        "Parque Nacional Santa Rosa",
+        "Sector Marino, Archipiélago Islas Murciélago",
+        "Estación Biológica Isla San José"
+      ],
+      "kind": "station_project",
+      "active": true
+    },
+    {
+      "candidateRef": "7e36f835353e8157a962542334aa160e8917d6cad6fc82fe69be6ce5c0512fcb",
+      "path": [
+        "Área de Conservación Guanacaste",
+        "Parque Nacional Santa Rosa",
+        "Sector Murciélago"
+      ],
+      "kind": "sector",
+      "active": true
+    },
+    {
+      "candidateRef": "dc757ea21a61d6f0a7c1fa613548b3bb38d2b4e29f90ad91e5552fb6cb065e1e",
+      "path": [
+        "Área de Conservación Guanacaste",
+        "Refugio Nacional de Vida Silvestre Bahía Junquillal"
+      ],
+      "kind": "protected_area",
+      "active": true
+    },
+    {
+      "candidateRef": "87bb30e9c2d50c9c0d4b804375c06165e8e336c7bd01e574b42968d9d873eace",
+      "path": [
+        "Área de Conservación La Amistad Caribe"
+      ],
+      "kind": "conservation_area",
+      "active": true
+    },
+    {
+      "candidateRef": "17036752128bae1642f1bb7c712fd49a6c3fd5f0ba2c77584d59221bd556d9d5",
+      "path": [
+        "Área de Conservación La Amistad Caribe",
+        "Parque Nacional Cahuita"
+      ],
+      "kind": "protected_area",
+      "active": true
+    },
+    {
+      "candidateRef": "b30797e901fdc5b5ec756ba739cffb29babd6abdd746d27d3cb6041076be7a7d",
+      "path": [
+        "Área de Conservación La Amistad Caribe",
+        "Parque Nacional Cahuita",
+        "Sector Puerto Vargas"
+      ],
+      "kind": "sector",
+      "active": true
+    },
+    {
+      "candidateRef": "27d6eab14247ea4daac29c6f647842747a534255a95652a7ce9fadd7ad389b65",
+      "path": [
+        "Área de Conservación La Amistad Caribe",
+        "Refugio Nacional de Vida Silvestre Mixto Gandoca-Manzanillo"
+      ],
+      "kind": "protected_area",
+      "active": true
+    },
+    {
+      "candidateRef": "d5b0e2907710f2ad47295dd87104a8612ab8fab9a9f47adee18e8b0cd26e9fc3",
+      "path": [
+        "Área de Conservación La Amistad Caribe",
+        "Reserva Biológica Hitoy Cerere"
+      ],
+      "kind": "protected_area",
+      "active": true
+    },
+    {
+      "candidateRef": "b14ece4c96a3c17595effa8115ed8203a0868cd1d390f08ab786241b0be99537",
+      "path": [
+        "Área de Conservación La Amistad Pacífico"
+      ],
+      "kind": "conservation_area",
+      "active": true
+    },
+    {
+      "candidateRef": "c103dd102844aeeab6911aa52c208de6375a10c60e6ff4778b0cf77d78a5eeec",
+      "path": [
+        "Área de Conservación La Amistad Pacífico",
+        "Parque Nacional Chirripó"
+      ],
+      "kind": "protected_area",
+      "active": true
+    },
+    {
+      "candidateRef": "1e18de93654ae22c88d2e57d707d2736f2965d098f55d2dfd8a1951af6138bdf",
+      "path": [
+        "Área de Conservación La Amistad Pacífico",
+        "Parque Nacional Tapantí Macizo de la Muerte"
+      ],
+      "kind": "protected_area",
+      "active": true
+    },
+    {
+      "candidateRef": "4300d80d8a6274d3593f280f583dce89976f1a47e9d639a103b044d24ec74f0f",
+      "path": [
+        "Área de Conservación Osa"
+      ],
+      "kind": "conservation_area",
+      "active": true
+    },
+    {
+      "candidateRef": "5465b729eeb13c02049888f7485c078814f9e14af863ce11331b440ad6db6826",
+      "path": [
+        "Área de Conservación Osa",
+        "Parque Nacional Corcovado"
+      ],
+      "kind": "protected_area",
+      "active": true
+    },
+    {
+      "candidateRef": "624e4b5833ebbf685431e3f470f0d33f4f5b8329cb835893a4b5bfcb886cf362",
+      "path": [
+        "Área de Conservación Osa",
+        "Parque Nacional Corcovado",
+        "Sector La Leona"
+      ],
+      "kind": "sector",
+      "active": true
+    },
+    {
+      "candidateRef": "5c8cd5cfbd00915ee290f162de9e74e11cbd6e612aefb15e15f5519607b43960",
+      "path": [
+        "Área de Conservación Osa",
+        "Parque Nacional Corcovado",
+        "Sector San Pedrillo"
+      ],
+      "kind": "sector",
+      "active": true
+    },
+    {
+      "candidateRef": "ed847ea45b6c5bcd0b594d8a832bee9629983cd62e9481df968e5dbc477c9112",
+      "path": [
+        "Área de Conservación Osa",
+        "Parque Nacional Corcovado",
+        "Sector Sirena"
+      ],
+      "kind": "sector",
+      "active": true
+    },
+    {
+      "candidateRef": "fce8943ee42d238063afaf056d214fc23977cf1a4c897a2e5309f5a0f7bd96e9",
+      "path": [
+        "Área de Conservación Pacífico Central"
+      ],
+      "kind": "conservation_area",
+      "active": true
+    },
+    {
+      "candidateRef": "1572e0e9afdbb50fb8eb809599c8394ff7eea9bcb21491dbb53a10a5bcae6bcc",
+      "path": [
+        "Área de Conservación Pacífico Central",
+        "Parque Nacional Carara"
+      ],
+      "kind": "protected_area",
+      "active": true
+    },
+    {
+      "candidateRef": "fe1f9882d343a40052a01b0e53789c1ca5bb2513976d1218125082a5ed978d48",
+      "path": [
+        "Área de Conservación Tempisque"
+      ],
+      "kind": "conservation_area",
+      "active": true
+    },
+    {
+      "candidateRef": "a48900de691b5fdc0f04567ce89d9cf783e1981fe612adb989f9c2b20259d6ea",
+      "path": [
+        "Área de Conservación Tempisque",
+        "Parque Nacional Barra Honda"
+      ],
+      "kind": "protected_area",
+      "active": true
+    },
+    {
+      "candidateRef": "cc9ab9256e0bdedc417b1da8f410f064eec6f5e54efeec4c0353071a578d5177",
+      "path": [
+        "Área de Conservación Tempisque",
+        "Refugio Nacional de Vida Silvestre Privado Karen Mogensen"
+      ],
+      "kind": "protected_area",
+      "active": true
+    },
+    {
+      "candidateRef": "bbfab0cbe93b45322233ac08a92a111f90690df758ea0913ffb19621ff87cd31",
+      "path": [
+        "Área de Conservación Tortuguero"
+      ],
+      "kind": "conservation_area",
+      "active": true
+    },
+    {
+      "candidateRef": "37d8b65766dd095942b49f36dcd303907f268e23121b691697509346dc744acc",
+      "path": [
+        "Área de Conservación Tortuguero",
+        "Parque Nacional Tortuguero"
+      ],
+      "kind": "protected_area",
+      "active": true
+    }
+  ]
+}

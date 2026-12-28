@@ -1,0 +1,38 @@
+{
+  "aplicable": false,
+  "comparisonPerformed": false,
+  "candidates": 93,
+  "confirmedGeographicParents": 17,
+  "stationParent": [
+    "Estaciones de Conservacion de ASVO"
+  ],
+  "stationChildren": [
+    [
+      "Estaciones de Conservacion de ASVO",
+      "Estación Robles-Kaufman en Tortuguero"
+    ],
+    [
+      "Estaciones de Conservacion de ASVO",
+      "La Estación de Conservación de Tortugas Marinas en Playa Buena Vista"
+    ],
+    [
+      "Estaciones de Conservacion de ASVO",
+      "La Estación de Conservación e Investigación de Tortugas Marinas en Playa Montezuma"
+    ]
+  ],
+  "pendingCatalogue": [
+    "CAT_SEDE_EDUCATIVA",
+    "CAT_ALTAS"
+  ],
+  "rawRecordsAndAssignmentsUnchanged": true,
+  "candidateIdentitiesUnchanged": true,
+  "sourcesUnchanged": true,
+  "sourceFingerprint": "e769ad6c8f2a7ddcc703c6da15bd64dbc4046516f584f496a657e7516670bdbc",
+  "decisionsFingerprint": "f9a94135b715fe2f42bb67c9ee243dcf75b0e5ad834ac38f4bdd4116b02272df",
+  "privateArtifacts": ".local-postgres/reviews/full-lot-station-parent-01",
+  "checks": {
+    "affectedTests": 31,
+    "types": "passed",
+    "lint": "passed"
+  }
+}

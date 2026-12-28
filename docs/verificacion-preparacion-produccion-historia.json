@@ -1,0 +1,78 @@
+{
+  "productionAccess": "SELECT only; REPEATABLE READ READ ONLY; TLS verify-full",
+  "snapshotAt": "2026-12-28T06:15:18.176Z",
+  "productionDataChanged": false,
+  "productionSchemaChanged": false,
+  "productionBackupExecuted": false,
+  "published": false,
+  "preview": {
+    "snapshotAt": "2026-12-28T06:15:18.176Z",
+    "productionReadOnly": true,
+    "sourceFingerprint": "e769ad6c8f2a7ddcc703c6da15bd64dbc4046516f584f496a657e7516670bdbc",
+    "principalDocuments": 3079,
+    "reserveDocuments": 1296,
+    "totalDocuments": 4375,
+    "principalRegistrations": 531,
+    "reserveRegistrations": 398,
+    "uniquePeople": 169,
+    "exactRegistrationMatches": 929,
+    "missingPeople": 0,
+    "ambiguousPeople": 0,
+    "proposedPlaces": 93,
+    "currentPlaces": 0,
+    "placeCorrespondences": 1345,
+    "unknownPlaceAssignments": 32,
+    "pendingMigrations": [
+      "0010_historical_archive",
+      "0011_multiple_place_destinations",
+      "0012_historical_reserve_documents",
+      "0013_local_place_catalogue_application",
+      "0014_local_history_catalogue_pipeline"
+    ],
+    "generalActors": 3,
+    "operationalCounts": {
+      "volunteers": 201,
+      "policies": 199,
+      "requests": 0,
+      "outings": 0,
+      "registrations": 0,
+      "outing_reports": 0,
+      "places": 0,
+      "registration_mail_outbox": 0
+    }
+  },
+  "dataBlockers": [],
+  "approvalState": "disabled draft, actor and expiry pending",
+  "backupReceiptState": "template only; no restore attested",
+  "checks": {
+    "unit": 201,
+    "reviewCliAndPermitContracts": 17,
+    "localCi": 9,
+    "productionPermitSimulatedSqlE2E": 29,
+    "ordinaryLocalSqlE2E": 29,
+    "catalogueRegression": 116,
+    "archiveRegression": 111,
+    "types": "passed",
+    "lint": "passed",
+    "format": "passed",
+    "contracts": "passed",
+    "protectedBuild": "passed",
+    "realInputsOffline": "passed",
+    "originalPackageAndExternalEvidence": "unchanged",
+    "unapprovedExecutor": "rejected before opening connection"
+  },
+  "privateArtifacts": ".local-postgres/reviews/production-history-final-plan-04",
+  "pendingDecisions": [
+    "Select existing general actor for audit",
+    "Authorize publication, backup/recovery test and schema/import execution window"
+  ],
+  "pendingOperations": [
+    "Publish exact tested code",
+    "Create full backup and record actual isolated restore test",
+    "Apply migrations 0010-0014 under separate confirmed schema phase",
+    "Inspect and confirm places/principal/reserva/links",
+    "Validate counts and preserve backup for approved recovery policy"
+  ],
+  "backupLimit": "pg_dump tool prepared; real backup and restoration not performed",
+  "productionWriteLimit": "SQL tests use a simulated approved identity and physical disposable local PostgreSQL, not remote writes"
+}

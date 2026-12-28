@@ -1,0 +1,11 @@
+# Preparación de la migración final
+
+Paquete local preparado sin acceso a bases ni proveedores: [descargar ZIP](../outputs/plantillas-migracion-final-asvo.zip). [Instrucciones completas](../outputs/plantillas-migracion-final-asvo/LEER-ANTES.md), [ficha del lote](../outputs/plantillas-migracion-final-asvo/FICHA-DEL-LOTE.txt), [diccionario de 104 campos](../outputs/plantillas-migracion-final-asvo/diccionario-campos.csv) y [ejemplos ficticios](../outputs/plantillas-migracion-final-asvo/ejemplos/).
+
+Completar los siete CSV vacíos de la raíz: convocatorias, salidas, inscripciones, informes, asistencia, revisiones y fotos. La carpeta ejemplos queda fuera del lote real. Todos los CSV usan UTF-8 con BOM y coma. Referencias estables enlazan convocatoria → salida → inscripción → informe → evidencia de asistencia; personas se identifican contra el padrón existente. Las fotos apuntan a una convocatoria o a un bloque, con autorización explícita y revisión de herencia. No se importan fichas ni pólizas con este paquete.
+
+La revisión estática comprobó encabezados, columnas, BOM, archivos raíz vacíos, unicidad de referencias y relaciones de los ejemplos. El ZIP se abrió y verificó sin errores. Se incluyen deliberadamente pendientes de equivalencia de estado, recepción y autorización fotográfica; los ejemplos no constituyen un lote aplicable. No hubo prueba de persistencia, carga, correo ni ejecución del importador.
+
+El importador histórico actual acepta un JSON v3 específico del antiguo DEMO: fija conteos, genera 17 inscripciones sintéticas, contiene supuestos técnicos y puede completar contactos del padrón. No acepta directamente estos CSV ni es adecuado para la carga final sin una adaptación revisada y probada. Conservar sus marcas históricas y preparar un lote nuevo; no repetirlo por analogía con las plantillas. Antes de aplicar deben revisarse datos finales, resolver o excluir casos, comprobar permisos/destino, idempotencia y ausencia de efectos externos, generar un plan de diferencias y obtener autorización explícita.
+
+No se declara implementada la transformación del lote final, la validación integral de estos CSV por el servidor ni su importación. Estas tareas siguen pendientes. La documentación operativa privada de la limpieza y los respaldos no se incorpora al paquete ni al repositorio.

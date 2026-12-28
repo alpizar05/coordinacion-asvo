@@ -1,0 +1,37 @@
+{
+  "version": "asvo-all-history-review-v1",
+  "sourceFingerprint": "e769ad6c8f2a7ddcc703c6da15bd64dbc4046516f584f496a657e7516670bdbc",
+  "summary": {
+    "entityPlaceCorrespondences": 416,
+    "entityPlaceLinks": 434,
+    "principalRegistrations": 531,
+    "reserveRegistrations": 398,
+    "totalRegistrations": 929,
+    "totalReviews": 3030,
+    "inventoryRows": 464,
+    "assignedOriginal": 431,
+    "unspecifiedOriginal": 32,
+    "missingOriginalEvidence": 466,
+    "conflicts": 0,
+    "reserveWithoutOuting": 398
+  },
+  "records": 4375,
+  "sourceFilesUnchanged": true,
+  "artifactDirectory": ".local-postgres/reviews/all-history-review-2026-12-28-04/",
+  "aplicable": false,
+  "databaseAccess": false,
+  "tests": {
+    "unit": 183,
+    "filesCli": 13,
+    "types": true,
+    "lint": true,
+    "format": true,
+    "contracts": true
+  },
+  "limitations": [
+    "Destino actual",
+    "Persistencia de reserva: el escritor existente solo admite principal",
+    "Aprobación y UUID de lugares",
+    "Asignación original de registros sin inventario; no sustituida por salida vinculada"
+  ]
+}

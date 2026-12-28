@@ -1,7 +1,7 @@
 import 'server-only';
 import {isDeepStrictEqual} from 'node:util';
 import {digest,field,audit,type Transaction} from './registration';
-import {validatePlaceAssociation,parsePlaceSnapshot,type PlaceGroup,type PlaceSnapshot} from './place-association';
+import {validatePlaceAssociation,parsePlaceSnapshot,parsePlaceDestinations,type PlaceGroup,type PlaceSnapshot} from './place-association';
 import type {FormResult} from './form-result';
 import type {PlaceSelectionContext} from './place-types';
 import {authorizePlaceSelection} from './place-queries';
@@ -29,7 +29,7 @@ export async function resolveOutingPlace(tx:Transaction,{actor,context,form,curr
  const mode=field(form,'placeMode')||'keep';
  if(inherit){
   if(mode!=='keep')throw new PlaceAssociationError({fieldErrors:{placeMode:'Usá Personalizar este bloque para cambiar su lugar.'}});
-  const token=inherit.place_id&&inherit.place_id!==current.place_id?chainVersion(await eligible(tx,actor,context,inherit.place_id)):null;
+  const currentIds=new Set([current.place_id,...(current.place_snapshot?.destinations?.map(d=>d.placeId)||[])]);const tokens:string[]=[];for(const id of [inherit.place_id,...(inherit.place_snapshot?.destinations?.map(d=>d.placeId)||[])])if(id&&!currentIds.has(id))tokens.push(chainVersion(await eligible(tx,actor,context,id)));const token=tokens.length?tokens.join(':'):null;
   return {group:{...inherit,location},catalogueVersion:token};
  }
  if(mode==='detach'){await authorizeBindingWrite(tx,actor,context);return {group:{place_id:null,place_snapshot:null,location},catalogueVersion:null};}
@@ -37,7 +37,9 @@ export async function resolveOutingPlace(tx:Transaction,{actor,context,form,curr
   const path=await eligible(tx,actor,context,field(form,'placeId'));const version=chainVersion(path);
   if(version!==field(form,'placeVersion'))fail('El lugar o su cadena cambiaron desde la selección. Volvé a buscarlo y revisá la propuesta.');
   const source=path[path.length-1];const snapshot:PlaceSnapshot={format:1,placeId:source.id,version:source.version,name:source.name,path:path.map(({id,name,version})=>({id,name,version})),label:location,labelSource:location===source.name?'catalogue':'custom',fields:{location:{value:location,sourceId:source.id,sourceVersion:source.version}},actor,incorporatedAt:new Date().toISOString()};
-  return {group:{place_id:source.id,place_snapshot:snapshot,location},catalogueVersion:version};
+  const destinations=parsePlaceDestinations(field(form,'placeDestinations'),source.id);if(!destinations)throw new PlaceAssociationError({fieldErrors:{placeId:'Revisá los destinos seleccionados.'}});const additional:PlaceSnapshot[]=[],tokens=[version];
+  for(const d of destinations){const chain=await eligible(tx,actor,context,d.id),token=chainVersion(chain);if(token!==d.version)fail('Un destino o su jerarquía cambió. Volvé a revisar todos los lugares seleccionados.');const node=chain[chain.length-1];additional.push({...snapshot,placeId:node.id,version:node.version,name:node.name,path:chain.map(({id,name,version})=>({id,name,version})),label:node.name,labelSource:'catalogue',fields:{location:{value:node.name,sourceId:node.id,sourceVersion:node.version}}});tokens.push(token);}
+  return {group:{place_id:source.id,place_snapshot:additional.length?{...snapshot,destinations:additional}:snapshot,location},catalogueVersion:tokens.join(':')};
  }
  if(mode==='label'){
   await authorizeBindingWrite(tx,actor,context);
@@ -48,7 +50,7 @@ export async function resolveOutingPlace(tx:Transaction,{actor,context,form,curr
  let token:string|null=null;
  if(creating&&current.place_id){
   if(field(form,'placeSourceVersion')!==placeGroupVersion(current))fail('El lugar de la convocatoria de origen cambió. Recargá y revisá la fuente antes de crear el bloque.');
-  token=chainVersion(await eligible(tx,actor,context,current.place_id));
+  const tokens:string[]=[];for(const id of [current.place_id,...(current.place_snapshot?.destinations?.map(d=>d.placeId)||[])])tokens.push(chainVersion(await eligible(tx,actor,context,id)));token=tokens.join(':');
  }
  return {group:{...current,location},catalogueVersion:token};
 }
