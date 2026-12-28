@@ -2,7 +2,7 @@
 
 ## Publicación autorizada
 
-El usuario autorizó publicar esta integración de consulta sin repetir la importación, alterar datos conciliados ni crear salidas para la reserva. Se publica únicamente la interfaz, sus lectores, navegación, pruebas y evidencia ficticia. Los preparadores y aplicadores experimentales de escritura anteriores quedan fuera de esta publicación. Confirmación del despliegue pendiente.
+El usuario autorizó publicar esta integración de consulta sin repetir la importación, alterar datos conciliados ni crear salidas para la reserva. Se publica únicamente la interfaz, sus lectores, navegación, pruebas y evidencia ficticia. Los preparadores y aplicadores experimentales de escritura anteriores quedan fuera de esta publicación. Despliegue confirmado por Vercel para `21cc51b`: [registro](https://vercel.com/asvo-coordinacion/coordinacion-asvo/4hDUZ9iayuiqS5L568YMqYm8qETd). La verificación de interfaz posterior se registra abajo.
 
 ## Resultado
 
@@ -34,8 +34,14 @@ Repetición mínima: `source scripts/local-env.zsh`; `node --test --import ./tes
 
 ## Alcance y pendientes
 
-Implementado y verificado **solo localmente**. No se accedió a producción, publicaron cambios o ejecutaron importadores en esta etapa. La integración es consulta de los registros conciliados en las secciones habituales; no habilita editar documentos históricos ni los convierte en actividades actuales. No queda una decisión de cupo, modalidad, estado o unidad que deba inventarse para mostrar el lote.
+La implementación y pruebas anteriores corresponden a la etapa local. Tras la autorización posterior se publicó y verificó representativamente la interfaz en producción; no se ejecutaron importadores ni migraciones. La integración es consulta de los registros conciliados en las secciones habituales; no habilita editar documentos históricos ni los convierte en actividades actuales. No queda una decisión de cupo, modalidad, estado o unidad que deba inventarse para mostrar el lote.
 
 La propuesta anterior de borradores privados/cupo provisional/modalidad fija/correspondencia automática de unidad está **retirada**. Se retiró su generación del preparador; los ensayos de escritura previos son antecedentes locales y no forman parte de esta integración.
 
-Quedan publicación y comprobación posterior en producción solo tras autorización, además de los controles independientes ya documentados: matriz visual exhaustiva, lectores hablados, dispositivos físicos, otros motores, zoom/forced-colors, CI remota e infraestructura/retención. La nueva tarjeta de Resumen y los enlaces actualizados de Trayectoria están cubiertos por tipos y las consultas compartidas; no se repitió su recorrido CUA completo. No se presenta este ensayo representativo como comprobación de cada documento o accesibilidad global.
+La publicación y comprobación representativa están completas. Permanecen los controles independientes ya documentados: matriz visual exhaustiva, lectores hablados, dispositivos físicos, otros motores, zoom/forced-colors, CI remota e infraestructura/retención. La nueva tarjeta de Resumen y los enlaces actualizados de Trayectoria están cubiertos por tipos y las consultas compartidas; no se repitió su recorrido CUA completo. No se presenta este ensayo representativo como comprobación de cada documento o accesibilidad global.
+
+## Verificación posterior al despliegue
+
+CUA en Chrome, sesión existente de Coordinación general y dominio `voluntariado.asvocr.org`, sin acciones de escritura. Convocatorias mostró **142 salidas**; su balance mostró **135 convocatorias, 531 inscripciones principales, 139 informes, 2132 revisiones principales, 398 inscripciones reservadas y 898 revisiones reservadas**. Solicitudes con ámbito reserva mostró **398**, y una ficha reservada indicó explícitamente «Sin salida asociada; se conserva como documento de reserva». Informes mostró **139**. No se repitió la importación, alteraron datos conciliados o crearon salidas para la reserva.
+
+Se observaron contadores y estados DOM de las páginas reales; no se guardaron capturas, nombres, identificaciones o fichas reales en el repositorio. [Evidencia agregada](verificacion-publicacion-vistas-habituales.json). Esta sesión no incluye un nuevo cotejo SQL antes/después, ni una nueva matriz móvil, otros roles o revisión documento por documento. La evidencia local de esos otros alcances conserva su alcance original.

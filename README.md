@@ -4,7 +4,7 @@ Plataforma de coordinación e inscripción de voluntariado. La beta está desple
 
 ## Migración histórica de la beta
 
-La [integración local de la historia en las vistas habituales](docs/historia-en-vistas-habituales.md) incorpora las 135 convocatorias, 142 salidas, inscripciones, informes y revisiones principales/reservados a sus secciones de Coordinación, manteniendo los desconocidos. Verificada con pruebas acotadas y CUA ficticia; todavía sin publicar. Sustituye la propuesta anterior de valores operativos provisionales, que fue retirada.
+La [integración de la historia en las vistas habituales](docs/historia-en-vistas-habituales.md) incorpora las 135 convocatorias, 142 salidas, inscripciones, informes y revisiones principales/reservados a sus secciones de Coordinación, manteniendo los desconocidos. Publicada con despliegue Vercel confirmado y verificación representativa de los conteos y la reserva en producción; conserva las pruebas locales acotadas y los controles pendientes documentados. Sustituye la propuesta anterior de valores operativos provisionales, que fue retirada.
 
 La [consulta de Archivo histórico y Trayectoria](docs/consulta-archivo-historico.md) permite leer principal/reserva, documentos, relaciones y destinos múltiples. Mantiene separados los indicadores operativos y conserva los permisos por rol. Incluye pruebas SQL/CUA ficticias, cotejo SQL remoto de solo lectura y verificación representativa de la interfaz publicada: archivo principal/reserva, detalles y Trayectoria con ambos ámbitos. Los [controles pendientes de producción](docs/consulta-archivo-historico.md#controles-pendientes-de-producción) permanecen explícitos. Publicada con despliegue confirmado por Vercel, sin repetir importaciones ni ejecutar migraciones.
 

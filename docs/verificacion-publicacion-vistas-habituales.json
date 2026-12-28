@@ -1,0 +1,33 @@
+{
+  "commit": "21cc51bbd739d17aa24fb82fb1560842369ee7df",
+  "deployment": "success",
+  "deploymentUrl": "https://vercel.com/asvo-coordinacion/coordinacion-asvo/4hDUZ9iayuiqS5L568YMqYm8qETd",
+  "verifiedAt": "2026-12-28T21:22:41.671342+00:00",
+  "method": "CUA Chrome, DOM visible, Coordinación general, producción; solo lectura representativa",
+  "counts": {
+    "convocatorias": 135,
+    "salidas": 142,
+    "inscripciones_principales": 531,
+    "informes": 139,
+    "revisiones_principales": 2132,
+    "inscripciones_reserva": 398,
+    "revisiones_reserva": 898
+  },
+  "reserveList": 398,
+  "reservedDetailWithoutOuting": true,
+  "reportsList": 139,
+  "importsExecuted": false,
+  "migrationsExecuted": false,
+  "conciliatedDataModified": false,
+  "pending": [
+    "matriz exhaustiva",
+    "móvil en producción",
+    "otros roles en producción",
+    "lectores hablados",
+    "dispositivos físicos",
+    "otros motores",
+    "zoom/forced-colors",
+    "CI remota",
+    "infraestructura/retención"
+  ]
+}
