@@ -48,3 +48,7 @@ SQL de solo lectura confirmó 7 salidas, 11 vínculos, estados/cupos previstos y
 El balance archivístico permanece en 3079 documentos principales y 1296 de reserva. Los 11 originales siguen en la reserva documental como fuentes vinculadas, sin doble conteo de participaciones en Trayectoria. La reserva restante, las canceladas y Xinia no se modificaron.
 
 CUA de producción verificó la lista **7 de 7** con Estado → Todos, Cahuita completada con 2/2 inscripciones, el enlace del documento original a la salida y Cahuita en Informes pendientes con responsable 70 por definir. El filtro inicial de abiertas sigue funcionando como antes y no muestra las confirmadas/completadas: para ver las siete se usa `/coordinacion/convocatorias?salidaEstado=`. Junquillal y Tenorio también aparecen en seguimiento de informes por fecha finalizada, sin que el sistema haya cambiado automáticamente su estado confirmada.
+
+### Limitación del responsable del informe
+
+La regla vigente `assign70Transition` solo permite asignar 70 en salidas abiertas o confirmadas. Por tanto Cahuita aparece correctamente completada y pendiente de informe, pero designar ahora su responsable desde las acciones actuales requiere un ajuste específico del flujo de informes de salidas completadas. No se reabrió Cahuita ni se cambió esa regla como parte de la creación. Es un pendiente real, separado de la creación/vinculación ya verificada.
