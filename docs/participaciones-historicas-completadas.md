@@ -31,7 +31,7 @@ Comando: `source scripts/local-env.zsh`; `node --test --import ./tests/unit/regi
 
 ## Cotejo de producción sin escrituras
 
-Los lectores nuevos se probaron en transacciones de solo lectura contra el destino verificado: **327 completadas, 327 personas vinculadas por inscripción, cero participaciones completadas con vínculo operativo duplicado**. Las once confirmadas regularizadas conservan sus vínculos operativos. El archivo mantiene 4375 documentos y 929 inscripciones (531 principales y 398 de reserva).
+Los lectores nuevos se probaron en transacciones de solo lectura contra el destino verificado: **327 inscripciones completadas, las 327 vinculadas a una persona, cero participaciones completadas con vínculo operativo duplicado**. Las once confirmadas regularizadas conservan sus vínculos operativos. El archivo mantiene 4375 documentos y 929 inscripciones (531 principales y 398 de reserva).
 
 El conteo sigue siendo 327 tanto en la primera como en la última página. Un detalle representativo conserva los originales `estado=confirmada` y `estado_original=completada`, y muestra completada en su presentación; su Trayectoria reconoce dos participaciones históricas completadas.
 
@@ -39,4 +39,4 @@ No se ejecutaron migraciones, importaciones, UPDATE/INSERT, generación de enlac
 
 ## Publicación y límites
 
-Pendiente de confirmar el despliegue y la presentación en la interfaz de producción. Este trabajo no completa el módulo general de reportes/estadísticas, ni certifica accesibilidad integral, lectores hablados o dispositivos físicos.
+Vercel confirmó el despliegue de `168a48ea9dd29f88fc07a86966246963f67431bf`. CUA de producción, Chrome con sesión Coordinación general y viewport 1710×951: Resumen y listado muestran 327; detalle y encabezado de gestión muestran completada; Trayectoria representativa muestra contador 2 y dos documentos completados, sin desbordamiento horizontal. Se consultó sin guardar datos. [Recibo agregado](verificacion-participaciones-historicas-completadas.json). No se ejecutó matriz móvil exhaustiva. Este trabajo no completa el módulo general de reportes/estadísticas, ni certifica accesibilidad integral, lectores hablados o dispositivos físicos.

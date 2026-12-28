@@ -1,0 +1,41 @@
+{
+  "at": "2026-12-28T23:25:00.134Z",
+  "method": "Read-only application readers plus production CUA",
+  "completedHistorical": 327,
+  "registrationsWithPerson": 327,
+  "duplicatedWithOperational": 0,
+  "regularizedConfirmedLinks": 11,
+  "archiveDocuments": 4375,
+  "originalRegistrationCounts": {
+    "principal": 531,
+    "reserve": 398
+  },
+  "originalFieldsPreserved": true,
+  "completionAcrossPages": 327,
+  "databaseWrites": false,
+  "migrationsExecuted": false,
+  "importsExecuted": false,
+  "mailSent": false,
+  "deployment": {
+    "commit": "168a48ea9dd29f88fc07a86966246963f67431bf",
+    "state": "success",
+    "url": "https://vercel.com/asvo-coordinacion/coordinacion-asvo/99c1r49GsT51BNqWgMrHsHZk82Dn"
+  },
+  "productionUi": {
+    "viewport": {
+      "width": 1710,
+      "height": 951
+    },
+    "checks": [
+      "Resumen: 327 participaciones históricas completadas",
+      "Listado reserva: 398 documentos, 327 participaciones históricas completadas",
+      "Detalle: completada y encabezado de gestión completada (histórica), versión 0",
+      "Trayectoria representativa: contador 2 y dos documentos completados, sin desbordamiento horizontal"
+    ],
+    "writes": false,
+    "limitations": [
+      "No se ejecutó matriz móvil exhaustiva",
+      "No se probaron lectores hablados ni dispositivos físicos"
+    ]
+  }
+}
