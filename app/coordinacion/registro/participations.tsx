@@ -6,18 +6,19 @@ import { displayDate } from '../../../lib/registration';
 import { statusLabels } from '../registration-statuses';
 import { RegistrationActions } from '../registration-actions';
 
-export function Participations({ rows, canManage, name }: { rows:ParticipationRow[]; canManage:boolean; name:string }) {
+export function Participations({ rows, canManage, name, historicalCompleted }: { rows:ParticipationRow[]; canManage:boolean; name:string; historicalCompleted?:number|null }) {
   const summary = participationSummary(rows);
   return <><NavigationResults revision={randomUUID()}/><section className="card" id="participaciones" aria-labelledby="participation-title">
     <h2 id="participation-title">Trayectoria y participaciones</h2>
     <dl className="volunteer-trajectory-summary">
+      {historicalCompleted!==undefined&&<div><dt>Participaciones históricas completadas</dt><dd>{historicalCompleted??'No disponible'}</dd></div>}
       <div><dt>Salidas con participación confirmada</dt><dd>{summary.attended}</dd></div>
       <div><dt>Salidas con informe finalizado como 70</dt><dd>{summary.lead}</dd></div>
       <div><dt>Informes pendientes como 70</dt><dd>{summary.pending}</dd></div>
       <div><dt>Última salida con participación confirmada</dt><dd>{summary.last ? <>{canManage ? <ContextDetailLink anchor={`participacion-${summary.last.id}`} href={`/coordinacion/salidas/${summary.last.outing_id}`}>{summary.last.title}</ContextDetailLink> : summary.last.title}
         <small>Fechas publicadas: {displayDate(summary.last.outing_start)} al {displayDate(summary.last.outing_end)}</small></> : 'Sin participación acreditada todavía'}</dd></div>
     </dl>
-    <p className="muted">Cada salida se cuenta una sola vez. La asistencia proviene de informes finalizados; una inscripción, un cupo confirmado o un borrador no acreditan participación. Las fechas inscritas no representan días u horas reales trabajadas.</p>
+    <p className="muted">En la actividad operativa, cada salida se cuenta una sola vez. La asistencia proviene de informes finalizados; una inscripción, un cupo confirmado o un borrador no acreditan participación. Las fechas inscritas no representan días u horas reales trabajadas.</p>
     {summary.conflicts > 0 && <p className="note">Hay {summary.conflicts} {summary.conflicts === 1 ? 'salida con asistencia por conciliar' : 'salidas con asistencia por conciliar'}. Los informes finalizados discrepan; estas salidas no se suman a la participación confirmada.</p>}
     {rows.length ? <div className="outings-scroll" role="region" aria-label="Participaciones de la persona voluntaria" tabIndex={0}>
       <table className="outings-table coordination-compact-table volunteer-participations" data-navigation-list="participations" role="table">

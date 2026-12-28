@@ -39,7 +39,7 @@ Repetición: `source scripts/local-env.zsh`; `node tests/registry-import/run-loc
 
 El cotejo de solo lectura contra producción encontró exactamente las once referencias esperadas con persona vinculada. La aplicación productiva quedó confirmada el 28/12/2026. Se creó respaldo privado de 6.511.860 bytes, con SHA-256 y estructura comprobados mediante pg_restore --list (sin prueba de restauración en esta ejecución), y se aplicó únicamente 0016 antes del despliegue. Vercel confirmó `48ad6d7`. Se crearon siete salidas y once inscripciones operativas vinculadas: no se repitió la creación. [Recibo agregado y evidencia](ejecucion-regularizacion-once-confirmadas.json). No se repite la importación.
 
-Cahuita queda pendiente de informe y de designación expresa de responsable; no se asigna uno por interés declarado. La matriz visual completa, lectores hablados y dispositivos físicos no están certificados por esta prueba SQL. Las 327 participaciones originalmente completadas son otra tarea de presentación/estadísticas, aún pendiente.
+Cahuita queda pendiente de informe y de designación expresa de responsable; no se asigna uno por interés declarado. La matriz visual completa, lectores hablados y dispositivos físicos no están certificados por esta prueba SQL. Las 327 participaciones originalmente completadas se atienden en la [etapa independiente de presentación y conteo](participaciones-historicas-completadas.md).
 
 ### Comprobación posterior
 

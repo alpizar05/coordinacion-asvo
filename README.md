@@ -4,6 +4,8 @@ Plataforma de coordinación e inscripción de voluntariado. La beta está desple
 
 ## Migración histórica de la beta
 
+El [reconocimiento de participaciones históricas completadas](docs/participaciones-historicas-completadas.md) muestra y cuenta las 327 inscripciones documentadas como completadas en Resumen, listados y Trayectoria, conservando el lote y excluyendo vínculos operativos para evitar doble conteo.
+
 La [asignación de 70 en salidas completadas](docs/asignacion-70-salidas-completadas.md) permite gestionar el responsable de un informe pendiente sin reabrir la salida, conservando los informes finalizados y los originales conciliados.
 
 La [regularización de once confirmadas](docs/regularizacion-once-confirmadas.md) incorpora siete salidas reales autorizadas, con vínculos duraderos al archivo original y sin duplicar participaciones en Trayectoria. Estado de ejecución y evidencia en ese informe.

@@ -25,3 +25,11 @@ test('los enlaces integrados conservan filtros y nunca admiten destinos externos
  assert.equal(navigationLabel(historicalRecordUrl('salidas',id)),'Volver a la salida histórica');
  const context={detail:historicalRecordUrl('inscripciones',id),time:100,frames:[{destination:'/coordinacion/inscripciones?vista=historia&buscar=identificacion',anchor:'archivo-'+id,offset:0,y:0}]};assert(validListContext(context,101));assert(!navigationContextPersistable(context));
 });
+
+test('la presentación de finalización histórica conserva el objeto original y no cambia el fallback normal',()=>{
+ const raw=Object.freeze({estado:'confirmada',estado_original:'completada'});
+ assert.equal(historicalState(raw,true),'completada');assert.equal(historicalState(raw),'confirmada');
+ assert.deepEqual(raw,{estado:'confirmada',estado_original:'completada'});
+ assert.equal(historicalState({estado:'cancelada por voluntariado'},false),'cancelada por voluntariado');
+ assert.equal(historicalState({},false),'Sin estado documentado');
+});

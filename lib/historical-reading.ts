@@ -28,5 +28,5 @@ export function historicalUrl(criteria:Partial<HistoricalCriteria>={},path='/coo
 }
 export function historicalDate(fields:unknown,...keys:string[]){for(const key of keys){if(!fields||typeof fields!=='object'||Array.isArray(fields))continue;const field=Reflect.get(fields,key);const value=historicalText(field,'value');if(validFormDate(value))return value;}return null;}
 export function historicalTitle(raw:unknown,reference:string,parentTitle=''){return historicalText(raw,'titulo')||parentTitle||historicalText(raw,'lugar')||historicalText(raw,'lugar_visitado')||reference;}
-export function historicalState(raw:unknown){return historicalText(raw,'estado')||historicalText(raw,'estado_original')||historicalText(raw,'estado_revision')||'Sin estado documentado';}
+export function historicalState(raw:unknown,completedHistorical=false){if(completedHistorical)return 'completada';return historicalText(raw,'estado')||historicalText(raw,'estado_original')||historicalText(raw,'estado_revision')||'Sin estado documentado';}
 export function historicalSnapshotPath(value:unknown):string[]{if(!value||typeof value!=='object'||Array.isArray(value))return [];const path=Reflect.get(value,'path');if(!Array.isArray(path))return [];return path.map(p=>historicalText(p,'name')).filter(Boolean);}

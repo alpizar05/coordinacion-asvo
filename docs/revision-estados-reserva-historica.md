@@ -4,7 +4,7 @@
 
 Revisión local de archivos, sin SQL, proveedores, importación, cambios en fuentes o publicación. Esta revisión no compara cambios recientes del destino. La verificación de acceso en producción anterior no equivale a esta revisión documental ni modifica estos estados.
 
-- **327 con estado original `completada`:** deben reconocerse como participaciones históricas completadas. La implementación de su presentación/conteo sigue pendiente; no equivale a 327 salidas distintas ni crea asistencia, días u horas inventados. El estado CSV normalizado `confirmada` oculta actualmente la finalización original cuando el lector prioriza `estado`.
+- **327 con estado original `completada`:** deben reconocerse como participaciones históricas completadas. La implementación posterior de su presentación/conteo se documenta en [Participaciones históricas completadas](participaciones-historicas-completadas.md); no equivale a 327 salidas distintas ni crea asistencia, días u horas inventados. El estado CSV normalizado `confirmada` oculta actualmente la finalización original cuando el lector prioriza `estado`.
 - **56 canceladas:** conservar 44 canceladas por voluntariado y 12 por Coordinación, según la instrucción del usuario.
 - **11 confirmadas:** requieren una salida real asociada. Conservar el estado; no convertirlas en completadas ni agruparlas automáticamente.
 - **4 sin estado:** revisión individual documentada abajo; participación ya confirmada por Coordinación en el lote, estado operativo original deliberadamente vacío.
