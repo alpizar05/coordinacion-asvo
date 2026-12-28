@@ -1,5 +1,7 @@
 # Plan final de producción: Lugares, historia principal y reserva
 
+**Actualización posterior (28/12/2026): ejecución autorizada completada.** Ver [resultado real, respaldo/restauración y cotejo](ejecucion-produccion-historia.md). El resto de este documento conserva la previsualización y el procedimiento previos; sus pendientes operativos quedaron resueltos en esa ejecución, salvo los límites explícitos del informe de cierre.
+
 ## Resultado de la previsualización real
 
 Instantánea final: **2026-12-28T06:15:18.176Z**, PostgreSQL 18.7. Consulta con TLS `verify-full`, `default_transaction_read_only=on` y transacción **REPEATABLE READ READ ONLY** comprobados. La conexión fue cerrada. **No se aplicaron migraciones ni se escribieron datos en producción.**

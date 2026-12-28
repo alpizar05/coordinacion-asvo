@@ -1,0 +1,73 @@
+{
+  "executionDate": "2026-12-28",
+  "verifiedAt": "2026-12-28T19:29:36.072Z",
+  "publicationCommit": "cb56bfacc3e9dc63e6e197b360359e689958f736",
+  "productionWritesAuthorized": true,
+  "migrationsApplied": [
+    "0010",
+    "0011",
+    "0012",
+    "0013",
+    "0014"
+  ],
+  "places": 93,
+  "principal": {
+    "convocatorias": 135,
+    "salidas": 142,
+    "inscripciones": 531,
+    "informes": 139,
+    "revisiones": 2132
+  },
+  "reserva": {
+    "revisiones": 898,
+    "inscripciones": 398
+  },
+  "totalDocuments": 4375,
+  "correspondences": 1345,
+  "placeLinks": 1352,
+  "unknownAssignments": 32,
+  "peopleMatches": {
+    "principal": 531,
+    "reserve": 398,
+    "reserve_with_outing": 0,
+    "correct_leads": 139
+  },
+  "ledger": {
+    "principal_batches": 1,
+    "reserve_batches": 1,
+    "completed_runs": 1,
+    "phase_events": 3,
+    "catalogue_events": 95,
+    "completed_catalogues": 1
+  },
+  "unchangedPublicTables": 35,
+  "oldAuditPreserved": true,
+  "previousMigrationsPreserved": true,
+  "rawDocumentsCompared": 4375,
+  "operationalCounts": {
+    "requests": 0,
+    "outings": 0,
+    "registrations": 0,
+    "outing_reports": 0,
+    "registration_mail_outbox": 0,
+    "outing_photos": 0,
+    "attendance_resolutions": 0
+  },
+  "backup": {
+    "format": "PostgreSQL custom",
+    "private": true,
+    "client": "pg_dump 19.0 with TLS verify-full",
+    "restoreTest": {
+      "postgres": "18.7",
+      "tables": 39,
+      "constraints": 395,
+      "rowFingerprintMismatches": [],
+      "allRowsAndConstraintsMatch": true,
+      "temporaryClusterRemoved": true
+    }
+  },
+  "notChecked": [
+    "Lectura visual del archivo histórico: funcionalidad independiente aún no implementada",
+    "Infraestructura externa y lectores hablados no probados por esta ejecución"
+  ]
+}
