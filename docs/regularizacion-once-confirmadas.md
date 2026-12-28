@@ -52,3 +52,5 @@ CUA de producción verificó la lista **7 de 7** con Estado → Todos, Cahuita c
 ### Limitación del responsable del informe
 
 La regla vigente `assign70Transition` solo permite asignar 70 en salidas abiertas o confirmadas. Por tanto Cahuita aparece correctamente completada y pendiente de informe, pero designar ahora su responsable desde las acciones actuales requiere un ajuste específico del flujo de informes de salidas completadas. No se reabrió Cahuita ni se cambió esa regla como parte de la creación. Es un pendiente real, separado de la creación/vinculación ya verificada.
+
+**Actualización posterior:** el [ajuste de asignación del 70 en salidas completadas](asignacion-70-salidas-completadas.md) resolvió el bloqueo técnico anterior y fue publicado/verificado. Cahuita no fue reabierta ni se seleccionó una persona real. La designación efectiva y presentación del informe permanecen pendientes de Coordinación.
