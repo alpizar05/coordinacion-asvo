@@ -33,7 +33,7 @@ const actionsByStatus: Record<string, Action[]> = {
   'cancelada por voluntariado': ['confirmar'],
 };
 
-export function RegistrationActions({ entry, outing, personName, error, fromList = false, filter = '', fromSummary = false, canManage = true, reportFollowup }: {
+export function RegistrationActions({ entry, outing, personName, error, fromList = false, filter = '', fromSummary = false, canManage = true, canManageReportLead = false, reportFollowup }: {
   entry: { version: string; id: string; status: string; identification: string; starts: string; ends: string; assigned70?: boolean };
   outing: { flexible: boolean; first_day: string; last_day: string };
   reportFollowup?: { outingId: string; title: string; starts: string; ends: string; email: string | null; activeLink: boolean; pending: boolean; finalized: boolean; demo: boolean };
@@ -43,6 +43,7 @@ export function RegistrationActions({ entry, outing, personName, error, fromList
   fromSummary?: boolean;
   filter?: string;
   canManage?: boolean;
+  canManageReportLead?: boolean;
 }) {
   const router=useRouter();
   const [pending,setPending]=useState(false),[success,setSuccess]=useState({id:0,message:''});
@@ -51,7 +52,9 @@ export function RegistrationActions({ entry, outing, personName, error, fromList
   const managed = useSearchParams().get('gestionada') === entry.id;
   const [selected, setSelected] = useState<Action | 'ver' | null>(null);
   const baseActions = canManage ? actionsByStatus[entry.status] : undefined;
-  const available = baseActions && entry.status === 'confirmada' && !fromList
+  const available = canManageReportLead && entry.status === 'confirmada' && !fromList
+    ? [entry.assigned70 ? 'quitar70' as const : 'asignar70' as const]
+    : baseActions && entry.status === 'confirmada' && !fromList
     ? [entry.assigned70 ? 'quitar70' as const : 'asignar70' as const, ...baseActions] : baseActions;
   const viewing = selected === 'ver';
   // Keep the chosen action mounted even if a background refresh changes the available actions.

@@ -52,6 +52,15 @@ test('70 assignments require a confirmed entry and an open/confirmed outing',()=
   assert.ok(assign70Transition('confirmada','abierta',assigned).audit);assert.ok(assign70Transition('confirmada','confirmada',assigned).message);
  }
 });
+test('completed outings allow only explicitly verified pending report assignments',()=>{
+ for(const assigned of [true,false]){
+  for(const report of [null,'borrador'])assert.ok(assign70Transition('confirmada','completada',assigned,report).audit);
+  assert.match(assign70Transition('confirmada','completada',assigned,'finalizado').error,/finalizado/);
+  assert.ok(assign70Transition('confirmada','completada',assigned).error,'a caller that did not verify reports cannot enable this transition');
+  for(const state of ['borrador','cancelada','histórico'])assert.ok(assign70Transition('confirmada',state,assigned,null).error);
+  for(const state of ['revisión','espera','cancelada por voluntariado'])assert.ok(assign70Transition(state,'completada',assigned,null).error);
+ }
+});
 test('outings keep publishing, completion, cancellation and deletion preconditions separate',()=>{
  assert.equal(newOutingTransition(true).status,'abierta');assert.equal(newOutingTransition(false).status,'borrador');
  assert.equal(outingTransition('borrador','publicar').error,'no-cover');assert.equal(outingTransition('borrador','publicar',{hasCover:true}).status,'abierta');assert.equal(outingTransition('abierta','publicar').noop,true);

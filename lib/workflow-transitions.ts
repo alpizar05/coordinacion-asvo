@@ -35,10 +35,12 @@ export function staffRegistrationTransition(status:string,outingStatus:string,ac
  return {status:next,reopening,audit:action==='confirmar'?(reopening?'Reactivó y confirmó inscripción cancelada':'Confirmó cupo'):action==='espera'?'Movió a lista de espera':next,
  message:action==='confirmar'?'Coordinación confirmó tu participación. Tu cupo está confirmado.':`${action==='espera'?'Coordinación movió tu inscripción a lista de espera.':action==='rechazar'?'Coordinación rechazó tu inscripción.':'Coordinación canceló tu inscripción.'} Motivo: ${reason}`};
 }
-export function assign70Transition(status:string,outingStatus:string,assigned:boolean){
+export function assign70Transition(status:string,outingStatus:string,assigned:boolean,reportState?:'borrador'|'finalizado'|null){
  if(status!=='confirmada')return {error:'Solo se puede asignar como 70 a una persona con inscripción confirmada.'} as const;
- if(!outingIsOpen(outingStatus))return {error:'La salida debe estar abierta o confirmada.'} as const;
- return {audit:assigned?'Asignó como 70':'Retiró asignación de 70',message:assigned?'Coordinación te asignó como 70 para esta salida.':'Coordinación retiró tu asignación como 70 para esta salida. Tu inscripción continúa confirmada.'};
+ // Completed outings require an explicit, transactionally checked report state.
+ if(outingStatus==='completada'&&reportState==='finalizado')return {error:'El informe de esta persona ya está finalizado. No se puede cambiar su asignación de 70.'} as const;
+ if(!outingIsOpen(outingStatus)&&!(outingStatus==='completada'&&(reportState===null||reportState==='borrador')))return {error:'La salida debe estar abierta, confirmada o completada con informe pendiente.'} as const;
+ return {audit:assigned?'Asignó como 70':'Retiró asignación de 70',message:assigned?(outingStatus==='completada'?'Coordinación te asignó como 70 para presentar el informe pendiente de esta salida.':'Coordinación te asignó como 70 para esta salida.'):'Coordinación retiró tu asignación como 70 para esta salida. Tu inscripción continúa confirmada.'};
 }
 export function editRegistrationTransition(status:string,datesChanged:boolean,source:'staff'|'private'){
  const next=status==='confirmada'&&datesChanged?'revisión':status;

@@ -37,10 +37,17 @@ export async function dispatchRegistrationUpdates() {
 }
 
 export async function assignRegistration70(tx: Transaction, id: string, actor: string, assigned: boolean):Promise<FormResult> {
-  const [entry] = await tx`select r.status,o.status as outing_status from registrations r
-    join outings o on o.id=r.outing_id where r.id=${id}`;
-  const decision=assign70Transition(entry?.status??'',entry?.outing_status??'',assigned);
+  const [ref]=await tx`select outing_id from registrations where id=${id}`;
+  if(!ref)return {error:'La inscripción ya no está disponible.'};
+  await tx`select id from outings where id=${ref.outing_id} for update`;
+  const [entry] = await tx`select r.status,r.details,o.status as outing_status from registrations r
+    join outings o on o.id=r.outing_id where r.id=${id} and r.outing_id=${ref.outing_id} for update of r`;
+  if(!entry)return {error:'La inscripción cambió de salida. Volvé a abrirla antes de continuar.'};
+  const [report]=entry.outing_status==='completada'?await tx`select status from outing_reports where outing_id=${ref.outing_id} and lead_registration_id=${id} for update`:[];
+  const reportState=entry.outing_status!=='completada'?undefined:!report?null:report.status==='borrador'?'borrador':report.status==='finalizado'?'finalizado':undefined;
+  const decision=assign70Transition(entry.status,entry.outing_status,assigned,reportState);
   if('error' in decision)return {error:decision.error};
+  if((entry.details?.assigned70===true)===assigned)return {saved:true};
   await tx`update registrations set details=jsonb_set(coalesce(details,'{}'::jsonb),'{assigned70}',${tx.json(assigned)}::jsonb) where id=${id}`;
   if (!assigned) await tx`update outing_brief_links set revoked_at=now() where lead_registration_id=${id} and revoked_at is null`;
   await audit(tx,actor,decision.audit,id);

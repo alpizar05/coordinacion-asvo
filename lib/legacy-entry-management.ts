@@ -42,7 +42,7 @@ export async function manageLegacyEntry(tx:import("./registration").Transaction,
       // The historical reopen path can reserve a FIFO seat even when the requested reopen fails.
       return registrationCanReopen(entry.status,action)&&!Object.keys(errors).length?{...result,flushUpdates:true}:result;
     };
-    if (!['abierta','confirmada'].includes(outing.status)) return fail('La salida debe estar abierta o confirmada.');
+    if (!['abierta','confirmada'].includes(outing.status)&&!(outing.status==='completada'&&['asignar70','quitar70'].includes(action))) return fail('La salida está cerrada. Solo se puede gestionar el 70 de un informe pendiente.');
     if (action === 'asignar70' || action === 'quitar70') {
       const result = await assignRegistration70(tx,id,user.subject,action === 'asignar70');
       if (result.saved !== true) return decisionFailure(result.error || 'No se pudo confirmar la gestión de la inscripción.');

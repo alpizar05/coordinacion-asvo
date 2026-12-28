@@ -4,6 +4,8 @@ Plataforma de coordinación e inscripción de voluntariado. La beta está desple
 
 ## Migración histórica de la beta
 
+La [asignación de 70 en salidas completadas](docs/asignacion-70-salidas-completadas.md) permite gestionar el responsable de un informe pendiente sin reabrir la salida, conservando los informes finalizados y los originales conciliados.
+
 La [regularización de once confirmadas](docs/regularizacion-once-confirmadas.md) incorpora siete salidas reales autorizadas, con vínculos duraderos al archivo original y sin duplicar participaciones en Trayectoria. Estado de ejecución y evidencia en ese informe.
 
 La [gestión y edición de registros históricos](docs/gestion-historica-local.md) cuenta con implementación y pruebas locales: formularios, decisiones de inscripción/cupo/70 y auditoría conservan los originales y desconocidos. Incluye reserva editable sin salida. La migración **0015** fue aplicada con respaldo previo y huellas originales intactas; el despliegue está confirmado por Vercel y se verificó la apertura de edición en producción sin guardar datos reales.

@@ -11,8 +11,8 @@ export async function manageStaffEntry(tx:Transaction,id:string,form:FormData,co
   if(!outing||!context.canOperate(outing.unit))return {error:'No tenés permiso para gestionar esta inscripción.'};
   const [entry]=await tx`select r.*,md5(to_jsonb(r)::text) as version,starts::text as first_day,ends::text as last_day from registrations r where id=${id} for update`;
   if(!entry||entry.outing_id!==outing.id||field(form,'version')!==entry.version||field(form,'schedule')!==`${outing.first_day}/${outing.last_day}/${outing.flexible}`)return {error:'La inscripción o la salida cambió. Cerrá el panel y volvé a abrirlo para revisar los datos actuales.'};
-  if(!outingIsOpen(outing.status))return {error:'La salida debe estar abierta o confirmada.'};
   const action=field(form,'action');
+  if(!outingIsOpen(outing.status)&&!(outing.status==='completada'&&['asignar70','quitar70'].includes(action)))return {error:'La salida está cerrada. Solo se puede gestionar el 70 de un informe pendiente.'};
   if(!['asignar70','quitar70','validar','confirmar','espera','rechazar','cancelar'].includes(action))return {error:'Elegí una acción válida.'};
   if(action==='validar'&&entry.status!=='validación')return {error:'La inscripción ya no está pendiente de recuperación.'};
   const approval=outing.flexible&&(entry.first_day<outing.first_day||entry.last_day>outing.last_day)?`${entry.first_day}/${entry.last_day}`:undefined;

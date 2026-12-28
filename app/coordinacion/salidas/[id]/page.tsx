@@ -138,6 +138,7 @@ export default async function Page({params,searchParams}: {params:Promise<{id:st
             <td className="table-date registration-received">{entry.received_at ? receivedFormat.format(entry.received_at) : 'Sin fecha original'}</td>
             <td className="registration-actions">
               <RegistrationActions canManage={editable} personName={entry.volunteer}
+                canManageReportLead={outing.status==='completada'&&!entry.report_finalized}
                 reportFollowup={outing.has_ended && ['abierta','confirmada','completada'].includes(outing.status) && entry.assigned70 ? {
                   outingId: id,title: outing.title,starts: displayDate(outing.first_day),ends: displayDate(outing.last_day),
                   email: entry.volunteer_email,activeLink: !!entry.report_link,pending: !!entry.reminder_pending,finalized: !!entry.report_finalized,demo,
