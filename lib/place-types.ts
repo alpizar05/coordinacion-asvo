@@ -15,4 +15,4 @@ export type PlaceDetail=PlaceNode&{values:PlaceOwnFields;path:PlaceNode[];eligib
 export type PlaceImpact={id:string;version:string;parentId:string|null;chainVersion:string;descendants:number;affectedEligible:number;parentEligible:boolean;eligible:boolean};
 export type PlaceMutationResult=FormResult<PlaceField,{id:string;version:string;outcome:'created'|'updated'|'moved'|'status-changed'|'unchanged'|'replayed'}>;
 export type PlaceQueryResult<T>={data:T;error?:never}|{data?:never;error:string};
-export type PlaceSelectionContext={kind:'create';unit:string}|{kind:'outing'|'request';id:string};
+export type PlaceSelectionContext={kind:'create';unit:string}|{kind:'outing'|'request'|'historical';id:string};

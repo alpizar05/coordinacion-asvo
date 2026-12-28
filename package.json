@@ -45,6 +45,7 @@
     "ci:typecheck": "node scripts/ci/typecheck.mjs",
     "historical:review": "node scripts/review-historical-csv.mjs",
     "test:historical:review": "node --test tests/historical-review/*.test.mjs",
+    "test:historical:management": "node tests/registry-import/run-local.mjs historical-management historical-reading",
     "test:places:visual": "node tests/places-visual/fixture.mjs",
     "test:places:state": "node tests/places-visual/state.mjs",
     "test:places:outings:visual": "node tests/places-outings-visual/fixture.mjs",

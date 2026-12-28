@@ -1,0 +1,18 @@
+{
+  "method": "SELECT READ ONLY tras dos guardados CUA en PG18.7 ficticio verificado",
+  "counts": {
+    "principal": 99,
+    "reserve": 4,
+    "managed": 2,
+    "events": 2,
+    "requests": 0,
+    "outings": 0,
+    "registrations": 0,
+    "reports": 0,
+    "outbox": 0,
+    "attendance": 0
+  },
+  "sourceTitlePreserved": true,
+  "unknownCapacityStatusModalityVisibilityPreserved": true,
+  "reserveWithoutOuting": true
+}

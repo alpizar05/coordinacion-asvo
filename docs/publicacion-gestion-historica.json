@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-28T22:11:07.945Z",
+  "migration": "0015_historical_management",
+  "checksum": "a10deb211bc4d226059747f2c36156b4031bfdd2ba2bde45cd98253e9e14030e",
+  "executed": ["0015_historical_management"],
+  "backupCreated": true,
+  "backupSha256": "d29077ee5b07de37d9fad16820ef942ddb22d9883665e6759c5f029cc0019b5b",
+  "backupStructureReadable": true,
+  "backupRestoreExecuted": false,
+  "originalTablesVerified": 67,
+  "originalFingerprintsUnchanged": true,
+  "importsExecuted": false,
+  "sourceDataModified": false,
+  "counts": {
+    "principal": 3079,
+    "reserve": 1296,
+    "management": 0,
+    "events": 0,
+    "outings": 0,
+    "registrations": 0,
+    "reports": 0,
+    "outbox": 0
+  },
+  "permissions": {
+    "schema_usage": true,
+    "management": true,
+    "events": true
+  },
+  "backupClient": "PostgreSQL 19.0 con SSL; servidor 18.7",
+  "deployment": "pendiente"
+}

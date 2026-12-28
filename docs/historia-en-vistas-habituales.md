@@ -1,5 +1,7 @@
 # Historia conciliada en las vistas habituales
 
+**Etapa posterior local:** [Gestión y edición histórica](gestion-historica-local.md) habilita cambios versionados sin alterar originales. Todavía no publicada y requiere 0015. Las descripciones de solo consulta y evidencia de producción de este documento corresponden al despliegue anterior.
+
 ## Publicación autorizada
 
 El usuario autorizó publicar esta integración de consulta sin repetir la importación, alterar datos conciliados ni crear salidas para la reserva. Se publica únicamente la interfaz, sus lectores, navegación, pruebas y evidencia ficticia. Los preparadores y aplicadores experimentales de escritura anteriores quedan fuera de esta publicación. Despliegue confirmado por Vercel para `21cc51b`: [registro](https://vercel.com/asvo-coordinacion/coordinacion-asvo/4hDUZ9iayuiqS5L568YMqYm8qETd). La verificación de interfaz posterior se registra abajo.

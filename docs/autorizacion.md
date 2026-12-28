@@ -85,3 +85,5 @@ Las pruebas directas se ejecutan en Node 25; el loader usa `stripTypeScriptTypes
 ## Consulta histórica local (28/12/2026)
 
 `history.read` conserva el archivo completo para Coordinación general; `history.trajectory` permite el resumen de inscripciones de una persona a General/Administración, como el registro actual. Unidad sola y anónimo se rechazan; ninguna equivalencia por literal histórico concede acceso. Los servicios revalidan concesiones en DB dentro de transacciones de solo lectura y no devuelven raw en el resumen. [Matriz, pruebas y límites](consulta-archivo-historico.md). Sin cambios de permisos reales ni publicación.
+
+Gestión posterior **solo local**: `history.manage` permite a General editar/decidir sobre la gestión histórica, con concesiones consultadas y bloqueadas dentro de la transacción. Administración/unidad/anónimo no pueden escribir. El selector de lugares acepta contexto histórico solo para General y un registro de convocatoria/salida existente; no utiliza correspondencias implícitas de unidad. [Alcance y comprobaciones](gestion-historica-local.md). No cambia las concesiones reales ni habilita escritura sobre los originales.

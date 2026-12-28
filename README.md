@@ -4,6 +4,8 @@ Plataforma de coordinación e inscripción de voluntariado. La beta está desple
 
 ## Migración histórica de la beta
 
+La [gestión y edición de registros históricos](docs/gestion-historica-local.md) cuenta con implementación y pruebas locales: formularios, decisiones de inscripción/cupo/70 y auditoría conservan los originales y desconocidos. Incluye reserva editable sin salida. La migración **0015** fue aplicada con respaldo previo y huellas originales intactas; el despliegue del código está en curso.
+
 La [integración de la historia en las vistas habituales](docs/historia-en-vistas-habituales.md) incorpora las 135 convocatorias, 142 salidas, inscripciones, informes y revisiones principales/reservados a sus secciones de Coordinación, manteniendo los desconocidos. Publicada con despliegue Vercel confirmado y verificación representativa de los conteos y la reserva en producción; conserva las pruebas locales acotadas y los controles pendientes documentados. Sustituye la propuesta anterior de valores operativos provisionales, que fue retirada.
 
 La [consulta de Archivo histórico y Trayectoria](docs/consulta-archivo-historico.md) permite leer principal/reserva, documentos, relaciones y destinos múltiples. Mantiene separados los indicadores operativos y conserva los permisos por rol. Incluye pruebas SQL/CUA ficticias, cotejo SQL remoto de solo lectura y verificación representativa de la interfaz publicada: archivo principal/reserva, detalles y Trayectoria con ambos ámbitos. Los [controles pendientes de producción](docs/consulta-archivo-historico.md#controles-pendientes-de-producción) permanecen explícitos. Publicada con despliegue confirmado por Vercel, sin repetir importaciones ni ejecutar migraciones.
@@ -162,14 +164,14 @@ Después ejecutá `npm run db:setup`, cargá los ejemplos necesarios y levantá 
 
 ### Problemas habituales
 
-| Mensaje o situación | Cómo continuar |
-| --- | --- |
-| `ECONNREFUSED 127.0.0.1:55431` | Ejecutá `npm run db:start`. Si falla, revisá `.local-postgres/postgres.log` y el puerto de `DATABASE_URL`. |
-| `command not found: docker` | Usá la instalación persistente para Mac indicada arriba, o instalá e iniciá Docker Desktop si elegís esa alternativa. |
-| Puerto 3031 ocupado | Elegí otro con `npm run dev -- --port PUERTO` y actualizá `APP_URL` para que coincida. |
-| Catálogo sin convocatorias | Revisá que las salidas estén abiertas, sean públicas y tengan inscripción vigente. |
-| Faltan tablas o columnas | Revisá `npm run db:plan`. Una base vacía usa `db:setup`; un esquema existente parcial necesita revisión antes de adoptar, sin forzar la baseline. |
-| Desapareció la base de `/private/tmp` | Restaurá un respaldo o reconstruí los ejemplos con los scripts. Los cambios manuales requieren un respaldo para recuperarse. |
+| Mensaje o situación                   | Cómo continuar                                                                                                                                    |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ECONNREFUSED 127.0.0.1:55431`        | Ejecutá `npm run db:start`. Si falla, revisá `.local-postgres/postgres.log` y el puerto de `DATABASE_URL`.                                        |
+| `command not found: docker`           | Usá la instalación persistente para Mac indicada arriba, o instalá e iniciá Docker Desktop si elegís esa alternativa.                             |
+| Puerto 3031 ocupado                   | Elegí otro con `npm run dev -- --port PUERTO` y actualizá `APP_URL` para que coincida.                                                            |
+| Catálogo sin convocatorias            | Revisá que las salidas estén abiertas, sean públicas y tengan inscripción vigente.                                                                |
+| Faltan tablas o columnas              | Revisá `npm run db:plan`. Una base vacía usa `db:setup`; un esquema existente parcial necesita revisión antes de adoptar, sin forzar la baseline. |
+| Desapareció la base de `/private/tmp` | Restaurá un respaldo o reconstruí los ejemplos con los scripts. Los cambios manuales requieren un respaldo para recuperarse.                      |
 
 ### Verificación y acceso institucional
 
@@ -322,7 +324,6 @@ El patrón de secciones se replica en la edición de datos comunes de una convoc
 
 Estos cambios no requieren migración de base de datos. Se verificaron navegación desktop/celular, conservación de campos tras errores y cambio de sección, un borrador del 70, y previsualización/aplicación de un CSV ficticio en la base demo local.
 
-
 ## Confirmaciones de Coordinación
 
 El layout monta `ConfirmationProvider`, que mantiene una sola franja superior durante cinco segundos. Los componentes existentes publican mensajes mediante `StatusRibbon`; fuera de Coordinación conserva su funcionamiento independiente. Una confirmación nueva reemplaza la anterior y reinicia el temporizador. El proveedor permanece montado al cerrar modales o navegar dentro del portal.
@@ -332,7 +333,6 @@ El layout monta `ConfirmationProvider`, que mantiene una sola franja superior du
 Se revisaron creación individual y por periodos, clonación, edición individual/común, fotos, agrupaciones, completar/cancelar/eliminar, portada, gestión/edición/alta de inscripciones, ficha, unidades, pólizas, incidentes, permisos, importaciones, recordatorios y enlaces privados. La creación de una serie manual vuelve a su vista de Coordinación para mostrar la confirmación. Los mensajes de correo distinguen registro para envío de entrega efectiva. Los fallos de guardado o copia permanecen como errores; no se convierten en confirmaciones temporales. No se notifican como guardado los cambios locales de fotos que todavía requieren guardar la convocatoria.
 
 Verificación local: guardado de ficha ficticia sin cambiar sus datos, modal cerrado tras éxito, una sola región de confirmación, ocultamiento automático y repetición del mismo mensaje. Un año inválido conserva el modal y su valor, sin confirmación de éxito. Revisado en desktop y celular; TypeScript y compilación de producción correctos. No se enviaron correos reales ni se modificó la base beta durante estas pruebas.
-
 
 ## Base compartida de errores por campo
 
@@ -386,7 +386,6 @@ La [revisión de consumidores compartidos](docs/consumidores-compartidos-resulta
 
 La [auditoría de utilidades y acciones de formularios](docs/auditoria-utilidades-formularios.md) evalúa abstracciones, usos indirectos y simplificaciones futuras. Recomienda conservar `updateFieldError`; las propuestas no modifican la implementación ni implican publicación.
 
-
 Auditoría E7: 104 unitarias, 23 grupos SQL protegidos, tipos/contratos, instalación reproducible, builds Turbopack/Webpack y CUA acotada desktop/móvil. El [informe final](docs/auditoria-final-contratos-heredados.md) separa evidencia, compatibilidad y pendientes antes de publicar.
 
 Se implementó localmente la [frontera de Agregar/Editar inscripción](docs/contratos-agregar-editar-inscripcion.md): alta con estado requerido, resultados validados y errores conjuntos, con pruebas SQL y CUA acotadas. Las restantes propuestas se siguen por etapa en TODO; la reducción de superficie interna se documenta debajo.
@@ -428,7 +427,6 @@ Al completar los nueve dígitos, el formulario consulta el registro y muestra el
 ### Importación ampliada del padrón
 
 El importador administrativo admite ambos apellidos, teléfono principal y adicionales internacionales, nacimiento ISO y pólizas declaradas pendientes. Previsualiza valores actuales/propuestos/fuente, permite elegir filas y campos y evita borrar vacíos sin selección explícita. Los CSV de revisión y exclusiones protegen las reservas y datos dudosos. [Guía, plantillas ficticias, migración 0005 y pruebas](docs/importacion-ampliada-voluntariado.md). Migración 0005 aplicada en Neon por autorización posterior, con respaldo privado, contenido anterior conservado y cero lotes importados. No se cargó el paquete real.
-
 
 La [publicación autorizada de Lugares](docs/modulo-lugares/publicacion.md) aplica exclusivamente el esquema 0006–0009, con respaldo privado y conservación comprobada de las tablas previas. El catálogo comienza vacío; la ejecución archivística posterior consta en el [cierre de producción](docs/ejecucion-produccion-historia.md).
 

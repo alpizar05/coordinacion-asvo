@@ -1,0 +1,50 @@
+{
+  "scope": "Solo local, fixtures ficticios, sin proveedores ni publicación",
+  "runtimes": {
+    "node": "26.13.1",
+    "postgres": "18.7",
+    "next": "16.4.5 webpack"
+  },
+  "checks": {
+    "unit": 11,
+    "sqlManagement": 35,
+    "sqlReading": 43,
+    "ciLocal": 9,
+    "serverOnlyBoundaries": 18,
+    "typecheck": true,
+    "lint": true,
+    "format": true
+  },
+  "cua": {
+    "desktop": [
+      1440,
+      900
+    ],
+    "mobile": [
+      390,
+      844
+    ],
+    "realFixtureSaves": 2,
+    "originalPreserved": true,
+    "unknownsPreserved": true,
+    "reserveWithoutOuting": true
+  },
+  "fixtureRemoved": true,
+  "sourceSha256": {
+    "migrations/0015_historical_management.sql": "a10deb211bc4d226059747f2c36156b4031bfdd2ba2bde45cd98253e9e14030e",
+    "lib/historical-management.ts": "0f471f629d26d28c7913aaf11f10a81c8e220368b9da4444fb2b253b88f766ae",
+    "lib/historical-management-fields.ts": "592a5128b437cc22ceb1cff55a55eb95bbbe561c9700444e6c07fc90d47347b4",
+    "lib/historical-queries.ts": "d3f81f4681e5e06d2ea4fe012f4465a4f3e09b644203c08d7633ce6156e84873",
+    "lib/form-dates.mjs": "11d53885da89086588e405983752b7cab90bc6da4a658764c6fc79a8efffdcd4",
+    "lib/historical-review/plan.mjs": "a1f9afe0f140e8c1ff1105bb4cfee654c6c4f6d829909186939da72680d7350b",
+    "lib/place-types.ts": "ec9af3ac4a5e6f83f68a72ec9fddfc79a3ec0ac10f9d8022bee028ebb4206161",
+    "lib/place-queries.ts": "8076c0aaa08567cc9d9b15250da64279e4e7c8ef012e9be75b8715952409626e",
+    "lib/authorization.ts": "94001e8289a8c1a3aec5b9e4e240176dae7294a53799ed3a2b9e65638c9cd896",
+    "app/actions/historical-management.ts": "aeac6a22715657d4b76a4c8bb88e14db43a18b6a66c2dfc0b90a0433c07cdd1c",
+    "app/coordinacion/historical-management.tsx": "2609647e91c09e6244a5ac0f9072d5716eb0ff2768b1a22df4de9beb4a9c709f",
+    "app/coordinacion/historical-record-view.tsx": "3d5d04efc68219adaec2f2b1730aadd308c18834fd5bf5906fc233206ba38726",
+    "app/coordinacion/history-integration.tsx": "00540bad5ff359e182bd6af6d51d0fd904510ecae84a762eb49ad791572de365",
+    "app/coordinacion/archivo/table.tsx": "92be2d3fcda9e4dd8217a969b3e936af62f01d2642d96fb1ef5ea8341c0d96ff",
+    "app/coordinacion/archivo/history.css": "fef0e9be238eb34758138f9289bb4200cf861473a9b7d7df0e8642e26e8226a1"
+  }
+}

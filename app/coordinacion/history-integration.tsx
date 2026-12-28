@@ -31,7 +31,7 @@ export async function HistoricalBalance({user}:{user:StaffPrincipal}){
  return <section className="card" aria-labelledby="history-balance"><h2 id="history-balance">Historia conciliada</h2><ul className="history-balance">{links.map(([label,total,href])=><li key={label}><Link href={href}>{label}: <strong>{total}</strong></Link></li>)}</ul><p className="muted">Los documentos históricos se conservan sin inventar datos. No se suman a pendientes actuales ni acreditan asistencia; la reserva no crea salidas.</p></section>;
 }
 export async function HistoricalResults({user,criteria,path,integrated=true,fixedEntity}:{user:StaffPrincipal;criteria:HistoricalCriteria;path:string;integrated?:boolean;fixedEntity?:HistoricalEntity}){
- const result=await listHistorical(sql,user,criteria);
+ const result=await listHistorical(sql,user,criteria,integrated?'management':'original');
  return <><HistoricalFilters criteria={criteria} path={path} fixedEntity={fixedEntity}/>
  <nav className="registration-active-filters" aria-label="Filtros activos históricos">{(['buscar','ambito','desde','hasta'] as const).filter(k=>criteria[k]).map(k=><Link key={k} scroll={false} className="active-filter-chip" aria-label={`Quitar filtro: ${k}`} href={historicalUrl({...criteria,[k]:'',pagina:1},path)}><span className="active-filter-chip-content">{k}: {criteria[k]} <span aria-hidden="true">×</span></span></Link>)}</nav>
  {(criteria.desde||criteria.hasta)&&<p className="muted">Los documentos sin fechas documentadas no coinciden con el periodo seleccionado.</p>}
@@ -42,7 +42,7 @@ export async function HistoricalResults({user,criteria,path,integrated=true,fixe
 export function HistoricalWorkspacePage({user,workspace,query}:{user:StaffPrincipal;workspace:HistoricalWorkspace;query:Record<string,unknown>}){
  const criteria=historicalWorkspaceCriteria(workspace,query),path=historicalWorkspacePaths[workspace];
  return <><ContextReturnLink/><CoordinationBreadcrumb current={titles[workspace]}/><h1>{titles[workspace]}</h1><HistoryModeSwitch workspace={workspace} historical/>
- <p className="muted">Datos originales del lote conciliado, en consulta de solo lectura. Los campos desconocidos se muestran sin completar.</p>
+ <p className="muted">Lote conciliado con gestión versionada. Los originales se conservan; los campos desconocidos permanecen sin completar hasta una decisión explícita.</p>
  <section className="card"><h2>{historicalLabels[criteria.tipo||'salidas']}</h2>{workspace==='convocatorias'&&<nav className="history-view-switch" aria-label="Registros históricos de convocatorias">{(['salidas','convocatorias','revisiones'] as const).map(tipo=><Link key={tipo} aria-current={criteria.tipo===tipo?'page':undefined} href={historicalUrl({...criteria,tipo,pagina:1,relacion:''},path)}>{historicalLabels[tipo]}</Link>)}</nav>}
  <HistoricalResults user={user} criteria={criteria} path={path} fixedEntity={criteria.tipo||undefined}/></section><details className="card"><summary>Balance del lote conciliado</summary><HistoricalBalance user={user}/></details></>;
 }

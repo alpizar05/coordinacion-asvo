@@ -236,6 +236,10 @@ test('UI harness models offline Next metadata without allowing other network or 
 
 test('archival writer is explicitly local-only and does not enter default CI integration', () => {
   assert.equal(
+    integrationScripts.find((item) => item.name === 'historical-management')?.localOnly,
+    true,
+  );
+  assert.equal(
     integrationScripts.find((item) => item.name === 'production-history-executor')?.localOnly,
     true,
   );
@@ -264,6 +268,7 @@ test('archival writer is explicitly local-only and does not enter default CI int
       .filter(
         (item) =>
           ![
+            'historical-management',
             'historical-reading',
             'historical-archive',
             'historical-place-creation',

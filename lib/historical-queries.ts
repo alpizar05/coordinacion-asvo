@@ -6,8 +6,8 @@ import {historicalCriteria,historicalDate,historicalId,historicalState,historica
 type ReadResult<T>={data:T;error?:never}|{data?:never;error:string};
 export type HistoricalDetail={record:HistoricalItem;originals:{key:string;value:string;knowledge:string}[];parents:HistoricalItem[];children:number;places:{id:string;path:string[]}[]};
 type Db=postgres.Sql;type Tx=postgres.TransactionSql;
-type DocumentRow={id:string;namespace:string;batch_id:string;entity:HistoricalEntity;scope:HistoricalScope;source_ref:string;raw:unknown;fields:unknown;parent_title:string|null;parent_unit:string|null;lead_report:boolean;volunteer_id:string|null;person_name:string|null};
-export type HistoricalItem={id:string;namespace:string;reference:string;entity:HistoricalEntity;scope:HistoricalScope;title:string;unit:string;starts:string|null;ends:string|null;status:string;personId:string|null;personName:string|null;lead:boolean;leadReport:boolean};
+type DocumentRow={id:string;namespace:string;batch_id:string;entity:HistoricalEntity;scope:HistoricalScope;source_ref:string;raw:unknown;fields:unknown;original_raw:unknown;original_fields:unknown;revision_id:string;management_version:string;management_conflict:boolean;management_overrides:unknown;management_places:unknown;parent_title:string|null;parent_unit:string|null;lead_report:boolean;volunteer_id:string|null;person_name:string|null};
+export type HistoricalItem={id:string;namespace:string;reference:string;entity:HistoricalEntity;scope:HistoricalScope;title:string;unit:string;starts:string|null;ends:string|null;status:string;personId:string|null;personName:string|null;lead:boolean;leadReport:boolean;managementVersion:string;managementConflict:boolean};
 export type HistoricalPage={items:HistoricalItem[];total:number;principal:number;reserve:number;page:number;criteria:HistoricalCriteria};
 export type HistoricalCount={entity:HistoricalEntity;principal:number;reserve:number;total:number};
 const denied='No tenés permiso para consultar este archivo histórico.';
@@ -16,13 +16,20 @@ async function authorize(tx:Tx,user:StaffPrincipal,operation:'history.read'|'his
  const grants=await tx<{role:string;unit:string}[]>`select role,unit from public.grants where subject=${user.subject}`;
  const principal={subject:user.subject,grants};if(!allows(principal,operation))throw Error('HISTORY_DENIED');return principal;
 }
-function documents(tx:Tx){return tx`
+export function historicalDocumentsQuery(tx:Tx,projection:'original'|'management'='original'){const managed=projection==='management';return tx`
  with main_batches as (select distinct on(namespace) id,namespace from asvo_history.batches order by namespace,namespace_version desc),
  reserve_batches as (select distinct on(namespace) id,namespace from asvo_history.reserve_batches order by namespace,namespace_version desc),
- documents as (
- select r.id,r.namespace,m.batch_id,r.entity,m.scope,r.source_ref,v.raw,v.fields from main_batches b join asvo_history.members m on m.batch_id=b.id join asvo_history.records r on r.id=m.record_id join asvo_history.revisions v on v.id=m.revision_id
+ source_documents as (
+ select r.id,r.namespace,m.batch_id,r.entity,m.scope,r.source_ref,v.raw,v.fields,v.id revision_id from main_batches b join asvo_history.members m on m.batch_id=b.id join asvo_history.records r on r.id=m.record_id join asvo_history.revisions v on v.id=m.revision_id
  union all
- select r.id,r.namespace,m.batch_id,r.entity,m.scope,r.source_ref,v.raw,v.fields from reserve_batches b join asvo_history.reserve_members m on m.batch_id=b.id join asvo_history.records r on r.id=m.record_id join asvo_history.revisions v on v.id=m.revision_id
+ select r.id,r.namespace,m.batch_id,r.entity,m.scope,r.source_ref,v.raw,v.fields,v.id revision_id from reserve_batches b join asvo_history.reserve_members m on m.batch_id=b.id join asvo_history.records r on r.id=m.record_id join asvo_history.revisions v on v.id=m.revision_id
+ ),documents as (
+ select s.id,s.namespace,s.batch_id,s.entity,s.scope,s.source_ref,s.revision_id,s.raw original_raw,s.fields original_fields,
+ s.raw||coalesce(case when ${managed} and m.base_revision_id=s.revision_id then m.overrides end,'{}'::jsonb) raw,
+ s.fields||coalesce((select jsonb_object_agg(k,jsonb_build_object('value',v,'knowledge',case when v='null'::jsonb then 'desconocido' else 'gestion_explicita' end)) from jsonb_each(case when ${managed} and m.base_revision_id=s.revision_id then m.overrides else '{}'::jsonb end) as e(k,v)),'{}'::jsonb) fields,
+ case when ${managed} then coalesce(m.version,0)::text else '0' end management_version,(${managed} and coalesce(m.base_revision_id<>s.revision_id,false)) management_conflict,
+ case when ${managed} then m.overrides end management_overrides,case when ${managed} and m.base_revision_id=s.revision_id then m.places end management_places
+ from source_documents s left join asvo_history.management m on m.record_id=s.id and m.scope=s.scope
  ),edges as (
  select batch_id,convocatoria_id parent_id,record_id child_id from asvo_history.salidas
  union all select batch_id,salida_id,record_id from asvo_history.inscripciones
@@ -43,39 +50,39 @@ function documents(tx:Tx){return tx`
  coalesce(d.fields->'fin'->>'value',d.fields->'regreso'->>'value',d.fields->'fin_real'->>'value') last_day
  from documents d left join matches p on p.batch_id=d.batch_id and p.record_id=d.id left join public.volunteers v on v.id=p.volunteer_id
  ) `;}
-function item(row:DocumentRow):HistoricalItem{return {id:row.id,namespace:row.namespace,reference:row.source_ref,entity:row.entity,scope:row.scope,title:historicalTitle(row.raw,row.source_ref,row.parent_title||''),unit:historicalText(row.raw,'unidad')||(row.parent_unit?'En la salida: '+row.parent_unit:''),starts:historicalDate(row.fields,'inicio','llegada','inicio_real'),ends:historicalDate(row.fields,'fin','regreso','fin_real'),status:historicalState(row.raw),personId:row.volunteer_id,personName:row.person_name||null,leadReport:row.lead_report,lead:!!historicalText(row.raw,'es_70')&&/^(si|sí|true)$/iu.test(historicalText(row.raw,'es_70'))};}
-async function page(tx:Tx,criteria:HistoricalCriteria,volunteerId:string|null):Promise<HistoricalPage>{
+function item(row:DocumentRow):HistoricalItem{return {id:row.id,namespace:row.namespace,reference:row.source_ref,entity:row.entity,scope:row.scope,title:historicalTitle(row.raw,row.source_ref,row.parent_title||''),unit:historicalText(row.raw,'unidad')||(row.parent_unit?'En la salida: '+row.parent_unit:''),starts:historicalDate(row.fields,'inicio','llegada','inicio_real'),ends:historicalDate(row.fields,'fin','regreso','fin_real'),status:row.management_overrides&&typeof row.management_overrides==='object'&&Object.hasOwn(row.management_overrides,'estado')?(historicalText(row.raw,'estado')||'Sin estado de gestión'):historicalState(row.raw),personId:row.volunteer_id,personName:row.person_name||null,managementVersion:row.management_version,managementConflict:row.management_conflict,leadReport:row.lead_report,lead:!!historicalText(row.raw,'es_70')&&/^(si|sí|true)$/iu.test(historicalText(row.raw,'es_70'))};}
+async function page(tx:Tx,criteria:HistoricalCriteria,volunteerId:string|null,projection:'original'|'management'='original'):Promise<HistoricalPage>{
  const like='%'+criteria.buscar.replace(/[\\%_]/g,'\\$&')+'%';
  const where=tx`where not ${criteria.invalidRange} and (${criteria.tipo}='' or d.entity=${criteria.tipo}) and (${criteria.ambito}='' or d.scope=${criteria.ambito})
  and (${volunteerId}::uuid is null or d.volunteer_id=${volunteerId}::uuid)
  and (${criteria.relacion}='' or exists(select 1 from edges e where e.batch_id=d.batch_id and e.parent_id=${criteria.relacion} and e.child_id=d.id))
  and (${criteria.buscar}='' or d.source_ref ilike ${like} or coalesce(d.raw->>'titulo','') ilike ${like} or coalesce(d.raw->>'lugar','') ilike ${like} or coalesce(d.parent_title,'') ilike ${like} or coalesce(d.person_name,'') ilike ${like} or coalesce(d.raw->>'identificacion','')=${criteria.buscar})
  and (${criteria.desde}='' or d.last_day>=${criteria.desde}) and (${criteria.hasta}='' or d.first_day<=${criteria.hasta})`;
- const [counts]=await tx<{total:number;principal:number;reserve:number}[]>`${documents(tx)} select count(*)::int total,count(*) filter(where scope='principal')::int principal,count(*) filter(where scope='reserva')::int reserve from visible d ${where}`;
+ const [counts]=await tx<{total:number;principal:number;reserve:number}[]>`${historicalDocumentsQuery(tx,projection)} select count(*)::int total,count(*) filter(where scope='principal')::int principal,count(*) filter(where scope='reserva')::int reserve from visible d ${where}`;
  const current=Math.min(criteria.pagina,Math.max(1,Math.ceil(counts.total/25)));
- const rows=await tx<DocumentRow[]>`${documents(tx)} select d.* from visible d ${where} order by coalesce(d.first_day,'') desc,d.namespace,d.entity,d.source_ref,d.id limit 25 offset ${(current-1)*25}`;
+ const rows=await tx<DocumentRow[]>`${historicalDocumentsQuery(tx,projection)} select d.* from visible d ${where} order by coalesce(d.first_day,'') desc,d.namespace,d.entity,d.source_ref,d.id limit 25 offset ${(current-1)*25}`;
  return {...counts,page:current,criteria:{...criteria,pagina:current},items:rows.map(item)};
 }
-export async function listHistorical(db:Db,user:StaffPrincipal,input:Record<string,unknown>){
- if(!user?.subject)return {error:denied};try{return {data:await db.begin('isolation level repeatable read read only',async tx=>{await authorize(tx,user,'history.read');return page(tx,historicalCriteria(input),null);})};}catch(e){return {error:e instanceof Error&&e.message==='HISTORY_DENIED'?denied:'No se pudo consultar el archivo histórico. Volvé a intentar.'};}
+export async function listHistorical(db:Db,user:StaffPrincipal,input:Record<string,unknown>,projection:'original'|'management'='original'){
+ if(!user?.subject)return {error:denied};try{return {data:await db.begin('isolation level repeatable read read only',async tx=>{await authorize(tx,user,'history.read');return page(tx,historicalCriteria(input),null,projection);})};}catch(e){return {error:e instanceof Error&&e.message==='HISTORY_DENIED'?denied:'No se pudo consultar el archivo histórico. Volvé a intentar.'};}
 }
 /** Same immutable source as list/detail; counts are never added to operational KPIs. */
 export async function historicalOverview(db:Db,user:StaffPrincipal):Promise<ReadResult<HistoricalCount[]>>{
  if(!user?.subject)return {error:denied};
- try{return {data:await db.begin('isolation level repeatable read read only',async tx=>{await authorize(tx,user,'history.read');return tx<HistoricalCount[]>`${documents(tx)} select entity,count(*) filter(where scope='principal')::int principal,count(*) filter(where scope='reserva')::int reserve,count(*)::int total from documents group by entity order by entity`;})};}
+ try{return {data:await db.begin('isolation level repeatable read read only',async tx=>{await authorize(tx,user,'history.read');return tx<HistoricalCount[]>`${historicalDocumentsQuery(tx)} select entity,count(*) filter(where scope='principal')::int principal,count(*) filter(where scope='reserva')::int reserve,count(*)::int total from documents group by entity order by entity`;})};}
  catch(e){return {error:e instanceof Error&&e.message==='HISTORY_DENIED'?denied:'No se pudo consultar el balance histórico. Volvé a intentar.'};}
 }
 export async function historicalTrajectory(db:Db,user:StaffPrincipal,volunteerId:string,requestedPage=1){
  if(!user?.subject||typeof volunteerId!=='string'||!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/iu.test(volunteerId))return {error:denied};
- try{return {data:await db.begin('isolation level repeatable read read only',async tx=>{await authorize(tx,user,'history.trajectory');const [person]=await tx`select id from volunteers where id=${volunteerId}`;if(!person)throw Error('HISTORY_DENIED');return page(tx,historicalCriteria({tipo:'inscripciones',pagina:String(requestedPage)}),volunteerId);})};}catch(e){return {error:e instanceof Error&&e.message==='HISTORY_DENIED'?denied:'No se pudo consultar la trayectoria histórica. Volvé a intentar.'};}
+ try{return {data:await db.begin('isolation level repeatable read read only',async tx=>{await authorize(tx,user,'history.trajectory');const [person]=await tx`select id from volunteers where id=${volunteerId}`;if(!person)throw Error('HISTORY_DENIED');return page(tx,historicalCriteria({tipo:'inscripciones',pagina:String(requestedPage)}),volunteerId,'management');})};}catch(e){return {error:e instanceof Error&&e.message==='HISTORY_DENIED'?denied:'No se pudo consultar la trayectoria histórica. Volvé a intentar.'};}
 }
-export async function historicalDocument(db:Db,user:StaffPrincipal,id:string):Promise<ReadResult<HistoricalDetail|null>>{
+export async function historicalDocument(db:Db,user:StaffPrincipal,id:string,projection:'original'|'management'='original'):Promise<ReadResult<HistoricalDetail|null>>{
  if(!user?.subject||!historicalId(id))return {error:denied};
- try{return await db.begin('isolation level repeatable read read only',async tx=>{await authorize(tx,user,'history.read');const [row]=await tx<DocumentRow[]>`${documents(tx)} select * from visible where id=${id}`;if(!row)return {data:null};
- const parents=await tx<DocumentRow[]>`${documents(tx)} select distinct d.* from visible d join edges e on e.parent_id=d.id and e.batch_id=d.batch_id where e.child_id=${id} and e.batch_id=${row.batch_id} order by d.entity,d.source_ref`;
- const [children]=await tx<{total:number}[]>`${documents(tx)} select count(*)::int total from visible d where exists(select 1 from edges e where e.child_id=d.id and e.batch_id=d.batch_id and e.parent_id=${id})`;
+ try{return await db.begin('isolation level repeatable read read only',async tx=>{await authorize(tx,user,'history.read');const [row]=await tx<DocumentRow[]>`${historicalDocumentsQuery(tx,projection)} select * from visible where id=${id}`;if(!row)return {data:null};
+ const parents=await tx<DocumentRow[]>`${historicalDocumentsQuery(tx,projection)} select distinct d.* from visible d join edges e on e.parent_id=d.id and e.batch_id=d.batch_id where e.child_id=${id} and e.batch_id=${row.batch_id} order by d.entity,d.source_ref`;
+ const [children]=await tx<{total:number}[]>`${historicalDocumentsQuery(tx,projection)} select count(*)::int total from visible d where exists(select 1 from edges e where e.child_id=d.id and e.batch_id=d.batch_id and e.parent_id=${id})`;
  const places=await tx<{place_id:string;snapshot:unknown}[]>`select distinct l.place_id,l.snapshot from asvo_history.catalogue_history_documents d join asvo_history.catalogue_history_place_links l on l.run_id=d.run_id and l.reference=d.reference join asvo_history.catalogue_history_runs r on r.id=d.run_id where r.completed and d.record_id=${id} and (d.principal_batch_id=${row.batch_id} or d.reserve_batch_id=${row.batch_id})`;
- const originals=headers[row.entity].filter(key=>!['contacto_correo','contacto_telefono'].includes(key)).map(key=>({key,value:historicalText(row.raw,key)||'Sin dato documentado',knowledge:historicalText(row.fields&&typeof row.fields==='object'?Reflect.get(row.fields,key):null,'knowledge')}));
- return {data:{record:item(row),originals,parents:parents.map(item),children:children.total,places:places.map(p=>({id:p.place_id,path:historicalSnapshotPath(p.snapshot)}))}};
+ const originals=headers[row.entity].filter(key=>!['contacto_correo','contacto_telefono'].includes(key)).map(key=>({key,value:historicalText(row.original_raw,key)||'Sin dato documentado',knowledge:historicalText(row.original_fields&&typeof row.original_fields==='object'?Reflect.get(row.original_fields,key):null,'knowledge')}));
+ return {data:{record:item(row),originals,parents:parents.map(item),children:children.total,places:Array.isArray(row.management_places)?row.management_places.flatMap(p=>{const id=historicalText(p,'placeId');return id?[{id,path:historicalSnapshotPath(p)}]:[];}):places.map(p=>({id:p.place_id,path:historicalSnapshotPath(p.snapshot)}))}};
  });}catch(e){return {error:e instanceof Error&&e.message==='HISTORY_DENIED'?denied:'No se pudo consultar el documento histórico. Volvé a intentar.'};}
 }

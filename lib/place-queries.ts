@@ -1,6 +1,7 @@
 import 'server-only';
 import {allows,type StaffPrincipal} from './authorization';
 import {uuid,outingIsEditable,type Transaction} from './registration';
+import {historicalId} from './historical-reading';
 import {isPlaceKind,inputObject} from './place-validation';
 import type {PlaceNode,PlaceDetail,PlaceImpact,PlaceQueryResult,PlaceSelectionContext,PlaceSelectionItem} from './place-types';
 import {PlaceFailure,placeFail,placePrincipal,placeLock,requirePlaceOperation,placeChain,requirePlaceDetail,placeImpact,type PlaceDb} from './place-store';
@@ -42,7 +43,9 @@ export function listPlaces(db:PlaceDb,user:StaffPrincipal,input:unknown={}):Prom
 export async function authorizePlaceSelection(tx:Transaction,user:StaffPrincipal,context:PlaceSelectionContext){
  const p=await placePrincipal(tx,user);
  if(!inputObject(context))placeFail('Falta un contexto autorizado de convocatoria.');
- if(context.kind==='create'){
+ if(context.kind==='historical'){
+  if(Object.keys(context).some(k=>!['kind','id'].includes(k))||!historicalId(context.id)||!allows(p,'history.manage')||!(await tx`select 1 from asvo_history.records where id=${context.id} and entity in('convocatorias','salidas')`).length)placeFail('No tenés permiso para seleccionar lugares de ese registro histórico.');
+ }else if(context.kind==='create'){
   if(Object.keys(context).some(k=>!['kind','unit'].includes(k))||typeof context.unit!=='string'||!context.unit||!allows(p,'places.select',{unit:context.unit})||!allows(p,'outings.create',{unit:context.unit})||!(await tx`select 1 from units where name=${context.unit}`).length)placeFail('No tenés permiso para seleccionar un lugar en esa unidad.');
  }else if(context.kind==='outing'){
   if(Object.keys(context).some(k=>!['kind','id'].includes(k))||!uuid(context.id))placeFail('La salida no es válida.');
