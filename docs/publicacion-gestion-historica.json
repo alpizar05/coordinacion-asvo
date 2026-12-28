@@ -27,5 +27,25 @@
     "events": true
   },
   "backupClient": "PostgreSQL 19.0 con SSL; servidor 18.7",
-  "deployment": "pendiente"
+  "deployment": {
+    "status": "success",
+    "commit": "3488750523754ecde11d17014951073403c45513",
+    "url": "https://vercel.com/asvo-coordinacion/coordinacion-asvo/JARDqcZWjAz3jYVeu1AZ7vk93JVV"
+  },
+  "productionUi": {
+    "method": "CUA Chrome, sesión Coordinación general, solo lectura",
+    "verified": [
+      "Resumen con línea base completa",
+      "Salidas: 142 principales",
+      "Detalle: versión 0, estado sin documentar",
+      "Gestionar → Editar salida → Cancelar",
+      "Cupo, modalidad, visibilidad y otros desconocidos permanecen vacíos"
+    ],
+    "realSaves": 0,
+    "limitations": [
+      "Sin guardados de prueba en producción",
+      "Matriz visual exhaustiva y accesibilidad siguen separadas",
+      "Navegación cliente durante despliegue requirió recarga y enlace directo; no se investigó como regresión permanente"
+    ]
+  }
 }

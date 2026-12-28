@@ -4,7 +4,7 @@ Plataforma de coordinación e inscripción de voluntariado. La beta está desple
 
 ## Migración histórica de la beta
 
-La [gestión y edición de registros históricos](docs/gestion-historica-local.md) cuenta con implementación y pruebas locales: formularios, decisiones de inscripción/cupo/70 y auditoría conservan los originales y desconocidos. Incluye reserva editable sin salida. La migración **0015** fue aplicada con respaldo previo y huellas originales intactas; el despliegue del código está en curso.
+La [gestión y edición de registros históricos](docs/gestion-historica-local.md) cuenta con implementación y pruebas locales: formularios, decisiones de inscripción/cupo/70 y auditoría conservan los originales y desconocidos. Incluye reserva editable sin salida. La migración **0015** fue aplicada con respaldo previo y huellas originales intactas; el despliegue está confirmado por Vercel y se verificó la apertura de edición en producción sin guardar datos reales.
 
 La [integración de la historia en las vistas habituales](docs/historia-en-vistas-habituales.md) incorpora las 135 convocatorias, 142 salidas, inscripciones, informes y revisiones principales/reservados a sus secciones de Coordinación, manteniendo los desconocidos. Publicada con despliegue Vercel confirmado y verificación representativa de los conteos y la reserva en producción; conserva las pruebas locales acotadas y los controles pendientes documentados. Sustituye la propuesta anterior de valores operativos provisionales, que fue retirada.
 

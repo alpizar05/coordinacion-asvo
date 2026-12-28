@@ -149,7 +149,6 @@ Refactorización gradual, conservando los flujos actuales. Ese orden inicial ya 
 - [ ] **Ampliar lint y formato gradualmente.** Actualmente lint sintáctico con siete reglas y Prettier limitado a archivos administrados de CI. Revisar React Hooks, accesibilidad y estilo del legado sin cambios masivos de comportamiento.
 - [ ] **Evaluar E2E de navegador autónomo.** Conservar la suite CUA existente hasta diseñar/validar un runner independiente; no anunciar cobertura de navegador automática en GitHub mientras dependa de sesión CUA.
 
-
 ## Seguimiento de la auditoría de utilidades de formularios
 
 Análisis documental del 16/11/2026: [evidencia, inventario y etapas](docs/auditoria-utilidades-formularios.md). Las etapas Agregar/Editar, superficie interna y simplificación de ActionModal están implementadas localmente; las demás propuestas siguen pendientes. La reducción de exports/imports y el retiro de adaptadores se consolidan en R2; no se duplica esa tarea aquí. **Conservar updateFieldError**: un sitio de llamada dentro de useFormFeedback no equivale a un solo formulario, y protege la conservación de errores independientes.
@@ -295,7 +294,6 @@ Auditoría visual local: [UI/UX de Coordinación](docs/auditoria-uiux-coordinaci
 
 - [ ] **Completar los controles restantes de interfaz histórica en producción.** Móvil con dimensiones explícitas, teclado/foco y paginación, resto de filtros/errores/vacíos y recorridos; Administración/unidad y denegaciones con sesiones autorizadas, sin cambiar permisos. [Alcance pendiente](docs/consulta-archivo-historico.md#controles-pendientes-de-producción). Lectores hablados, dispositivos físicos, otros motores, zoom/forced-colors, CI remota, infraestructura y retención mantienen sus seguimientos independientes; no se completan por esta verificación representativa.
 
-
 - Propuesta operativa provisional **retirada y sustituida**: no requiere aprobar cupos/estados/modalidades o unidades inventados. El seguimiento canónico pasa a la integración de la historia conciliada en las vistas habituales, sin nuevas altas operativas. [Decisión y alcance](docs/historia-en-vistas-habituales.md).
 
 - [x] **Integrar localmente la historia conciliada completa en las vistas habituales.** Convocatorias/Salidas, Solicitudes, Informes, revisiones y vínculos de Trayectoria, con balance en Resumen. Línea base 135/142/531/139/2132 y reserva 398/898, cero asistencia/fotos; desconocidos y relaciones conservados. 7 unitarias, 43 SQL, tipos/lint afectados y CUA ficticia desktop/celular; sin importación ni cambios reales. [Evidencia y límites](docs/historia-en-vistas-habituales.md).
@@ -304,4 +302,4 @@ Auditoría visual local: [UI/UX de Coordinación](docs/auditoria-uiux-coordinaci
 
 - [x] **Habilitar gestión y edición histórica local sin inventar datos.** Convocatorias/salidas/inscripciones, cupos, confirmación/espera/rechazo/cancelación/70 y FIFO; reserva editable sin salida. 0015 aditiva, originales inmutables, versiones/auditoría/deduplicación. 11 unitarias, 35 SQL de gestión/upgrade, 43 SQL de lectura, tipos/lint/formato/CI local y CUA con dos guardados reales ficticios. [Evidencia y límites](docs/gestion-historica-local.md). No equivale a correo, enlaces, actividad pública o edición de informes.
 
-- [ ] **Publicar gestión histórica con 0015 solo tras autorización.** Respaldar y aplicar la migración antes del código, verificar privilegios y recorridos reales; sin repetir importación o asignar valores técnicos. Producción continúa solo en consulta. Matriz visual exhaustiva y controles de accesibilidad/infraestructura mantienen seguimientos separados. [Preparación y límites](docs/gestion-historica-local.md#límites-y-publicación-posterior).
+- [x] **Publicar gestión histórica con 0015 tras autorización.** Respaldo previo, migración única y privilegios comprobados; 67 tablas originales con huellas intactas, sin reimportación ni salidas para reserva. Vercel confirmó `3488750`; CUA comprobó apertura/cierre de edición sin guardados reales. [Recibo y límites](docs/publicacion-gestion-historica.json). Matriz visual exhaustiva y accesibilidad/infraestructura siguen independientes.

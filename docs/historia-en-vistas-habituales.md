@@ -1,6 +1,6 @@
 # Historia conciliada en las vistas habituales
 
-**Etapa posterior local:** [Gestión y edición histórica](gestion-historica-local.md) habilita cambios versionados sin alterar originales. Todavía no publicada y requiere 0015. Las descripciones de solo consulta y evidencia de producción de este documento corresponden al despliegue anterior.
+**Etapa posterior publicada:** [Gestión y edición histórica](gestion-historica-local.md) habilita cambios versionados sin alterar originales. Publicada con 0015 aplicada y respaldo previo. Las descripciones de solo consulta y evidencia de producción de este documento corresponden al despliegue anterior.
 
 ## Publicación autorizada
 
@@ -10,14 +10,14 @@ El usuario autorizó publicar esta integración de consulta sin repetir la impor
 
 Las vistas habituales de Coordinación incorporan los registros ya cargados, sin copiarlos a tablas que exigen datos inexistentes. No hay una nueva importación o migración de esquema. Se conservan los desconocidos, identificaciones, responsables, relaciones y Lugares múltiples del lote.
 
-| Sección | Historia accesible |
-| --- | --- |
-| Resumen | Balance del lote y enlaces a cada familia y ámbito, separado de los pendientes actuales |
-| Convocatorias de salida | 142 salidas, 135 convocatorias y revisiones; cada relación es la del lote, sin inferir series |
-| Solicitudes de inscripción | 531 principales y 398 de reserva, con filtros por ámbito y detalle |
-| Informes de salida | 139 informes, sus responsables e inscripciones enlazadas; los estados desconocidos no se convierten en borrador/finalizado |
-| Revisiones | 2132 principales y 898 reservadas, desde Convocatorias y los registros relacionados |
-| Trayectoria | Mantiene principal/reserva y enlaza a las fichas históricas dentro de las secciones habituales |
+| Sección                    | Historia accesible                                                                                                         |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Resumen                    | Balance del lote y enlaces a cada familia y ámbito, separado de los pendientes actuales                                    |
+| Convocatorias de salida    | 142 salidas, 135 convocatorias y revisiones; cada relación es la del lote, sin inferir series                              |
+| Solicitudes de inscripción | 531 principales y 398 de reserva, con filtros por ámbito y detalle                                                         |
+| Informes de salida         | 139 informes, sus responsables e inscripciones enlazadas; los estados desconocidos no se convierten en borrador/finalizado |
+| Revisiones                 | 2132 principales y 898 reservadas, desde Convocatorias y los registros relacionados                                        |
+| Trayectoria                | Mantiene principal/reserva y enlaza a las fichas históricas dentro de las secciones habituales                             |
 
 «Actividad actual» conserva las consultas y acciones anteriores. «Historia conciliada» consulta el mismo archivo inmutable, sin acciones operativas sobre esos documentos. Si no existe actividad actual y no se solicitan filtros operativos, Coordinación general entra directamente a la historia; puede cambiar de vista explícitamente. La historia no aparece en el catálogo público ni acredita asistencia. No se crean fotos, pólizas, personas, unidades, tokens o comunicaciones.
 
