@@ -4,7 +4,34 @@ Implementación local del 28/12/2026, posterior a la carga archivística. **Sin 
 
 ## Publicación autorizada
 
-El 28/12/2026 el usuario autorizó publicar esta consulta, incluida la reserva, sin repetir importaciones ni convertir documentos en operaciones. La comprobación previa ejecutó los servicios reales con la identidad general existente en conexión y transacciones **READ ONLY**, con TLS verificado: 4375 documentos, 3079 principales, 1296 reservados, 531 inscripciones principales y 398 reservadas; detalle, Trayectoria y página2 correctos. Los conteos anteriores/posteriores coinciden: cero salidas/inscripciones/informes operativos, asistencia y outbox. No se ejecutaron migradores, aplicadores o proveedores. [Evidencia agregada](verificacion-publicacion-consulta-historica.json). Vercel confirmó el despliegue del commit `e2d2b0a`: [registro del despliegue](https://vercel.com/asvo-coordinacion/coordinacion-asvo/CXHL1qFihWzux3GEQmc8FkYE75e8). Consulta disponible en [Archivo histórico](https://voluntariado.asvocr.org/coordinacion/archivo). No se repitió la importación ni se ejecutaron migraciones. La comprobación remota fue SQL de solo lectura; no se presenta como una nueva prueba CUA en producción.
+El 28/12/2026 el usuario autorizó publicar esta consulta, incluida la reserva, sin repetir importaciones ni convertir documentos en operaciones. La comprobación previa ejecutó los servicios reales con la identidad general existente en conexión y transacciones **READ ONLY**, con TLS verificado: 4375 documentos, 3079 principales, 1296 reservados, 531 inscripciones principales y 398 reservadas; detalle, Trayectoria y página2 correctos. Los conteos anteriores/posteriores coinciden: cero salidas/inscripciones/informes operativos, asistencia y outbox. No se ejecutaron migradores, aplicadores o proveedores. [Evidencia agregada](verificacion-publicacion-consulta-historica.json). Vercel confirmó el despliegue del commit `e2d2b0a`: [registro del despliegue](https://vercel.com/asvo-coordinacion/coordinacion-asvo/CXHL1qFihWzux3GEQmc8FkYE75e8). Consulta disponible en [Archivo histórico](https://voluntariado.asvocr.org/coordinacion/archivo). No se repitió la importación ni se ejecutaron migraciones. La comprobación previa fue SQL de solo lectura; la verificación posterior de interfaz en producción se registra por separado a continuación.
+
+## Verificación de interfaz en producción
+
+Revisión posterior al despliegue, realizada con CUA en Chrome sobre `https://voluntariado.asvocr.org`, usando la sesión existente de Coordinación general. Evidencia: estados DOM/AX observados en la sesión de verificación; no se guardaron capturas ni fichas personales reales en el repositorio. Los valores siguientes son agregados, sin nombres ni identificaciones.
+
+| Recorrido o control | Resultado observado | Alcance de la evidencia |
+| --- | --- | --- |
+| Archivo histórico, sin filtros | 4375 documentos: 3079 principales y 1296 de reserva | Interfaz real publicada |
+| Ámbito Reserva documental | 1296 documentos, todos de reserva | Selección y aplicación del filtro real |
+| Historia principal + Inscripciones | 531 documentos principales, cero de reserva | Filtros combinados reales |
+| Detalle de reserva | Aviso de documento histórico sin salida inventada; relaciones, lugares y procedencia disponibles | Un documento representativo |
+| Detalle principal | Identificación como Historia principal, relaciones y lugares; aviso de que no acredita asistencia ni crea una salida operativa | Un documento representativo; carga directa desde un enlace observado |
+| Persona → Participaciones → Trayectoria histórica documentada | 14 inscripciones históricas: 7 principales y 7 de reserva; las 14 filas corresponden a esos ámbitos | Una ficha representativa, enlazada desde reserva |
+| Separación de indicadores | Bloque histórico separado y texto explícito de exclusión de asistencia, días, horas e informes pendientes | Presentación de la ficha; no recalcula ni acredita asistencia |
+| Reserva → persona → Trayectoria → documento → archivo | Regreso al documento y al archivo con el ámbito reserva conservado | Recorrido contextual real; no es una matriz exhaustiva de navegación |
+
+La lectura tras algunas transiciones se produjo antes de terminar la navegación. Se inspeccionó el estado nuevamente; no se contó ese estado intermedio como resultado definitivo. El detalle principal se confirmó mediante navegación directa al enlace observado, sin modificar código para esta revisión.
+
+**Esta verificación no ejecutó importaciones, migraciones ni acciones de escritura o gestión.** No creó salidas, inscripciones operativas, asistencia o comunicaciones. No hubo un nuevo cotejo SQL antes/después de esta sesión UI: la igualdad de conteos SQL documentada arriba pertenece a la comprobación previa. Tampoco se revisaron individualmente los 4375 documentos o todas las fichas.
+
+### Controles pendientes de producción
+
+- Recorrido móvil con viewport explícito, teclado completo, foco/retorno y paginación en producción. La evidencia desktop/celular de 1440×900 y 390×844 anterior sigue siendo local ficticia; esta sesión usó el viewport habitual de Chrome sin fijar dimensiones.
+- Resto de filtros (búsqueda y fechas), páginas siguientes/fuera de rango, vacíos, errores y recorridos multinivel restantes en producción. Las pruebas locales y la consulta SQL previa de página 2 no equivalen a verificarlos todos en la interfaz publicada.
+- Roles Administración sola y unidad sola, denegaciones y sesión vencida en producción. Esta sesión utilizó únicamente Coordinación general; no se cambiaron permisos para probar otros roles.
+- Lectores de pantalla hablados, dispositivos físicos, otros motores, zoom/forced-colors y matriz visual exhaustiva. Inspección DOM/AX no equivale a una prueba con lector hablado ni certifica accesibilidad global.
+- CI remota, infraestructura y decisiones institucionales de retención, que mantienen seguimiento independiente. La confirmación de despliegue Vercel no completa esos controles.
 
 ## Recorridos
 
@@ -70,4 +97,4 @@ node tests/historical-reading-visual/fixture.mjs
 
 ## Límites pendientes
 
-La evidencia local anterior conserva su alcance; la comprobación real posterior fue exclusivamente de lectura, separada de la publicación y sin modificar datos. Lectores de pantalla hablados, dispositivos físicos, otros motores, zoom/forced-colors, la matriz visual exhaustiva y CI remota permanecen separados. El selector de versiones anteriores, exportaciones, acceso de unidades y estadísticas históricas son alcances posteriores; no se presentan como implementados. La política de retención y la infraestructura mantienen sus pendientes institucionales.
+La evidencia local anterior conserva su alcance. Las comprobaciones reales SQL previa e interfaz posterior fueron de lectura y se distinguen en sus respectivas secciones. La verificación UI es representativa, no exhaustiva. Lectores de pantalla hablados, dispositivos físicos, otros motores, zoom/forced-colors, la matriz visual exhaustiva y CI remota permanecen separados. El selector de versiones anteriores, exportaciones, acceso de unidades y estadísticas históricas son alcances posteriores; no se presentan como implementados. La política de retención y la infraestructura mantienen sus pendientes institucionales.

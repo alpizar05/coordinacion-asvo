@@ -4,7 +4,7 @@ Plataforma de coordinación e inscripción de voluntariado. La beta está desple
 
 ## Migración histórica de la beta
 
-La [consulta de Archivo histórico y Trayectoria](docs/consulta-archivo-historico.md) permite leer principal/reserva, documentos, relaciones y destinos múltiples. Mantiene separados los indicadores operativos y conserva los permisos por rol. Incluye pruebas SQL/CUA ficticias y una comprobación real de solo lectura. Publicada con despliegue confirmado por Vercel, sin repetir importaciones ni ejecutar migraciones.
+La [consulta de Archivo histórico y Trayectoria](docs/consulta-archivo-historico.md) permite leer principal/reserva, documentos, relaciones y destinos múltiples. Mantiene separados los indicadores operativos y conserva los permisos por rol. Incluye pruebas SQL/CUA ficticias, cotejo SQL remoto de solo lectura y verificación representativa de la interfaz publicada: archivo principal/reserva, detalles y Trayectoria con ambos ámbitos. Los [controles pendientes de producción](docs/consulta-archivo-historico.md#controles-pendientes-de-producción) permanecen explícitos. Publicada con despliegue confirmado por Vercel, sin repetir importaciones ni ejecutar migraciones.
 
 **Estado actual (28/12/2026):** [ejecución autorizada completada](docs/ejecucion-produccion-historia.md): migraciones 0010–0014, 93 lugares, 4375 documentos principales/reservados y 1352 vínculos persistidos, con respaldo/restauración y cotejo SQL real. Personas/pólizas y operaciones conservadas. El archivo no se muestra automáticamente en las listas operativas: su [interfaz de consulta está publicada](docs/consulta-archivo-historico.md). Su evidencia combina pruebas locales y cotejo remoto de solo lectura. Las etapas siguientes describen evidencia histórica previa.
 
