@@ -9,7 +9,7 @@ import { TableFilters } from './table-filters';
 
 
 export type OutingRow = {
-  id: string; title: string; location: string; unit: string;
+  id: string; title: string; location: string; unit: string|null;
   starts: string; ends: string; status: string; listed: boolean;
 };
 
@@ -31,7 +31,7 @@ export function OutingsTable({ outings }: { outings: OutingRow[] }) {
   const [column,direction]=criteria.get('salidaOrden','starts:desc').split(':');
   const sort={column:columns.some(([key])=>key===column)?column as Column:'starts' as Column,ascending:direction==='asc'};
   const setSort=(value:typeof sort)=>criteria.set({salidaOrden:`${value.column}:${value.ascending?'asc':'desc'}`});
-  const units = [...new Set(outings.map(row => row.unit))].sort(collator.compare);
+  const units = [...new Set(outings.flatMap(row => row.unit?[row.unit]:[]))].sort(collator.compare);
   const statuses = [...new Set(['abierta', ...outings.map(row => row.status)])].sort(collator.compare);
   const search = normalize(query.trim());
   const rows = outings.filter(row =>
@@ -43,7 +43,7 @@ export function OutingsTable({ outings }: { outings: OutingRow[] }) {
     const key = sort.column;
     const result = key === 'listed'
       ? collator.compare(visibility(a.listed),visibility(b.listed))
-      : collator.compare(a[key],b[key]);
+      : collator.compare(a[key]??'',b[key]??'');
     return sort.ascending ? result : -result;
   });
 
@@ -90,7 +90,7 @@ export function OutingsTable({ outings }: { outings: OutingRow[] }) {
         })}</tr></thead>
         <tbody>{rows.map(row => <tr id={`salida-${row.id}`} key={row.id}>
           <th scope="row"><ContextDetailLink anchor={`salida-${row.id}`} href={`/coordinacion/salidas/${row.id}`}>{row.title}</ContextDetailLink></th>
-          <td data-label="Lugar" className={row.location === row.title ? 'compact-duplicate-location' : undefined}>{row.location}</td><td data-label="Unidad">{row.unit}</td><td data-label="Inicio" className="table-date"><span className="compact-desktop-only">{date(row.starts)}</span><span className="compact-mobile-only">{compactParticipationDates(row.starts,row.ends)}</span></td><td data-label="Fin" className="table-date">{date(row.ends)}</td>
+          <td data-label="Lugar" className={row.location === row.title ? 'compact-duplicate-location' : undefined}>{row.location}</td><td data-label="Unidad">{row.unit||'Unidad no documentada'}</td><td data-label="Inicio" className="table-date"><span className="compact-desktop-only">{date(row.starts)}</span><span className="compact-mobile-only">{compactParticipationDates(row.starts,row.ends)}</span></td><td data-label="Fin" className="table-date">{date(row.ends)}</td>
           <td data-label="Estado"><span className="pill" data-status={row.status}>{row.status}</span></td><td data-label="Visibilidad">{visibility(row.listed)}</td>
         </tr>)}
         {!rows.length && <tr><td colSpan={columns.length}>{outings.length ? 'Ninguna convocatoria coincide con los filtros.' : 'Todavía no hay convocatorias.'}</td></tr>}

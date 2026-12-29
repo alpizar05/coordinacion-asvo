@@ -327,8 +327,8 @@ export default async function Page({params,searchParams}: {params:Promise<{id:st
     <div className="outings-table-heading">
       <div className="actions">
         <span className="pill" data-status={outing.status}>Estado · {outing.status}</span>
-        {editing ? <span>Inscripciones: <strong>{occupied}/{outing.capacity}</strong></span>
-          : <a href="#inscripciones">Inscripciones: <strong>{occupied}/{outing.capacity}</strong></a>}
+        {editing ? <span>Inscripciones: <strong>{outing.capacity===null?'Cupo no documentado':`${occupied}/${outing.capacity}`}</strong></span>
+          : <a href="#inscripciones">Inscripciones: <strong>{outing.capacity===null?'Cupo no documentado':`${occupied}/${outing.capacity}`}</strong></a>}
       </div>
       {editable && !editing && <ContextStateLink className="button" href={`${back}?editar=1`}>Editar salida</ContextStateLink>}
     </div>
@@ -336,9 +336,9 @@ export default async function Page({params,searchParams}: {params:Promise<{id:st
     {series && <p className="outing-parent-series"><span>Convocatoria en serie</span><Link href={series.href}>{series.label} <span aria-hidden="true">→</span></Link></p>}
     <dl className="profile-facts" hidden={editing}>
       <div><dt>Lugar</dt><dd>{outing.location}</dd></div>
-      <div><dt>Unidad</dt><dd>{outing.unit}</dd></div>
+      <div><dt>Unidad</dt><dd>{outing.unit||'No documentada'}</dd></div>
       <div><dt>Fechas</dt><dd>{displayDate(outing.first_day)} al {displayDate(outing.last_day)}</dd></div>
-      <div><dt>Modalidad</dt><dd>{outing.flexible ? 'Fechas flexibles' : 'Fechas fijas'}</dd></div>
+      <div><dt>Modalidad</dt><dd>{outing.flexible===null?'No documentada':outing.flexible ? 'Fechas flexibles' : 'Fechas fijas'}</dd></div>
       <div><dt>Visibilidad</dt><dd>{!outing.accepting ? 'Solo con invitación' : outing.listed ? 'Pública' : 'Privada por enlace'}</dd></div>
       <div><dt>Fecha límite de inscripción</dt><dd>{displayDate(outing.deadline)}</dd></div>
     </dl>
@@ -348,6 +348,7 @@ export default async function Page({params,searchParams}: {params:Promise<{id:st
   </header>
   {gestionada && uuid(gestionada) && <StatusRibbon key={gestionada} message="Inscripción actualizada." />}
   {completada === '1' && outing.status === 'completada' && <StatusRibbon message="Salida completada." />}
+  {outing.status==='no concretada'&&<p className="note">Esta solicitud no se concretó. El periodo reúne las fechas solicitadas, no acredita participación ni genera un informe pendiente. La causa concreta no está documentada; no se deduce de las cancelaciones individuales.</p>}
   {!editable && <p className="note">Convocatoria de solo lectura.</p>}
   {error && (!editable || (!gestion && !entries.some(entry => entry.id === inscripcion))) && <p className="note" role="alert">{error}</p>}
   {guardada === '1' && <StatusRibbon message="Cambios de la convocatoria guardados." />}

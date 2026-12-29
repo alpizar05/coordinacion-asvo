@@ -477,3 +477,5 @@ La [integración local de Lugares con historia principal y reserva](docs/integra
 El [plan final de producción de Lugares e historia](docs/plan-final-produccion-historia.md) incluye ejecutor con autorización acotada, previsualización real solo lectura y procedimiento de respaldo/publicación/fases. 93 fichas nuevas, 929 coincidencias de inscripción exactas, 4375 documentos y migraciones 0010–0014 pendientes. Borrador deshabilitado: no se modificó producción ni se importó.
 
 Las [asociaciones explícitas de cancelaciones históricas](docs/vinculos-cancelaciones-historicas.md) conservan originales y estados, sin crear inscripciones ni consumir cupos.
+
+Las [solicitudes históricas no concretadas](docs/salidas-no-concretadas.md) agrupan periodos superpuestos autorizados, preservan cancelaciones y desconocidos y no acreditan participación.

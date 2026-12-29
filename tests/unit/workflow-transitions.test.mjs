@@ -3,7 +3,7 @@ import {workflowStates,registrationIsActive,registrationConsumesSeat,registratio
  reservationTransition,promotionTransition,staffRegistrationTransition,privateRegistrationTransition,editRegistrationTransition,
  assign70Transition,outingTransition,newOutingTransition,reportTransition,outingCancellationTransition,outingTransitionError} from '../../lib/workflow-transitions.ts';
 test('known state inventories are explicit; unknown historical values are never treated as active',()=>{
- assert.deepEqual(workflowStates.outings,['borrador','abierta','confirmada','completada','cancelada']);
+ assert.deepEqual(workflowStates.outings,['borrador','abierta','confirmada','completada','cancelada','no concretada']);
  assert.equal(workflowStates.registrations.length,7);assert.deepEqual(workflowStates.reports,['borrador','finalizado']);
  for(const status of [...workflowStates.registrations,'histórico desconocido']){
   assert.equal(registrationConsumesSeat(status),['revisión','confirmada'].includes(status));

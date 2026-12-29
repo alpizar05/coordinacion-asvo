@@ -1,6 +1,6 @@
 /** Pure decisions. Call only with the state read under the operation's existing transaction/locks. */
 export const workflowStates={
- outings:['borrador','abierta','confirmada','completada','cancelada'],
+ outings:['borrador','abierta','confirmada','completada','cancelada','no concretada'],
  registrations:['validación','revisión','espera','confirmada','rechazada','cancelada por coordinación','cancelada por voluntariado'],
  reports:['borrador','finalizado'],
 } as const;
