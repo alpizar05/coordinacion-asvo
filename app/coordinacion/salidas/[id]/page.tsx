@@ -58,6 +58,7 @@ export default async function Page({params,searchParams}: {params:Promise<{id:st
     exists(select 1 from outings sibling where sibling.request_id=o.request_id and sibling.id<>o.id) as in_series
     from outings o where id=${id}`;
   if (!outing || !canOperate(user,outing.unit)) notFound();
+  const unrealized = outing.status==='no concretada';
   const canViewProfile = canOperate(user);
   const cancelledHistory = canViewProfile ? await cancelledHistoricalForOuting(sql,user,id) : null;
   const photos = await sql`select id,alt,credit from outing_photos
@@ -108,9 +109,9 @@ export default async function Page({params,searchParams}: {params:Promise<{id:st
     where target=${id} and action='Decidió agrupación' order by id desc` : [];
   const registrations = <>
     {cancelledHistory?.error&&<p role="alert">{cancelledHistory.error}</p>}
-    {!!cancelledHistory?.data?.length&&<section className="card"><h2>Inscripciones históricas canceladas vinculadas</h2><p>Conservan su cancelación y su documento original. No ocupan cupo ni acreditan asistencia.</p><HistoricalTable rows={cancelledHistory.data} integrated/></section>}
+    {!!cancelledHistory?.data?.length&&<section className="card" id={unrealized?'inscripciones':undefined}><h2>Inscripciones históricas canceladas vinculadas</h2><p>Conservan su cancelación y su documento original. No ocupan cupo ni acreditan asistencia.</p><HistoricalTable rows={cancelledHistory.data} integrated/></section>}
 
-  {!editing && <section className="card outing-registrations" aria-labelledby="inscripciones">
+  {!editing && !unrealized && <section className="card outing-registrations" aria-labelledby="inscripciones">
     <div className="outings-table-heading">
       <h2 id="inscripciones">Inscripciones</h2>
       <div className="actions">{['abierta','confirmada'].includes(outing.status) && <AddRegistration outing={{ id, starts: outing.first_day, ends: outing.last_day, flexible: outing.flexible, general: outing.unit === 'Voluntariado General' }} />}<OutingRegistrationFilter value={registrationStatus} /></div>
@@ -327,7 +328,7 @@ export default async function Page({params,searchParams}: {params:Promise<{id:st
     <div className="outings-table-heading">
       <div className="actions">
         <span className="pill" data-status={outing.status}>Estado · {outing.status}</span>
-        {editing ? <span>Inscripciones: <strong>{outing.capacity===null?'Cupo no documentado':`${occupied}/${outing.capacity}`}</strong></span>
+        {unrealized?<a href="#inscripciones">Solicitudes vinculadas: <strong>{cancelledHistory?.data?.length??'No disponible'}</strong></a>:editing ? <span>Inscripciones: <strong>{outing.capacity===null?'Cupo no documentado':`${occupied}/${outing.capacity}`}</strong></span>
           : <a href="#inscripciones">Inscripciones: <strong>{outing.capacity===null?'Cupo no documentado':`${occupied}/${outing.capacity}`}</strong></a>}
       </div>
       {editable && !editing && <ContextStateLink className="button" href={`${back}?editar=1`}>Editar salida</ContextStateLink>}
@@ -339,8 +340,8 @@ export default async function Page({params,searchParams}: {params:Promise<{id:st
       <div><dt>Unidad</dt><dd>{outing.unit||'No documentada'}</dd></div>
       <div><dt>Fechas</dt><dd>{displayDate(outing.first_day)} al {displayDate(outing.last_day)}</dd></div>
       <div><dt>Modalidad</dt><dd>{outing.flexible===null?'No documentada':outing.flexible ? 'Fechas flexibles' : 'Fechas fijas'}</dd></div>
-      <div><dt>Visibilidad</dt><dd>{!outing.accepting ? 'Solo con invitación' : outing.listed ? 'Pública' : 'Privada por enlace'}</dd></div>
-      <div><dt>Fecha límite de inscripción</dt><dd>{displayDate(outing.deadline)}</dd></div>
+      <div><dt>Visibilidad</dt><dd>{unrealized?'Cerrada':!outing.accepting ? 'Solo con invitación' : outing.listed ? 'Pública' : 'Privada por enlace'}</dd></div>
+      <div><dt>Fecha límite de inscripción</dt><dd>{unrealized&&outing.registration_deadline===null?'No documentada':displayDate(outing.deadline)}</dd></div>
     </dl>
     {editing && <p className="muted">Editando {series?'este bloque':'la convocatoria'} · {displayDate(outing.first_day)} al {displayDate(outing.last_day)}</p>}
     {!editing && <HomepageFeatureControl kind="outing" id={id}
