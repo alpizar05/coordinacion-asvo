@@ -19,13 +19,23 @@ Node 26.13.1, PostgreSQL 18.7 desechable, fixtures ficticios:
 - 19 controles de asociaciones: permisos frescos, aprobación, versiones, fechas exactas, rollback completo, concurrencia, reintento, auditoría única, destino histórico/operativo, Trayectoria y conservación de huellas de todas las tablas salvo auditoría y tabla nueva.
 - 43 controles de lectura histórica.
 - 20 controles de participaciones históricas completadas.
-- TypeScript, lint y fronteras server-only correctos.
+- TypeScript, lint, fronteras server-only y compilación aislada de producción correctos.
 
 Comando: `source scripts/local-env.zsh` y `node tests/registry-import/run-local.mjs cancelled-associations historical-reading historical-completion`.
 
 ## Ejecución productiva
 
-Pendiente de registrar el resultado confirmado. Respaldo privado previo, migración limitada a 0017 y aplicación atómica de siete asociaciones. Sin importaciones, nuevos informes, asistencia, envío ni procesamiento de correo. Se cotejan huellas de tablas originales y los otros 49 casos. El respaldo se valida estructuralmente; no se afirma una prueba de restauración en esta etapa.
+Ejecutada y verificada el 29/12/2026 a las 03:20 UTC (28/12 en Costa Rica). Despliegue Vercel confirmado para `f08bc4be8e8e27e8c4b39cc78c6f67bb02129d4c`. Respaldo privado previo; migración 0017 con checksum `a45a3f66d65b5a674976d7b83e128d8969578adbebc0b9714542e74dcfd4e242`. La primera aplicación de datos se detuvo antes de escribir porque venció la ventana del respaldo; se renovó el respaldo y se ejecutó el mismo plan inmediatamente después, sin repetir la migración.
+
+Resultado confirmado de la transacción: **7 vínculos nuevos, 0 reintentos**. Plan `be7d82a8dff7d88a0ef654eadc3bddcd4f12cfd87bb9eed7344e5c463b8ffa45`.
+
+- Cuatro documentos de Los Quetzales, uno de Cahuita y dos de Isla San José.
+- 56 cancelaciones conservadas; 7 vinculadas y 49 sin vínculo.
+- Huellas de 70 tablas protegidas intactas después de la aplicación (todas las tablas anteriores salvo auditoría; la nueva tabla contiene los siete vínculos).
+- Cero nuevas inscripciones operativas, salidas, informes, asistencia o mensajes. Los 11 vínculos de confirmadas y las 327 participaciones históricas completadas se conservan.
+- Consultas de lectura productivas confirmaron ambos tipos de destino y las cantidades. CUA en Chrome autenticado comprobó las secciones de Cahuita e Isla San José con 1 y 2 documentos respectivamente, ambas conservando 2/2 cupos, y el enlace de regreso desde una inscripción cancelada. La comprobación DOM no equivale a una matriz visual completa.
+
+Respaldo renovado: 6.537.350 bytes, SHA256 `a5144eed55e3d15e12e3f1668dda120c4fd99f777072d6fe62d9174f7ef4b005`. Validación estructural mediante `pg_restore --list`; no se afirma una prueba de restauración en esta etapa. Respaldo, plan detallado y recibos privados fuera de Git en `.local-postgres/cancelled-seven*`; no contienen credenciales en los informes públicos.
 
 ## Límites
 
