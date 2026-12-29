@@ -22,6 +22,24 @@ Tipos, lint, formato configurado, contratos y compilación Next aislada con comp
 
 La rama de producción es main. El commit funcional `df0c2406d4f961e693703a47ec60eca0bf3a9f76` se subió a GitHub y Vercel confirmó estado **success** en [el despliegue del informe](https://vercel.com/asvo-coordinacion/coordinacion-asvo/kSRw26ND3YoMXotFeA6Wk7a3w2Bt). Lecturas HTTP posteriores: portada, Coordinación y `/api/auth/providers` responden 200. La ruta del informe rechaza un enlace ficticio inválido y sirve el CSS nuevo del índice/filas compactas; sin consultar enlaces privados reales ni efectuar guardados. [Recibo agregado](publicacion-informe-diario-70.json).
 
+## Verificación posterior en producción: Junquillal
+
+El 29 de diciembre de 2026, con autorización explícita, se generó un enlace privado para el 70 ya asignado a Junquillal mediante la acción habitual de Coordinación, sin enviar correo. La generación reemplazó el enlace activo anterior: el total pasó de uno a dos y se mantuvo un solo enlace activo. Se creó la auditoría correspondiente. No se incluyen tokens ni enlaces privados en esta documentación.
+
+Se abrió el consumidor real del informe en producción y se navegó entre secciones y fechas, sin modificar campos ni pulsar Guardar borrador o Finalizar. Evidencia nueva de navegador, separada de las pruebas locales anteriores:
+
+| Comprobación | Resultado y alcance |
+| --- | --- |
+| Desktop 1366×900 | Índice abreviado de ocho días, del 20 al 27 de diciembre de 2026. «…» abrió el selector con las ocho fechas. |
+| Navegación por fechas | Inspeccionados el día 1, el día 4 y el día 8; salto al día intermedio desde el selector y al último desde el índice. Sin botón independiente «Elegir fecha». |
+| Participación y horas | La única persona confirmada, incluida su asignación como 70, aparece marcada en los días inspeccionados con 8 h; control habilitado con mínimo 1 y máximo 24. Su inscripción abarca todo el periodo. No se alternó la casilla ni se editaron horas. |
+| Celular 390×844 | Índice compacto y último día accesibles; anchura del documento igual a la del viewport, sin desbordamiento horizontal detectado. Se restableció el viewport al finalizar. |
+| Ausencia de guardados y envíos | Comparación SQL de solo lectura antes/después: conteos y huellas idénticos en informes, declaraciones diarias, acciones por día, inscripciones, salidas, outbox y correo demo. Un enlace nuevo y una entrada de auditoría adicionales. |
+
+El recibo privado local de la comprobación permanece en `.local-postgres/reviews/junquillal-report-check.json` (ventana 14:59:47–15:04:47 UTC), junto al verificador de solo lectura; no se publica. Este apartado registra la evidencia agregada, sin datos de contacto ni identificadores personales.
+
+**Pendiente:** comprobar en producción un informe con varias personas y fechas individuales distintas, incluidas fechas flexibles. Junquillal tiene fechas fijas y una única inscripción para todo el periodo; su verificación no demuestra la inclusión/exclusión diferenciada por persona. Realizar esa comprobación sin modificar datos para fabricar el caso y sin guardar el informe. La evidencia local con fixtures sigue siendo independiente.
+
 ## Límites conservados
 
-Sin prueba de guardado real de informes en producción ni uso de enlaces privados reales en registros. Lectores hablados, dispositivos físicos, matriz ampliada, horas superpuestas entre salidas, infraestructura/retención y primera CI remota siguen sus tareas independientes. El workflow conserva disparo manual: publicar no lo activa ni ejecuta. Un rollback de código no revierte migraciones ni datos.
+Sin prueba de guardado real de informes en producción. Se utilizó un enlace privado real únicamente para la inspección autorizada de Junquillal; su contenido no se reproduce en la documentación. La comprobación remota con fechas individuales distintas sigue pendiente. Lectores hablados, dispositivos físicos, matriz ampliada, horas superpuestas entre salidas, infraestructura/retención y primera CI remota siguen sus tareas independientes. El workflow conserva disparo manual: publicar no lo activa ni ejecuta. Un rollback de código no revierte migraciones ni datos.
