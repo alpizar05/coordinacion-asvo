@@ -1,3 +1,4 @@
+import {activityCategoryLabel} from '../../../lib/activity-category';
 import { NavigationResults } from '../navigation-context';
 import { randomUUID } from 'node:crypto';
 import { ContextDetailLink } from '../navigation-context';
@@ -24,7 +25,7 @@ export function Participations({ rows, canManage, name, historicalCompleted }: {
       <table className="outings-table coordination-compact-table volunteer-participations" data-navigation-list="participations" role="table">
         <thead><tr><th scope="col">Salida</th><th scope="col">Fechas inscritas</th><th scope="col">Inscripción</th><th scope="col">Participación real</th><th scope="col">Responsabilidad</th>{canManage && <th scope="col">Acciones</th>}</tr></thead>
         <tbody>{rows.map(row => <tr id={`participacion-${row.id}`} key={row.id}>
-          <th scope="row">{canManage ? <ContextDetailLink anchor={`participacion-${row.id}`} href={`/coordinacion/salidas/${row.outing_id}`}>{row.title}</ContextDetailLink> : row.title}<small className="trajectory-unit">{row.unit}</small></th>
+          <th scope="row">{canManage ? <ContextDetailLink anchor={`participacion-${row.id}`} href={`/coordinacion/salidas/${row.outing_id}`}>{row.title}</ContextDetailLink> : row.title}{row.category&&<small>{activityCategoryLabel(row.category)}</small>}<small className="trajectory-unit">{row.unit}</small></th>
           <td data-label="Fechas inscritas">{displayDate(row.starts)} al {displayDate(row.ends)}</td>
           <td data-label="Inscripción"><span className="pill" data-status={row.status}>{statusLabels.get(row.status) || row.status}</span></td>
           <td data-label="Participación real">{participationResult(row)}{row.resolution_stale && <small className="trajectory-unit">La resolución anterior requiere revisión.</small>}{row.attended && row.absent && canManage && <small className="trajectory-unit"><ContextDetailLink anchor={`participacion-${row.id}`} href={`/coordinacion/salidas/${row.outing_id}?pestana=herramientas#asistencia`}>Revisar asistencia</ContextDetailLink></small>}</td>

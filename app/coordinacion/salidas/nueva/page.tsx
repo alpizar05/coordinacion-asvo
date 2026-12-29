@@ -17,14 +17,14 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ e
   const { error, bloque } = await searchParams;
   if (bloque && !uuid(bloque)) notFound();
   const templates = bloque ? await sql<(OutingTemplate&{place_id:string|null;place_snapshot:unknown})[]>`
-    select o.place_id,o.place_snapshot,o.id,o.request_id,o.title,o.location,o.unit,o.starts::text,o.ends::text,o.flexible,o.capacity,
+    select o.category,o.place_id,o.place_snapshot,o.id,o.request_id,o.title,o.location,o.unit,o.starts::text,o.ends::text,o.flexible,o.capacity,
       o.requirements,o.logistics,o.transport_details,o.food_details,o.lodging_details,o.listed,o.registration_deadline::text,r.organization,r.contact,r.area,r.activity,r.plan,
       coalesce((select json_agg(json_build_object('id',p.id,'alt',p.alt,'credit',p.credit) order by p.position)
         from outing_photos p where p.outing_id=o.id and p.position is not null),'[]'::json) as photos
     from outings o join requests r on r.id=o.request_id
     where o.id=${bloque} and (${general} or o.unit=any(${scopes}::text[]))`
     : await sql<(OutingTemplate&{place_id:string|null;place_snapshot:unknown})[]>`select distinct on (o.request_id)
-    r.place_id,r.place_snapshot,o.id,o.request_id,coalesce(r.outing_defaults->>'title',o.title) as title,
+    coalesce(r.outing_defaults->>'category',o.category) category,r.place_id,r.place_snapshot,o.id,o.request_id,coalesce(r.outing_defaults->>'title',o.title) as title,
     coalesce(r.outing_defaults->>'location',o.location) as location,
     case when ${general} or (r.outing_defaults->>'unit')=any(${scopes}::text[])
       then coalesce(r.outing_defaults->>'unit',o.unit) else o.unit end as unit,

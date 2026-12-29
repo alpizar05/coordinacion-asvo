@@ -1,4 +1,5 @@
 'use client';
+import {activityCategories,activityCategoryLabel} from '../../lib/activity-category';
 import {useEffect,useState} from 'react';
 import {ActionModal} from './action-modal';
 import {RowActionPanel} from './row-action-panel';
@@ -16,9 +17,9 @@ function Reason(){return <FormField name="reason" label="Motivo del cambio"><tex
 function EditFields({view}:{view:HistoricalManagementView}){
  const [place,setPlace]=useState(view.current.lugar??''),[unit,setUnit]=useState(view.current.unidad??'');
  return <><p>Los vacíos se conservan sin documentar. Para borrar un dato conocido, marcá su confirmación. Los originales conciliados y sus relaciones permanecen intactos.</p>
- {historicalEditFields[view.entity].map(name=>{const current=view.current[name]??'',boolean=historyBooleanFields.has(name),long=['actividad','plan_trabajo','requisitos','logistica_general','logistica','transporte','alimentacion','hospedaje','restricciones_alimentarias','observaciones'].includes(name);
+ {historicalEditFields[view.entity].filter(name=>name!=='lugar'||view.entity!=='inscripciones'||view.scope==='reserva').map(name=>{const current=view.current[name]??'',boolean=historyBooleanFields.has(name),long=['actividad','plan_trabajo','requisitos','logistica_general','logistica','transporte','alimentacion','hospedaje','restricciones_alimentarias','observaciones'].includes(name);
  return <div key={name}><FormField name={name} label={historicalFieldLabels[name]}>
- {boolean?<select name={name} defaultValue={current}><option value="">Sin documentar</option><option value="si">{name==='fechas_flexibles'?'Fechas flexibles':'Sí'}</option><option value="no">{name==='fechas_flexibles'?'Fechas fijas':'No'}</option></select>
+ {name==='categoria'?<select name={name} defaultValue={current}><option value="">Sin documentar</option>{activityCategories.map(v=><option key={v} value={v}>{activityCategoryLabel(v)}</option>)}</select>:boolean?<select name={name} defaultValue={current}><option value="">Sin documentar</option><option value="si">{name==='fechas_flexibles'?'Fechas flexibles':'Sí'}</option><option value="no">{name==='fechas_flexibles'?'Fechas fijas':'No'}</option></select>
  :name==='visibilidad'?<select name={name} defaultValue={current}><option value="">Sin documentar</option><option value="publica">Pública</option><option value="privada">Privada</option></select>
  :name==='unidad'?<select name={name} value={unit} onChange={e=>setUnit(e.target.value)}><option value="">Sin documentar</option>{!view.units.includes(current)&&current&&<option value={current}>{current} · literal conciliado</option>}{view.units.map(u=><option key={u}>{u}</option>)}</select>
  :name==='lugar'?<input name={name} value={place} onChange={e=>setPlace(e.target.value)}/>
@@ -28,7 +29,7 @@ function EditFields({view}:{view:HistoricalManagementView}){
  })}
  {view.entity!=='convocatorias'&&!view.current.estado&&view.scope==='principal'&&<FormField name="estado" label="Estado inicial de gestión"><select name="estado" defaultValue=""><option value="">Conservar sin documentar</option>{(view.entity==='salidas'?['borrador','abierta','confirmada']:['revisión','espera']).map(state=><option key={state}>{state}</option>)}</select></FormField>}
  {view.entity==='inscripciones'&&view.outingId&&<FormField name="approveDates" label="Revisé y apruebo las nuevas fechas si las cambié"><input type="checkbox" name="approveDates"/></FormField>}
- {view.entity!=='inscripciones'&&<OutingPlacePicker context={{kind:'historical',id:view.id}} initial={view.place} location={place} onLocation={setPlace}/>}
+ {(view.entity!=='inscripciones'||view.scope==='reserva')&&<OutingPlacePicker context={{kind:'historical',id:view.id}} initial={view.place} location={place} onLocation={setPlace}/>}
  <p className="muted">Esta gestión no publica documentos en el catálogo público ni envía correos. Iniciar una espera registra la entrada actual en la cola de gestión; no completa la recepción histórica desconocida.</p><Reason/></>;
 }
 export function HistoricalManagement({view}:{view:HistoricalManagementView}){

@@ -1,4 +1,5 @@
 'use client';
+import {activityCategories,activityCategoryLabel} from '../../../../lib/activity-category';
 import {loadBoundPlacePhotos} from '../../place-photo-gallery';
 import {OutingPlaceInformation} from '../../outing-place-information';
 import {hasCommonField} from '../../../../lib/collection-fields';
@@ -52,6 +53,7 @@ export function OutingEditor(props:OutingEditorProps){
    {custom&&<input type="hidden" name="personal" value={item.name}/>}
    {item.name==='unit'?<select name={item.name} aria-label={item.label} value={value} disabled={!custom||pending}  onChange={e=>update(item.name,e.target.value)}>
     {!props.units.includes(value)&&<option value={value}>{value}</option>}{props.units.map(u=><option key={u}>{u}</option>)}</select>
+    :item.name==='category'?<select name={item.name} aria-label={item.label} value={value} disabled={!custom||pending} onChange={e=>update(item.name,e.target.value)}><option value="">Sin documentar</option>{activityCategories.map(v=><option key={v} value={v}>{activityCategoryLabel(v)}</option>)}</select>
     :item.multiline?<textarea name={item.name} aria-label={item.label} value={value} disabled={!custom||pending} maxLength={5000}  onChange={e=>update(item.name,e.target.value)}/>
     :<input name={item.name} aria-label={item.label} value={value} disabled={!custom||pending} maxLength={240}  onChange={e=>update(item.name,e.target.value)}/>}
 
@@ -81,7 +83,7 @@ export function OutingEditor(props:OutingEditorProps){
     <form ref={form} noValidate onChange={e=>{setDirty(true);const t=e.target;if(t instanceof HTMLInputElement||t instanceof HTMLTextAreaElement||t instanceof HTMLSelectElement)requestAnimationFrame(()=>feedback.changed(t.name));}} onSubmit={e=>{e.preventDefault();void save();}}>
      <fieldset disabled={pending} className="editor-fields">
       <FormErrorSummary/><FormFeedbackBindings form={form}/>
-      <section className="card editor-section" hidden={section!=='general'} aria-labelledby="editor-general"><h2 id="editor-general">Información general</h2>{props.isSeries&&<p className="muted">Los cambios personalizados afectan únicamente este bloque.</p>}{commonOutingFields.slice(0,3).map(inherited)}
+      <section className="card editor-section" hidden={section!=='general'} aria-labelledby="editor-general"><h2 id="editor-general">Información general</h2>{props.isSeries&&<p className="muted">Los cambios personalizados afectan únicamente este bloque.</p>}{commonOutingFields.slice(0,4).map(inherited)}
        <div className="editor-common-data"><h3>Solicitud de apoyo{props.isSeries?' · Datos comunes':''}</h3><p className="muted">{props.related.length>1?`Compartida por ${props.related.length} bloques. Los cambios en esta solicitud se aplican a todos.`:'Información de la organización que solicita el apoyo.'}</p>
        {props.canEditRequest&&<input type="hidden" name="editRequest" value="1"/>}
        {supportRequestFields.filter(f=>f.name!=='plan').map(f=><label key={f.name}>{f.label}<input name={`request-${f.name}`} defaultValue={props.request[f.name]||''} readOnly={!props.canEditRequest} maxLength={5000} /></label>)}
@@ -97,7 +99,7 @@ export function OutingEditor(props:OutingEditorProps){
        <div className="editor-subsection"><label>Cupo total<input name="capacity" type="number" min="1" max="10000" value={values.capacity} onChange={e=>update('capacity',e.target.value)} /></label>
        {capacityChanged&&<label>Motivo del ajuste de cupos<input name="capacityReason" maxLength={4000} /></label>}</div>
       </section>
-      <section className="card editor-section" hidden={section!=='logistics'} aria-labelledby="editor-logistics"><h2 id="editor-logistics">Participación y logística</h2>{commonOutingFields.slice(3).map(inherited)}
+      <section className="card editor-section" hidden={section!=='logistics'} aria-labelledby="editor-logistics"><h2 id="editor-logistics">Participación y logística</h2>{commonOutingFields.slice(4).map(inherited)}
        <label>Plan de trabajo{props.isSeries?' · Dato común':''}<textarea name="request-plan" defaultValue={props.request.plan||''} readOnly={!props.canEditRequest} maxLength={5000}/></label><p className="muted">{props.isSeries?'El plan pertenece a la solicitud de apoyo y se comparte entre sus bloques.':'El plan pertenece a la solicitud de apoyo de esta convocatoria.'}</p>
        <OutingPlaceInformation context={{kind:'outing',id:props.id}} initialPlaceId={props.placeReference?.id} disabled={pending} onApply={(name,value)=>{setPersonal(p=>p.includes(name)?p:[...p,name]);update(name,value);requestAnimationFrame(()=>feedback.changed(name));}}/>
       </section>

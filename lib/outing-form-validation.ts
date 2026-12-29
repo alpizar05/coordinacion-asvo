@@ -1,3 +1,4 @@
+import {activityCategoryError} from './activity-category';
 import {informationInput} from './place-information';
 import {validatePlaceAssociation} from './place-association';
 import {formText as val,scalarInputErrors,textValues} from './form-input';
@@ -20,7 +21,7 @@ export function validatePhoto(form:FormData,{mode='upload',maxBytes=3.75*1024*10
  return {...e,...scalarInputErrors(form,['alt','credit','permission','photoId'])};
 }
 export function validateNewOuting(f:FormData):FieldErrors{
- const e:FieldErrors={};for(const n of ['title','location'])if(!val(f,n)||val(f,n).length>240)e[n]='Completá este campo usando hasta 240 caracteres.';
+ const e:FieldErrors={};if(activityCategoryError(val(f,'category')))e.category=activityCategoryError(val(f,'category'))!;for(const n of ['title','location'])if(!val(f,n)||val(f,n).length>240)e[n]='Completá este campo usando hasta 240 caracteres.';
  if(!val(f,'unit'))e.unit='Seleccioná una unidad.';
  const starts=textValues(f,'starts'),ends=textValues(f,'ends'),ids=textValues(f,'periodId'),seen=new Set();
  if(!starts.length||starts.length>24||starts.length!==ends.length)e.dates='Ingresá entre 1 y 24 periodos completos.';
@@ -42,6 +43,7 @@ export function validateOutingEdit(f:FormData,initial:Record<string,string>,defa
  const e:FieldErrors={},personal=new Set(f.getAll('personal').map(String));
  for(const item of commonOutingFields){const v=!isSeries||personal.has(item.name)?val(f,item.name):defaults[item.name]||'';if(item.required&&!v)e[item.name]='Completá este campo.';else if(v.length>(item.multiline?5000:240))e[item.name]='El texto supera la longitud permitida.';}
  for(const item of outingLogisticsFields)if(val(f,item.name).length>5000)e[item.name]='Usá hasta 5000 caracteres.';
+ if(activityCategoryError(!isSeries||personal.has('category')?val(f,'category'):defaults.category))e.category='Elegí una categoría válida.';
  const starts=val(f,'starts'),ends=val(f,'ends'),mode=val(f,'mode'),capacity=Number(val(f,'capacity'));
  if(!date(starts))e.starts='Indicá un inicio válido.';if(!date(ends)||date(starts)&&ends<starts)e.ends='Indicá un fin igual o posterior al inicio.';if(!['fija','flexible'].includes(mode))e.mode='Seleccioná una modalidad.';
  if((starts!==initial.starts||ends!==initial.ends||mode!==initial.mode)&&!val(f,'dateReason'))e.dateReason='Indicá el motivo del cambio de fechas o modalidad.';
@@ -66,7 +68,7 @@ export function validateOutingEdit(f:FormData,initial:Record<string,string>,defa
  return {...e,...validatePlaceAssociation(f),...informationInput(f).fieldErrors,...outingScalarErrors(f)};
 }
 export function validateManualSeries(f:FormData):FieldErrors{const e:FieldErrors={};if(!val(f,'name')||val(f,'name').length>120)e.name='Indicá un nombre de hasta 120 caracteres.';if(val(f,'description').length>2000)e.description='Usá hasta 2000 caracteres.';if(!f.getAll('outing').length)e.outing='Seleccioná al menos una salida.';return {...e,...outingScalarErrors(f)};}
-export function validateCommonSeries(f:FormData):FieldErrors{const e:FieldErrors={},apply=new Set(f.getAll('apply').map(String));if(!apply.size||[...apply].some(n=>!['support','photos',...commonOutingFields.map(f=>f.name)].includes(n)))e.apply='Seleccioná explícitamente los datos que querés actualizar.';if(val(f,'confirm')!=='on')e.confirm='Confirmá el alcance del cambio.';for(const item of commonOutingFields)if(apply.has(item.name)){if(item.required&&!val(f,item.name))e[item.name]='Completá este campo seleccionado.';else if(val(f,item.name).length>(item.multiline?5000:240))e[item.name]='El texto supera la longitud permitida.';}if(apply.has('support'))for(const item of supportRequestFields)if(val(f,item.name).length>5000)e[item.name]='Usá hasta 5000 caracteres.';if(apply.has('photos')){if(val(f,'commonPlacePhotos')){const p=parsePhotoMetadata(val(f,'commonPlacePhotos'));Object.assign(e,p.fieldErrors);if(!p.photos.length||p.photos.some(p=>p.kind!=='gallery'||!p.place))e.photos='Elegí de una a seis fotos del lugar.';}else if(!val(f,'photoSource'))e.photoSource='Elegí un bloque con portada.';}return {...e,...(apply.has('location')?validatePlaceAssociation(f):{}),...informationInput(f).fieldErrors,...outingScalarErrors(f,false,['block','editableBlock'])};}
+export function validateCommonSeries(f:FormData):FieldErrors{const e:FieldErrors={};if(f.getAll('apply').includes('category')&&activityCategoryError(val(f,'category')))e.category='Elegí una categoría válida.';const apply=new Set(f.getAll('apply').map(String));if(!apply.size||[...apply].some(n=>!['support','photos',...commonOutingFields.map(f=>f.name)].includes(n)))e.apply='Seleccioná explícitamente los datos que querés actualizar.';if(val(f,'confirm')!=='on')e.confirm='Confirmá el alcance del cambio.';for(const item of commonOutingFields)if(apply.has(item.name)){if(item.required&&!val(f,item.name))e[item.name]='Completá este campo seleccionado.';else if(val(f,item.name).length>(item.multiline?5000:240))e[item.name]='El texto supera la longitud permitida.';}if(apply.has('support'))for(const item of supportRequestFields)if(val(f,item.name).length>5000)e[item.name]='Usá hasta 5000 caracteres.';if(apply.has('photos')){if(val(f,'commonPlacePhotos')){const p=parsePhotoMetadata(val(f,'commonPlacePhotos'));Object.assign(e,p.fieldErrors);if(!p.photos.length||p.photos.some(p=>p.kind!=='gallery'||!p.place))e.photos='Elegí de una a seis fotos del lugar.';}else if(!val(f,'photoSource'))e.photoSource='Elegí un bloque con portada.';}return {...e,...(apply.has('location')?validatePlaceAssociation(f):{}),...informationInput(f).fieldErrors,...outingScalarErrors(f,false,['block','editableBlock'])};}
 
 function outingScalarErrors(form:FormData,periods=false,repeated:readonly string[]=[]):FieldErrors{
  const errors=scalarInputErrors(form,[...new Set(form.keys())].filter(name=>![...repeated,...(periods?['starts','ends','periodId']:[]),'copyPhoto','personal','apply','outing','photo','placeCandidate'].includes(name)&&!/^photo-/.test(name)));

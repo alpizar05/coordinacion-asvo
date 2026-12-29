@@ -1,3 +1,4 @@
+import {activityCategoryError} from './activity-category';
 import {selectedPhotoSource,insertSelectedPhoto,type PhotoSource} from './place-photo-sources';
 import {resolvePlaceInformation,writePlaceInformation,copyInformationFields} from './outing-place-information';
 import {resolveOutingPlace,storedPlaceGroup,writeOutingPlace} from './outing-place-association';
@@ -39,10 +40,11 @@ export async function saveOutingEditor(tx:Transaction,id:string,form:FormData,op
  const defaults=request.outing_defaults??outing;
  const updates:Record<string,string|number|boolean|null>={};
  for(const item of commonOutingFields){
-  const value=personal.has(item.name)?(!hasCommonField(request.outing_defaults??{},item.name)&&!form.has(item.name)?String(outing[item.name]??''):field(form,item.name)):String(defaults[item.name]??'');
+  const value=item.name==='category'&&personal.has(item.name)&&!form.has(item.name)?String(outing.category??''):personal.has(item.name)?(!hasCommonField(request.outing_defaults??{},item.name)&&!form.has(item.name)?String(outing[item.name]??''):field(form,item.name)):String(defaults[item.name]??'');
   if(item.required&&!value.trim())invalid(item.name,'Completá este campo.');
   if(value.length>(item.multiline?5000:240))invalid(item.name,'El texto supera la longitud permitida.');
-  updates[item.name]=value;
+  if(item.name==='category'&&activityCategoryError(value))throw new OutingEditError('category','',{category:'Elegí una categoría válida.'});
+  updates[item.name]=item.name==='category'?value||null:value;
  }
  const unit=String(updates.unit);
  if(!options.canOperate(unit))invalid('form','No tenés permiso para gestionar la unidad seleccionada.');

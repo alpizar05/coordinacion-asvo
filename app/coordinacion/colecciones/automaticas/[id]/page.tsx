@@ -1,3 +1,4 @@
+import {activityCategories,activityCategoryLabel} from '../../../../../lib/activity-category';
 import {CommonPhotos} from './common-photos';
 import {CommonInformation} from './common-information';
 import {CommonPlace} from './common-place';
@@ -110,11 +111,11 @@ export default async function AutomaticCollection({ params, searchParams }: {
     </>} sections={[
       {key:'general',label:'Información general',content:<section className="card">      <fieldset disabled={!editableBlocks.length}>
         <legend>Datos de la salida</legend>
-        <div className="grid">{commonOutingFields.slice(0, 3).map(item => item.name==='location'?<CommonPlace key={item.name} id={id} location={String(defaults.location??'')} place={placeReference(request.place_snapshot)}/>:<div key={item.name}>
+        <div className="grid">{commonOutingFields.slice(0, 4).map(item => item.name==='location'?<CommonPlace key={item.name} id={id} location={String(defaults.location??'')} place={placeReference(request.place_snapshot)}/>:<div key={item.name}>
           <label><input type="checkbox" name="apply" value={item.name} /> Actualizar {item.label.toLowerCase()}</label>
           <label>{item.label}{item.name === 'unit'
             ? <select name="unit" defaultValue={defaults.unit}>{units.map(unit => <option key={unit.name}>{unit.name}</option>)}</select>
-            : <input name={item.name} defaultValue={defaults[item.name] ?? ''} />}
+            :item.name==='category'?<select name={item.name} defaultValue={defaults[item.name]??''}><option value="">Sin documentar</option>{activityCategories.map(v=><option key={v} value={v}>{activityCategoryLabel(v)}</option>)}</select>: <input name={item.name} defaultValue={defaults[item.name] ?? ''} />}
           </label>
         </div>)}</div>
       </fieldset></section>},
@@ -128,7 +129,7 @@ export default async function AutomaticCollection({ params, searchParams }: {
       </fieldset></section>},
       {key:'information',label:'Participación y logística',content:<section className="card">      <fieldset >
         <legend>Información para voluntariado</legend>
-        <CommonInformation id={id} placeId={placeReference(request.place_snapshot)?.id} defaults={Object.fromEntries(commonOutingFields.slice(3).map(f=>[f.name,String(defaults[f.name]??'')]))}/>
+        <CommonInformation id={id} placeId={placeReference(request.place_snapshot)?.id} defaults={Object.fromEntries(commonOutingFields.slice(4).map(f=>[f.name,String(defaults[f.name]??'')]))}/>
         <label>Plan de trabajo · Solicitud compartida<textarea name="plan" defaultValue={request.plan ?? ''}/></label><p className="muted">Para aplicar cambios al plan, seleccioná «Actualizar la solicitud compartida» en Solicitud de apoyo.</p>
       </fieldset></section>},
       {key:'photos',label:'Fotos',content:<section className="card">      <fieldset>
@@ -147,13 +148,13 @@ export default async function AutomaticCollection({ params, searchParams }: {
     ]} /> : <>
       <section className="card">
         <h2>Datos de la salida</h2>
-        <dl className="profile-facts">{commonOutingFields.slice(0, 3).map(item =>
+        <dl className="profile-facts">{commonOutingFields.slice(0, 4).map(item =>
           <div key={item.name}><dt>{item.label}</dt><dd>{defaults[item.name] || 'Pendiente'}</dd></div>
         )}</dl>
       </section>
       <section className="card">
         <h2>Información para voluntariado</h2>
-        <dl className="profile-facts">{commonOutingFields.slice(3).map(item =>
+        <dl className="profile-facts">{commonOutingFields.slice(4).map(item =>
           <div key={item.name}><dt>{item.label}</dt><dd className="copy">{defaults[item.name] || 'Pendiente'}</dd></div>
         )}</dl>
         <p>Fotos generales: {photos.total}</p>

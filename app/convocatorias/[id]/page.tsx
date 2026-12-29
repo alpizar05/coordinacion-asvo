@@ -1,3 +1,4 @@
+import {activityCategoryLabel} from '../../../lib/activity-category';
 import {OutingDestinationList} from '../../outing-destination-list';
 import {placeReference} from '../../../lib/place-association';
 import { OutingLogistics } from '../../outing-logistics';
@@ -35,7 +36,7 @@ export default async function Page({ params, searchParams }: {
 }) {
   const { id } = await params;
   if (!uuid(id)) notFound();
-  const [outing] = await sql`select o.title,o.location,o.unit,o.flexible,o.starts::text,o.ends::text,o.requirements,o.logistics,o.transport_details,o.food_details,o.lodging_details,o.request_id,
+  const [outing] = await sql`select o.category,o.title,o.location,o.unit,o.flexible,o.starts::text,o.ends::text,o.requirements,o.logistics,o.transport_details,o.food_details,o.lodging_details,o.request_id,
     o.capacity,(select count(*)::int from registrations where outing_id=o.id and status in ('revisión','confirmada')) as occupied,
     o.status,coalesce(o.registration_deadline,o.starts)::text as deadline,
     coalesce(o.registration_deadline,o.starts) >= ${registrationToday} as accepting,
@@ -83,7 +84,7 @@ export default async function Page({ params, searchParams }: {
         <span className="eyebrow">{outing.unit}</span>
         {!invitation && <div className="actions"><ShareWhatsApp path={`/convocatorias/${id}`} message={`${outing.title} · ${period}`} /></div>}
       </div>
-      <h1>{outing.title}</h1>
+      <h1>{outing.title}</h1>{outing.category&&<p>{activityCategoryLabel(outing.category)}</p>}
       <p>{outing.location}</p>
     </header>
     <div className="outing-layout">

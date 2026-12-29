@@ -1,3 +1,4 @@
+import {activityCategoryError} from './activity-category';
 import {parsePhotoMetadata} from './photo-metadata';
 import {selectedPhotoSource,insertSelectedPhoto,type PhotoSource} from './place-photo-sources';
 import {resolvePlaceInformation,writePlaceInformation,copyInformationFields} from './outing-place-information';
@@ -29,6 +30,7 @@ export async function saveManualSeries(tx:import("./registration").Transaction,s
 }
 
 export async function saveCommonSeries(tx:import("./registration").Transaction,id:string,form:FormData,user:NonNullable<import("./authorization").StaffPrincipal>):Promise<FormResult>{
+  if(form.getAll('apply').includes('category')&&activityCategoryError(field(form,'category')))return {fieldErrors:{category:'Elegí una categoría válida.'}};
   const selected = new Set(form.getAll('apply').map(String));
   const support = selected.has('support');
   const photos = selected.has('photos');
@@ -83,12 +85,12 @@ export async function saveCommonSeries(tx:import("./registration").Transaction,i
       await audit(tx,user.subject,'Actualizó solicitud de apoyo',id);
     }
     if (fields.length) {
-      const updates = Object.fromEntries(fields.map(item => [item.name, field(form, item.name)]));
+      const updates = Object.fromEntries(fields.map(item => [item.name, item.name==='category'?field(form,item.name)||null:field(form, item.name)]));
       // Adding a common logistics key must not turn earlier block-owned conditions into inherited data.
-      for(const item of fields.filter(f=>!hasCommonField(request.outing_defaults??{},f.name))){const own=blocks.filter(b=>!b.outing_overrides.includes(item.name));if(own.length){await tx`update outings set outing_overrides=array_append(outing_overrides,${item.name}) where id=any(${own.map(b=>b.id)}::uuid[])`;await audit(tx,user.subject,'Conservó logística propia de bloques',id,JSON.stringify({field:item.name,blocks:own.map(b=>b.id)}));}}
+      for(const item of fields.filter(f=>f.name!=='category'&&!hasCommonField(request.outing_defaults??{},f.name))){const own=blocks.filter(b=>!b.outing_overrides.includes(item.name));if(own.length){await tx`update outings set outing_overrides=array_append(outing_overrides,${item.name}) where id=any(${own.map(b=>b.id)}::uuid[])`;await audit(tx,user.subject,'Conservó logística propia de bloques',id,JSON.stringify({field:item.name,blocks:own.map(b=>b.id)}));}}
       await tx`update requests set outing_defaults=coalesce(outing_defaults,'{}'::jsonb) || ${tx.json(updates)} where id=${id}`;
       for (const item of fields) {
-        const inheriting = editable.filter(block => hasCommonField(request.outing_defaults??{},item.name)&&!block.outing_overrides.includes(item.name));
+        const inheriting = editable.filter(block => (item.name==='category'||hasCommonField(request.outing_defaults??{},item.name))&&!block.outing_overrides.includes(item.name));
         await tx`update outings set ${tx({ [item.name]: updates[item.name] })}
           where id=any(${inheriting.map(block => block.id)}::uuid[])`;
       }

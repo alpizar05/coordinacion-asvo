@@ -51,7 +51,7 @@ async function placeGroup(tx:Tx,r:ManagedRow):Promise<PlaceGroup>{
 function reference(s:PlaceSnapshot):PlaceReference{return {id:s.placeId,name:s.name,version:s.version,label:s.label,path:s.path.map(p=>({id:p.id,name:p.name})),...(s.destinations?.length?{destinations:s.destinations.map(reference)}:{})};}
 export async function getHistoricalManagement(db:Db,user:StaffPrincipal,id:string):Promise<{data:HistoricalManagementView;error?:never}|{error:string;data?:never}>{
  if(!historicalId(id))return {error:'El registro no es válido.'};
- try{return {data:await db.begin('read only',async tx=>{await authorize(tx,user);const r=await row(tx,id);if(!editable(r.entity))fail('El registro no admite edición.');const group=r.entity==='inscripciones'?null:await placeGroup(tx,r);
+ try{return {data:await db.begin('read only',async tx=>{await authorize(tx,user);const r=await row(tx,id);if(!editable(r.entity))fail('El registro no admite edición.');const group=await placeGroup(tx,r);
  const units=await tx<{name:string}[]>`select name from units order by name`,events=await tx<ManagementEvent[]>`select operation,reason,after_version::text version,happened_at::text at from asvo_history.management_events where record_id=${id} order by after_version desc limit 30`;
  return {historicalCompleted:r.historical_completed,id:r.id,entity:r.entity,scope:r.scope,sourceRevision:r.revision_id,version:r.management_version,current:currentValues(r),original:Object.fromEntries([...historicalEditFields[r.entity],'estado','es_70'].map(k=>[k,historicalValue(r.original_raw,k)])),outingId:r.outing_id,place:group?.place_snapshot?reference(group.place_snapshot):null,units:units.map(u=>u.name),events,queueEnteredAt:r.queue_entered_at?.toISOString()??null};})};}
  catch(e){return {error:e instanceof ManagementFailure?e.feedback.error||'Revisá los datos.':'No se pudo abrir la gestión. Comprobá que la migración 0015 esté aplicada en el entorno local.'};}
@@ -106,8 +106,9 @@ export async function manageHistorical(db:Db,user:StaffPrincipal,form:FormData,n
    const outing=r.entity==='salidas'?r:r.outing_id?await row(tx,r.outing_id):null;
    if(op==='editar'){
     const parsed=validateHistoricalEdit(form,r.entity,currentValues(r));if(Object.keys(parsed.errors).length)fieldsFail(parsed.errors);patch=parsed.patch;
+    if(r.entity==='inscripciones'&&r.scope==='principal'&&patch.lugar!==undefined)fieldsFail({lugar:'El lugar de esta inscripción corresponde a su salida; gestioná el destino desde ella.'});
     if(patch.unidad&&patch.unidad!==historicalValue(r.original_raw,'unidad')&&!(await tx`select 1 from units where name=${patch.unidad}`).length)fieldsFail({unidad:'Elegí una unidad existente o conservá el literal conciliado.'});
-    if(r.entity!=='inscripciones'){
+    if(r.entity!=='inscripciones'||r.scope==='reserva'){
      const location=patch.lugar!==undefined?patch.lugar??'':value(r,'lugar')??'',mode=formText(form,'placeMode')||'keep';
      if(mode!=='keep'&&location.length>240)fieldsFail({lugar:'Usá hasta 240 caracteres para una nueva asociación de lugar.'});
      const resolved=await resolveOutingPlace(tx,{actor,context:{kind:'historical',id:r.id},form,current:await placeGroup(tx,r),location});

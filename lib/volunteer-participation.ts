@@ -11,7 +11,7 @@ export async function volunteerParticipations(volunteerId: string) {
         jsonb_agg(e.evidence_entry order by e.report_id) as snapshot
       from volunteer_attendance_evidence e where e.volunteer_id=${volunteerId} group by e.outing_id
     )
-    select r.id,r.outing_id,o.title,o.unit,r.starts::text,r.ends::text,o.starts::text as outing_start,o.ends::text as outing_end,
+    select o.category,r.id,r.outing_id,o.title,o.unit,r.starts::text,r.ends::text,o.starts::text as outing_start,o.ends::text as outing_end,
       r.status,o.status as outing_status,o.flexible,r.details->>'historical_participation' as historical_participation,
       (r.status='confirmada' and r.details->'assigned70'='true'::jsonb) is true as assigned70,
       exists(select 1 from outing_reports p join registrations lead on lead.id=p.lead_registration_id

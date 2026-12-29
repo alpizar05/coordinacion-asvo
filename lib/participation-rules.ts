@@ -1,5 +1,5 @@
 export type ParticipationRow = {
-  id:string; outing_id:string; title:string; unit:string; starts:string; ends:string;
+  category?:string|null;id:string; outing_id:string; title:string; unit:string; starts:string; ends:string;
   outing_start:string; outing_end:string; status:string; outing_status:string; flexible:boolean;
   historical_participation?: string | null;
   resolution?:string | null; resolution_stale?:boolean; assigned70:boolean; lead_report:boolean; pending_report:boolean; attended:boolean; absent:boolean;
@@ -20,7 +20,7 @@ export function participationResult(row: ParticipationRow) {
   return 'Asistencia pendiente de confirmar';
 }
 export function participationSummary(rows: ParticipationRow[]) {
-  const confirmed = rows.filter(row => row.attended && !row.absent);
+  const confirmed = rows.filter(row => row.category!=='curso' && row.attended && !row.absent);
   const last = [...confirmed].sort((a,b)=>b.outing_start.localeCompare(a.outing_start) || b.outing_id.localeCompare(a.outing_id))[0];
   return {
     attended: new Set(confirmed.map(row=>row.outing_id)).size,

@@ -479,3 +479,5 @@ El [plan final de producción de Lugares e historia](docs/plan-final-produccion-
 Las [asociaciones explícitas de cancelaciones históricas](docs/vinculos-cancelaciones-historicas.md) conservan originales y estados, sin crear inscripciones ni consumir cupos.
 
 Las [solicitudes históricas no concretadas](docs/salidas-no-concretadas.md) agrupan periodos superpuestos autorizados, preservan cancelaciones y desconocidos y no acreditan participación.
+
+La [categoría Curso y la corrección Pico Blanco](docs/ajuste-curso-pico-blanco.md) separan formación de voluntariado, conservando originales y cancelaciones individuales.

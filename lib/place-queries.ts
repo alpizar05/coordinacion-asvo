@@ -44,7 +44,7 @@ export async function authorizePlaceSelection(tx:Transaction,user:StaffPrincipal
  const p=await placePrincipal(tx,user);
  if(!inputObject(context))placeFail('Falta un contexto autorizado de convocatoria.');
  if(context.kind==='historical'){
-  if(Object.keys(context).some(k=>!['kind','id'].includes(k))||!historicalId(context.id)||!allows(p,'history.manage')||!(await tx`select 1 from asvo_history.records where id=${context.id} and entity in('convocatorias','salidas')`).length)placeFail('No tenés permiso para seleccionar lugares de ese registro histórico.');
+  if(Object.keys(context).some(k=>!['kind','id'].includes(k))||!historicalId(context.id)||!allows(p,'history.manage')||!(await tx`select 1 from asvo_history.records where id=${context.id} and (entity in('convocatorias','salidas') or (entity='inscripciones' and exists(select 1 from asvo_history.reserve_members m where m.record_id=${context.id})))`).length)placeFail('No tenés permiso para seleccionar lugares de ese registro histórico.');
  }else if(context.kind==='create'){
   if(Object.keys(context).some(k=>!['kind','unit'].includes(k))||typeof context.unit!=='string'||!context.unit||!allows(p,'places.select',{unit:context.unit})||!allows(p,'outings.create',{unit:context.unit})||!(await tx`select 1 from units where name=${context.unit}`).length)placeFail('No tenés permiso para seleccionar un lugar en esa unidad.');
  }else if(context.kind==='outing'){

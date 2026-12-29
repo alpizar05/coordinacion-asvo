@@ -26,9 +26,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   if (admin && !operates) redirect('/coordinacion/administracion');
   const units = await sql`select name from units order by name`;
   const available = units.filter(unit => general || scopes.includes(unit.name));
-  const outings = await sql<OutingRow[]>`select id,title,location,unit,status,listed,starts::text,ends::text from outings
+  const outings = await sql<OutingRow[]>`select id,title,location,unit,category,status,listed,starts::text,ends::text from outings
     where ${general} or unit=any(${scopes}::text[]) order by starts desc`;
-  if(general&&showHistoricalWorkspace(query.vista,outings.length,['salidaBuscar','salidaUnidad','salidaEstado','salidaAcceso','serieBuscar'].some(k=>query[k]!==undefined)))return <HistoricalWorkspacePage user={user} workspace="convocatorias" query={query}/>;
+  if(general&&showHistoricalWorkspace(query.vista,outings.length,['salidaCategoria','salidaBuscar','salidaUnidad','salidaEstado','salidaAcceso','serieBuscar'].some(k=>query[k]!==undefined)))return <HistoricalWorkspacePage user={user} workspace="convocatorias" query={query}/>;
   const collections = operates ? await sql<CollectionRow[]>`
     with scoped_outings as (
       select id,request_id,title,starts,

@@ -2,6 +2,7 @@ export const commonOutingFields = [
   { name: 'title', label: 'Título', multiline: false, required: true },
   { name: 'location', label: 'Estación o lugar', multiline: false, required: true },
   { name: 'unit', label: 'Unidad responsable', multiline: false, required: true },
+  { name: 'category', label: 'Categoría', multiline: false, required: false },
   { name: 'requirements', label: 'Requisitos', multiline: true, required: false },
   { name: 'logistics', label: 'Logística', multiline: true, required: false },
   { name: 'transport_details', label: 'Transporte', multiline: true, required: false },
@@ -18,4 +19,4 @@ export const supportRequestFields = [
 ] as const;
 
 /** Earlier transport/food/lodging were block-owned. Absence of a common key preserves that contract. */
-export function hasCommonField(defaults:Record<string,unknown>,name:string){return !['transport_details','food_details','lodging_details'].includes(name)||Object.hasOwn(defaults,name);}
+export function hasCommonField(defaults:Record<string,unknown>,name:string){return !['category','transport_details','food_details','lodging_details'].includes(name)||Object.hasOwn(defaults,name);}

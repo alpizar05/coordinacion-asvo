@@ -1,3 +1,4 @@
+import {activityCategoryLabel} from '../../../../lib/activity-category';
 import {cancelledHistoricalForOuting} from '../../../../lib/historical-queries';
 import {HistoricalTable} from '../../archivo/table';
 import {hasCommonField} from '../../../../lib/collection-fields';
@@ -180,7 +181,7 @@ export default async function Page({params,searchParams}: {params:Promise<{id:st
     <h2>Información para voluntariado</h2>
     {editing ? <form action={manageOuting.bind(null,id)}>
       <div className="grid">
-        {commonOutingFields.slice(3).map(inheritedField)}
+        {commonOutingFields.slice(4).map(inheritedField)}
         {outingLogisticsFields.map(item => <label key={item.name}>{item.label} del bloque<textarea name={item.name} defaultValue={outing[item.name] ?? ''} placeholder={item.placeholder} maxLength={5000} /></label>)}
       </div>
       <p>Sin marcar Personalizar, se usa el dato general. Transporte, alimentación y hospedaje son específicos de este bloque.</p>
@@ -337,6 +338,7 @@ export default async function Page({params,searchParams}: {params:Promise<{id:st
     {series && <p className="outing-parent-series"><span>Convocatoria en serie</span><Link href={series.href}>{series.label} <span aria-hidden="true">→</span></Link></p>}
     <dl className="profile-facts" hidden={editing}>
       <div><dt>Lugar</dt><dd>{outing.location}</dd></div>
+      <div><dt>Categoría</dt><dd>{activityCategoryLabel(outing.category)}</dd></div>
       <div><dt>Unidad</dt><dd>{outing.unit||'No documentada'}</dd></div>
       <div><dt>Fechas</dt><dd>{displayDate(outing.first_day)} al {displayDate(outing.last_day)}</dd></div>
       <div><dt>Modalidad</dt><dd>{outing.flexible===null?'No documentada':outing.flexible ? 'Fechas flexibles' : 'Fechas fijas'}</dd></div>

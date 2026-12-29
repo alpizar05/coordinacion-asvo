@@ -1,4 +1,5 @@
 'use client';
+import {activityCategories,activityCategoryLabel} from '../../lib/activity-category';
 
 import { compactParticipationDates } from '../../lib/participation-dates';
 
@@ -9,7 +10,7 @@ import { TableFilters } from './table-filters';
 
 
 export type OutingRow = {
-  id: string; title: string; location: string; unit: string|null;
+  category?:string|null;id: string; title: string; location: string; unit: string|null;
   starts: string; ends: string; status: string; listed: boolean;
 };
 
@@ -26,6 +27,7 @@ const normalize = (value: string) => value.toLowerCase().normalize('NFD').replac
 
 export function OutingsTable({ outings }: { outings: OutingRow[] }) {
   const criteria=useTableCriteria();
+  const category=criteria.get('salidaCategoria');
   const query=criteria.get('salidaBuscar'),unit=criteria.get('salidaUnidad'),status=criteria.get('salidaEstado','abierta'),access=criteria.get('salidaAcceso');
   const setQuery=(value:string)=>criteria.set({salidaBuscar:value}),setUnit=(value:string)=>criteria.set({salidaUnidad:value}),setStatus=(value:string)=>criteria.set({salidaEstado:value}),setAccess=(value:string)=>criteria.set({salidaAcceso:value});
   const [column,direction]=criteria.get('salidaOrden','starts:desc').split(':');
@@ -35,7 +37,7 @@ export function OutingsTable({ outings }: { outings: OutingRow[] }) {
   const statuses = [...new Set(['abierta', ...outings.map(row => row.status)])].sort(collator.compare);
   const search = normalize(query.trim());
   const rows = outings.filter(row =>
-    (!unit || row.unit === unit) &&
+    (!category||row.category===category)&&(!unit || row.unit === unit) &&
     (!status || row.status === status) &&
     (!access || visibility(row.listed) === access) &&
     normalize(`${row.title} ${row.location}`).includes(search)
@@ -48,8 +50,9 @@ export function OutingsTable({ outings }: { outings: OutingRow[] }) {
   });
 
   return <><NavigationResults revision={outings}/>
-    <div className="coordination-table-toolbar"><TableFilters title="Filtrar convocatorias" active={!!(query || unit || status || access)}><div className="outings-filters">
+    <div className="coordination-table-toolbar"><TableFilters title="Filtrar convocatorias" active={!!(category || query || unit || status || access)}><div className="outings-filters">
       <label>Buscar<input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Título o lugar" /></label>
+      <label>Categoría<select value={category} onChange={e=>criteria.set({salidaCategoria:e.target.value})}><option value="">Todas</option>{activityCategories.map(v=><option key={v} value={v}>{activityCategoryLabel(v)}</option>)}</select></label>
       <label>Unidad<select value={unit} onChange={event => setUnit(event.target.value)}>
         <option value="">Todas</option>{units.map(value => <option key={value}>{value}</option>)}
       </select></label>
@@ -73,12 +76,13 @@ export function OutingsTable({ outings }: { outings: OutingRow[] }) {
     </label></TableFilters>
     <p role="status">{rows.length} de {outings.length} convocatorias</p></div>
     <ActiveFilters label="Filtros activos de convocatorias" chips={[
+      ...(category?[{key:'category',label:activityCategoryLabel(category),description:'Categoría',remove:()=>criteria.set({salidaCategoria:''})}]:[]),
       ...(query.trim() ? [{key:'search',label:`Búsqueda: ${query.trim()}`,description:'Búsqueda',remove:() => setQuery('')}] : []),
       ...(unit ? [{key:'unit',label:unit,description:'Unidad',remove:() => setUnit('')}] : []),
       ...(status ? [{key:'status',label:status,description:'Estado',remove:() => setStatus('')}] : []),
       ...(access ? [{key:'access',label:access,description:'Visibilidad',remove:() => setAccess('')}] : []),
-    ]} reset={query || unit || access || status !== 'abierta' ? () => {
-      setQuery(''); setUnit(''); setAccess(''); setStatus('abierta');
+    ]} reset={category || query || unit || access || status !== 'abierta' ? () => {
+      criteria.set({salidaCategoria:''}); setQuery(''); setUnit(''); setAccess(''); setStatus('abierta');
     } : undefined} />
     <div className="outings-scroll" tabIndex={0} role="region" aria-label="Tabla de convocatorias">
       <table className="outings-table coordination-compact-table compact-outings" data-navigation-list="outings">
@@ -89,7 +93,7 @@ export function OutingsTable({ outings }: { outings: OutingRow[] }) {
           </th>;
         })}</tr></thead>
         <tbody>{rows.map(row => <tr id={`salida-${row.id}`} key={row.id}>
-          <th scope="row"><ContextDetailLink anchor={`salida-${row.id}`} href={`/coordinacion/salidas/${row.id}`}>{row.title}</ContextDetailLink></th>
+          <th scope="row"><ContextDetailLink anchor={`salida-${row.id}`} href={`/coordinacion/salidas/${row.id}`}>{row.title}</ContextDetailLink>{row.category&&<small>{activityCategoryLabel(row.category)}</small>}</th>
           <td data-label="Lugar" className={row.location === row.title ? 'compact-duplicate-location' : undefined}>{row.location}</td><td data-label="Unidad">{row.unit||'Unidad no documentada'}</td><td data-label="Inicio" className="table-date"><span className="compact-desktop-only">{date(row.starts)}</span><span className="compact-mobile-only">{compactParticipationDates(row.starts,row.ends)}</span></td><td data-label="Fin" className="table-date">{date(row.ends)}</td>
           <td data-label="Estado"><span className="pill" data-status={row.status}>{row.status}</span></td><td data-label="Visibilidad">{visibility(row.listed)}</td>
         </tr>)}

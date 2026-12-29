@@ -77,5 +77,8 @@ try{
  const clear=await editor(tourId);clear.set('placeMode','detach');clear.set('placeConfirm','on');await edit(tourId,clear);ok((await read(tourId)).place_snapshot===null&&!(await sql`select 1 from outings_place_destinations where owner_id=${tourId}`).length,'explicit detach clears all destinations and retains free text');
  await sql`delete from outings where id=${tourId}`;ok(!(await sql`select 1 from outings_place_destinations where owner_id=${tourId}`).length,'owner deletion respects derived index cascade');
  ok((await sql`select count(*)::int n from registration_mail_outbox`)[0].n===0,'multiple destinations do not notify');
+ const course=creation('Curso ficticio de categoría');course.set('category','curso');await create(course);const [courseRow]=await sql`select id,category from outings where title='Curso ficticio de categoría'`;ok(courseRow.category==='curso','course category persisted independently from unit');
+ const oldEditor=await editor(courseRow.id);await edit(courseRow.id,oldEditor);ok((await read(courseRow.id)).category==='curso','legacy editor omission preserves known category');
+ const invalidCategory=await editor(courseRow.id);invalidCategory.set('category','otra');await assert.rejects(()=>edit(courseRow.id,invalidCategory),e=>!!e.fieldErrors?.category);ok((await read(courseRow.id)).category==='curso','invalid category does not clear course');
  console.log(JSON.stringify({suite:'place-associations',checks,disposable:true,providers:'blocked by runner'}));
 }finally{await sql.end();}

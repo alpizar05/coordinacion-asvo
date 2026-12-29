@@ -1,14 +1,15 @@
+import {activityCategoryError} from './activity-category';
 import type {FieldErrors} from './form-result';
 import {formText,scalarInputErrors} from './form-input';
 import {validFormDate,validFormTimestamp} from './form-dates.mjs';
 export type ManagedHistoricalEntity='convocatorias'|'salidas'|'inscripciones';
 export type HistoricalValues=Record<string,string|null>;
 export const historicalEditFields:Record<ManagedHistoricalEntity,readonly string[]>={
- convocatorias:['titulo','organizacion_solicitante','contacto_nombre','contacto_correo','contacto_telefono','lugar','unidad','actividad','plan_trabajo','requisitos','logistica_general'],
- salidas:['titulo','lugar','unidad','inicio','fin','cupo','fechas_flexibles','visibilidad','limite_inscripcion','requisitos','logistica','transporte','alimentacion','hospedaje'],
- inscripciones:['llegada','regreso','recibida_en','transporte_propio','espacios_ofrecidos','restricciones_alimentarias','observaciones','interes_70'],
+ convocatorias:['categoria','titulo','organizacion_solicitante','contacto_nombre','contacto_correo','contacto_telefono','lugar','unidad','actividad','plan_trabajo','requisitos','logistica_general'],
+ salidas:['categoria','titulo','lugar','unidad','inicio','fin','cupo','fechas_flexibles','visibilidad','limite_inscripcion','requisitos','logistica','transporte','alimentacion','hospedaje'],
+ inscripciones:['categoria','lugar','llegada','regreso','recibida_en','transporte_propio','espacios_ofrecidos','restricciones_alimentarias','observaciones','interes_70'],
 };
-export const historicalFieldLabels:Record<string,string>={titulo:'Título',organizacion_solicitante:'Organización solicitante',lugar:'Lugar',unidad:'Unidad',actividad:'Actividad',plan_trabajo:'Plan de trabajo',requisitos:'Requisitos',logistica_general:'Logística general',inicio:'Inicio',fin:'Fin',cupo:'Cupo',fechas_flexibles:'Modalidad de fechas',visibilidad:'Visibilidad',limite_inscripcion:'Fecha límite de inscripción',logistica:'Logística',transporte:'Transporte',alimentacion:'Alimentación',hospedaje:'Hospedaje',llegada:'Llegada',regreso:'Regreso',recibida_en:'Recepción documentada (ISO con zona horaria)',transporte_propio:'Transporte propio',espacios_ofrecidos:'Espacios ofrecidos',restricciones_alimentarias:'Restricciones alimentarias',observaciones:'Observaciones',interes_70:'Interés en ser 70',estado:'Estado inicial de gestión',reason:'Motivo del cambio',placeId:'Lugar seleccionado',placeConfirm:'Confirmación del lugar',approveDates:'Aprobación de fechas'};
+export const historicalFieldLabels:Record<string,string>={categoria:'Categoría',titulo:'Título',organizacion_solicitante:'Organización solicitante',lugar:'Lugar',unidad:'Unidad',actividad:'Actividad',plan_trabajo:'Plan de trabajo',requisitos:'Requisitos',logistica_general:'Logística general',inicio:'Inicio',fin:'Fin',cupo:'Cupo',fechas_flexibles:'Modalidad de fechas',visibilidad:'Visibilidad',limite_inscripcion:'Fecha límite de inscripción',logistica:'Logística',transporte:'Transporte',alimentacion:'Alimentación',hospedaje:'Hospedaje',llegada:'Llegada',regreso:'Regreso',recibida_en:'Recepción documentada (ISO con zona horaria)',transporte_propio:'Transporte propio',espacios_ofrecidos:'Espacios ofrecidos',restricciones_alimentarias:'Restricciones alimentarias',observaciones:'Observaciones',interes_70:'Interés en ser 70',estado:'Estado inicial de gestión',reason:'Motivo del cambio',placeId:'Lugar seleccionado',placeConfirm:'Confirmación del lugar',approveDates:'Aprobación de fechas'};
 export const historyDateFields=new Set(['inicio','fin','limite_inscripcion','llegada','regreso']);
 Object.assign(historicalFieldLabels,{contacto_nombre:'Contacto solicitante',contacto_correo:'Correo del contacto',contacto_telefono:'Teléfono del contacto',es_70:'Asignación de 70'});
 export const historyBooleanFields=new Set(['fechas_flexibles','transporte_propio','interes_70']);
@@ -20,6 +21,7 @@ export function validateHistoricalEdit(form:FormData,entity:ManagedHistoricalEnt
   patch[name]=value;
   if(value===null&&current[name]!==null&&current[name]!==undefined&&formText(form,'clear_'+name)!=='on')errors[name]='Confirmá que querés dejar este dato sin documentar.';
   if(value&&value.length>(['titulo','unidad','organizacion_solicitante','observaciones','restricciones_alimentarias'].includes(name)?500:20000))errors[name]='El texto supera el tamaño permitido.';
+  if(name==='categoria'&&activityCategoryError(value))errors[name]=activityCategoryError(value)!;
   if(value&&historyDateFields.has(name)&&!validFormDate(value))errors[name]='Ingresá una fecha real.';
   if(value&&name==='recibida_en'&&!validFormTimestamp(value))errors[name]='Usá una fecha y hora ISO válida con zona horaria, sin inferir la recepción original.';
   if(value&&name==='contacto_correo'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))errors[name]='Ingresá un correo válido.';

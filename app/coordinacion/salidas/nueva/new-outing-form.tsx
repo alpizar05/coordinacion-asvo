@@ -1,4 +1,5 @@
 'use client';
+import {activityCategories,activityCategoryLabel} from '../../../../lib/activity-category';
 import {loadBoundPlacePhotos} from '../../place-photo-gallery';
 
 import {OutingPlaceInformation} from '../../outing-place-information';
@@ -21,7 +22,7 @@ import {checkedFormResult,type FieldErrors} from '../../../../lib/form-result';
 import { OutingPeriods, type OutingPeriod } from '../../outing-periods';
 
 export type OutingTemplate = {
-  placeReference?:PlaceReference|null;placeSourceVersion?:string;
+  category?:string|null;placeReference?:PlaceReference|null;placeSourceVersion?:string;
   id: string; request_id: string; title: string; location: string; unit: string;
   starts: string; ends: string; flexible: boolean; capacity: number; listed: boolean;
   requirements: string | null; logistics: string | null; transport_details: string; food_details: string; lodging_details: string; registration_deadline: string | null;
@@ -60,6 +61,7 @@ export function NewOutingForm({ clone, gallery, templates, units }: {
   const [periods, setPeriods] = useState<OutingPeriod[]>([{ id: 1, start: '', end: '' }]);
   const [locationText,setLocationText]=useState(clone?.location??'');
   const [title, setTitle] = useState(clone?.title ?? '');
+  const [category,setCategory]=useState(clone?.category??'');
   const [unit, setUnit] = useState(clone?.unit ?? defaultUnit);
   const [capacity, setCapacity] = useState(clone ? String(clone.capacity) : '');
   const [visibility, setVisibility] = useState(clone && !clone.listed ? 'privada' : 'publica');
@@ -122,6 +124,7 @@ export function NewOutingForm({ clone, gallery, templates, units }: {
       const source = templates.find(row => row.request_id === value);
       setPeriods([{ id: 1, start: source?.starts ?? '', end: source?.ends ?? '' }]);
       setTitle(source?.title ?? '');setLocationText(source?.location??'');
+      setCategory(source?.category??'');
       setUnit(source?.unit ?? defaultUnit);
       setCapacity(source ? String(source.capacity) : '');
       setDeadline(source?.registration_deadline ?? '');
@@ -143,6 +146,7 @@ export function NewOutingForm({ clone, gallery, templates, units }: {
     <div className="grid"><div><label>Título<input name="title" value={title} onChange={event => setTitle(event.target.value)} required/></label></div><div><label>Estación o lugar<input name="location" value={locationText} onChange={e=>setLocationText(e.target.value)} required/></label></div><label>Unidad<select name="unit" value={unit} onChange={event => setUnit(event.target.value)}>{units.map(unit => <option key={unit}>{unit}</option>)}</select></label></div>
     </section>
     <section className="new-outing-section" hidden={section!=='general'} aria-labelledby="support-request-title">
+    <label>Categoría<select name="category" value={category} disabled={pending} onChange={e=>{setCategory(e.target.value);setDirty(true);}}><option value="">Sin documentar</option>{activityCategories.map(v=><option key={v} value={v}>{activityCategoryLabel(v)}</option>)}</select></label>
     <OutingPlacePicker key={selected} context={{kind:'create',unit}} initial={template?.placeReference} sourceVersion={template?.placeSourceVersion} location={locationText} onLocation={value=>{setLocationText(value);setDirty(true);}}/>
     <h2 id="support-request-title">Solicitud de apoyo</h2>
     {template && <p>Los datos del pedido se muestran como referencia. Los datos de la salida se pueden editar.</p>}

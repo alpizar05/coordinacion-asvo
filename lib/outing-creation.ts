@@ -1,3 +1,4 @@
+import {activityCategoryError} from './activity-category';
 import {selectedPhotoSource,insertSelectedPhoto,type PhotoSource} from './place-photo-sources';
 import {placePhotoFormSelection} from './place-photo-types';
 import {PhotoMutationError} from './photo-result';
@@ -89,18 +90,20 @@ export async function saveOutingCreation(tx:Transaction,form:FormData,user:NonNu
   if (cloneId && !uuid(cloneId)) invalid('El bloque de origen no está disponible.');
 
     const selected = field(form,'request');
-    const [source] = cloneId ? await tx`select request_id,unit,outing_overrides,place_id,place_snapshot,place_information,location from outings where id=${cloneId} for share` : [];
+    const [source] = cloneId ? await tx`select request_id,unit,category,outing_overrides,place_id,place_snapshot,place_information,location from outings where id=${cloneId} for share` : [];
     if (cloneId && (!source || source.request_id !== selected || !canOperate(user,source.unit))) {
       invalid('El bloque de origen no está disponible.');
     }
     let requestId = selected;
-    const values = { title, location, unit, requirements: field(form,'requirements'), logistics: field(form,'logistics'),transport_details:field(form,'transport_details'),food_details:field(form,'food_details'),lodging_details:field(form,'lodging_details') };
+    const values = { title, location, unit,category:field(form,'category')||null, requirements: field(form,'requirements'), logistics: field(form,'logistics'),transport_details:field(form,'transport_details'),food_details:field(form,'food_details'),lodging_details:field(form,'lodging_details') };
     const newRequest = !uuid(selected);
     if(!newRequest&&!(await tx`select 1 from outings where request_id=${selected} and unit=${unit}`).length&&!canOperate(user))throw new Error('Solicitud fuera de tu unidad.');
     const selectedSources=new Map<string,PhotoSource>();
     for(const id of photoIds){let selection;try{selection=placePhotoFormSelection(form,`copyPlace-${id}`);}catch{throw new PhotoMutationError('Revisá la foto del lugar.',{[`existing-${id}-photoId`]:'Volvé a seleccionar el origen.'});}selectedSources.set(id,await selectedPhotoSource(tx,user,{kind:'create',unit},id,selection));}
     const selectedPhotos=[...selectedSources.values()].map(p=>({id:p.id,version:p.version,kind:p.kind}));
     const [general] = newRequest?[{outing_defaults:values,place_information:{}}]:await tx`select outing_defaults,organization,contact,area,activity,plan,outing_photos_initialized,place_id,place_snapshot,place_information from requests where id=${requestId} for update`;
+    if(!form.has('category'))values.category=source?.category??general?.outing_defaults?.category??null;
+    if(activityCategoryError(values.category))throw new OutingCreationError('',undefined,{category:'Elegí una categoría válida.'});
     if(!general)invalid('La solicitud de apoyo ya no está disponible.');
     if (cloneId) {
       const existing = await tx`select starts::text,ends::text from outings where request_id=${requestId}`;
@@ -128,8 +131,8 @@ export async function saveOutingCreation(tx:Transaction,form:FormData,user:NonNu
     const status=initialTransition.status;
     const created: string[] = [];
     for (const {start,end} of periods) {
-      const [outing] = await tx`insert into outings(request_id,title,location,unit,starts,ends,flexible,capacity,requirements,logistics,transport_details,food_details,lodging_details,status,listed,registration_deadline,outing_overrides)
-        values (${requestId},${title},${location},${unit},${start},${end},${field(form,'flexible') === 'on'},
+      const [outing] = await tx`insert into outings(request_id,title,location,unit,category,starts,ends,flexible,capacity,requirements,logistics,transport_details,food_details,lodging_details,status,listed,registration_deadline,outing_overrides)
+        values (${requestId},${title},${location},${unit},${values.category},${start},${end},${field(form,'flexible') === 'on'},
         ${capacity},${field(form,'requirements')},${field(form,'logistics')},${field(form,'transport_details')},${field(form,'food_details')},${field(form,'lodging_details')},${status},${listed},${deadline || start},${newRequest ? [] : [...overrides, 'photos']}) returning id`;
       await writeOutingPlace(tx,'outing',outing.id,{place_id:null,place_snapshot:null,location},association.group,user.subject);
       await writePlaceInformation(tx,'outing',outing.id,{},info.information,user.subject);

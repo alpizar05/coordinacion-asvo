@@ -1,12 +1,12 @@
 const detailPattern = /^\/coordinacion\/(?:(?:registro|lugares)\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|(?:archivo|convocatorias|salidas|inscripciones|informes|revisiones)\/[0-9a-f]{64}|salidas\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?:\/resumen)?|colecciones\/(?:automaticas|manuales)\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/;
 const criteria: Record<string, string[]> = {
   '/coordinacion': ['unidad','dias','pestana'],
-  '/coordinacion/inscripciones': ['estado','unidad','desde','hasta','vista','buscar','tipo','ambito','pagina','relacion'],
-  '/coordinacion/informes': ['estado','unidad','desde','hasta','vista','buscar','tipo','ambito','pagina','relacion'],
-  '/coordinacion/archivo':['buscar','tipo','ambito','desde','hasta','pagina','relacion'],
+  '/coordinacion/inscripciones': ['estado','unidad','desde','hasta','vista','categoria','buscar','tipo','ambito','pagina','relacion'],
+  '/coordinacion/informes': ['estado','unidad','desde','hasta','vista','categoria','buscar','tipo','ambito','pagina','relacion'],
+  '/coordinacion/archivo':['categoria','buscar','tipo','ambito','desde','hasta','pagina','relacion'],
   '/coordinacion/lugares': ['buscar','tipo','estado','pagina'],
   '/coordinacion/registro': ['buscar','unidad','pagina'],
-  '/coordinacion/convocatorias': ['vista','buscar','tipo','ambito','desde','hasta','pagina','relacion','salidaBuscar','salidaUnidad','salidaEstado','salidaAcceso','salidaOrden','serieBuscar','serieTipo','serieDisponibilidad'],
+  '/coordinacion/convocatorias': ['vista','categoria','buscar','tipo','ambito','desde','hasta','pagina','relacion','salidaCategoria','salidaBuscar','salidaUnidad','salidaEstado','salidaAcceso','salidaOrden','serieBuscar','serieTipo','serieDisponibilidad'],
 };
 /** Explicit route/criteria allowlist. Never retain tokens, messages or nested return URLs. */
 export function navigationDestination(value: string): string | null {
@@ -15,7 +15,7 @@ export function navigationDestination(value: string): string | null {
   const url = new URL(value, 'https://asvo.invalid');
   if (url.origin !== 'https://asvo.invalid') return null;
   const keys = criteria[url.pathname] ?? (detailPattern.test(url.pathname)
-    ? /\/[a-f0-9]{64}$/.test(url.pathname) ? ['buscar','tipo','ambito','desde','hasta','pagina','relacion'] : url.pathname.includes('/registro/') ? ['seccion','archivoPagina'] : url.pathname.endsWith('/resumen') ? ['informe'] : ['estado','pestana','desglose'] : null);
+    ? /\/[a-f0-9]{64}$/.test(url.pathname) ? ['categoria','buscar','tipo','ambito','desde','hasta','pagina','relacion'] : url.pathname.includes('/registro/') ? ['seccion','archivoPagina'] : url.pathname.endsWith('/resumen') ? ['informe'] : ['estado','pestana','desglose'] : null);
   if (!keys) return null;
   const query = new URLSearchParams();
   for (const key of keys) {
