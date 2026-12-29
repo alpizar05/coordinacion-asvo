@@ -1,3 +1,5 @@
+import {cancelledHistoricalForOuting} from '../../../../lib/historical-queries';
+import {HistoricalTable} from '../../archivo/table';
 import {hasCommonField} from '../../../../lib/collection-fields';
 import {historicalId} from '../../../../lib/historical-reading';
 import {HistoricalRecordView} from '../../historical-record-view';
@@ -57,6 +59,7 @@ export default async function Page({params,searchParams}: {params:Promise<{id:st
     from outings o where id=${id}`;
   if (!outing || !canOperate(user,outing.unit)) notFound();
   const canViewProfile = canOperate(user);
+  const cancelledHistory = canViewProfile ? await cancelledHistoricalForOuting(sql,user,id) : null;
   const photos = await sql`select id,alt,credit from outing_photos
     where outing_id=${id} and position is not null order by position`;
   const entries = await sql`select r.id,r.identification,r.status,r.received_at,r.starts::text,r.ends::text,r.details,md5(to_jsonb(r)::text) as version,
@@ -104,6 +107,9 @@ export default async function Page({params,searchParams}: {params:Promise<{id:st
   const decisions = !editing && outing.flexible ? await sql`select id,reason,happened_at from audit
     where target=${id} and action='Decidió agrupación' order by id desc` : [];
   const registrations = <>
+    {cancelledHistory?.error&&<p role="alert">{cancelledHistory.error}</p>}
+    {!!cancelledHistory?.data?.length&&<section className="card"><h2>Inscripciones históricas canceladas vinculadas</h2><p>Conservan su cancelación y su documento original. No ocupan cupo ni acreditan asistencia.</p><HistoricalTable rows={cancelledHistory.data} integrated/></section>}
+
   {!editing && <section className="card outing-registrations" aria-labelledby="inscripciones">
     <div className="outings-table-heading">
       <h2 id="inscripciones">Inscripciones</h2>

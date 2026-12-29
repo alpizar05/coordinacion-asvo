@@ -1,0 +1,52 @@
+import {requireDisposableTestDatabase} from '../tests/integration/target.mjs';
+import assert from 'node:assert/strict';
+import {registerHooks} from 'node:module';
+import {existsSync} from 'node:fs';
+import {randomUUID} from 'node:crypto';
+import postgres from 'postgres';
+registerHooks({resolve(s,c,next){if(s.startsWith('.')&&c.parentURL&&!/\.[a-z]+$/.test(s)){const u=new URL(s+'.ts',c.parentURL);if(existsSync(u))return next(u.href,c);}return next(s,c);}});
+const {seedHistoricalReading}=await import('../tests/fixtures/historical-review/reading.mjs');
+const {associateCancelled,cancelledAssociationHash}=await import('../lib/cancelled-historical-associations.ts');
+const {historicalDocumentsQuery,historicalDocument,listHistorical,cancelledHistoricalForOuting,historicalTrajectory,historicalOverview}=await import('../lib/historical-queries.ts');
+const db=postgres(requireDisposableTestDatabase().href,{max:4,onnotice(){}});let checks=0;
+const ok=(v,label)=>{assert(v,label);checks++;},data=r=>{assert(r.data,r.error);return r.data;};
+async function snapshot(){const tables=await db`select schemaname,tablename from pg_tables where schemaname in('public','asvo_history') and tablename not in('cancelled_associations','audit') order by schemaname,tablename`;const out={};for(const t of tables){const[r]=await db`select count(*)::int n,md5(coalesce(string_agg(to_jsonb(v)::text,E'\n' order by to_jsonb(v)::text collate "C"),'')) digest from ${db(t.schemaname+'.'+t.tablename)} v`;out[t.schemaname+'.'+t.tablename]={...r};}return out;}
+try{
+ const f=await seedHistoricalReading(db,x=>{
+  for(const r of x.reserve.inscripciones)Object.assign(r,{identificacion:'900000009',llegada:'2026-01-01',regreso:'2026-01-03',estado:'cancelada por voluntariado',estado_original:'Cancelada por voluntariado'});
+  x.reserve.inscripciones[1].estado='cancelada por coordinación';x.reserve.inscripciones[1].estado_original='Cancelada por Coordinación';
+  return {'I-UNKNOWN':'Cuatro destinos ficticios'};
+ });
+ const outing=randomUUID(),request=randomUUID();
+ const places=await db`select distinct l.place_id,l.snapshot from asvo_history.catalogue_history_documents d join asvo_history.catalogue_history_place_links l on l.run_id=d.run_id and l.reference=d.reference where d.record_id=${f.ids['S-1']} order by l.place_id`;
+ const snapshots=places.map(p=>({format:1,placeId:p.place_id,version:String(p.snapshot.version),name:p.snapshot.path.at(-1).name,path:p.snapshot.path.map(n=>({...n,version:String(n.version)})),label:'Destino ficticio',labelSource:'custom',fields:{location:{value:'Destino ficticio',sourceId:p.place_id,sourceVersion:String(p.snapshot.version)}},actor:f.user.subject,incorporatedAt:'2026-01-01T00:00:00Z'}));
+ const snapshotPlace={...snapshots[0],destinations:snapshots.slice(1)};
+ await db`insert into requests(id,organization,activity)values(${request},'ASVO ficticia','Prueba local')`;
+ await db`insert into outings(id,request_id,title,location,unit,starts,ends,flexible,capacity,status,place_id,place_snapshot)values(${outing},${request},'Salida ficticia','Destino ficticio','Voluntariado General','2026-01-01','2026-01-03',false,1,'completada',${places[0].place_id},${db.json(snapshotPlace)})`;
+ const rows=await db.begin(tx=>tx`${historicalDocumentsQuery(tx,'management')} select * from visible`),source=ref=>rows.find(r=>r.id===f.ids[ref]),target=source('S-1');
+ const[o]=await db`select md5(to_jsonb(o)::text) version from outings o where id=${outing}`;
+ const entry=(ref,outingId,targetVersion)=>({recordId:source(ref).id,revisionId:source(ref).revision_id,managementVersion:source(ref).management_version,outingId,targetVersion});
+ const plan={reason:'Asociación ficticia explícita sin alterar originales',associations:[entry('I-RES',target.id,`${target.revision_id}/${target.management_version}`),entry('I-UNKNOWN',outing,o.version)]};
+ const apply=(p=plan,user=f.user,confirmed=true)=>associateCancelled(db,user,p,{confirmed,planHash:cancelledAssociationHash(p)});
+ const before=await snapshot(),balance=data(await historicalOverview(db,f.user));
+ ok(!!(await apply(plan,{subject:'local-admin',grants:[{role:'general',unit:''}]})).error,'fresh DB permission');
+ ok(!!(await apply(plan,f.user,false)).error,'explicit approval');
+ const stale=structuredClone(plan);stale.associations[1].targetVersion='stale';ok(!!(await apply(stale)).error,'stale target rolls whole transaction back');
+ ok((await db`select * from asvo_history.cancelled_associations`).length===0,'no partial association');
+ const sourceStale=structuredClone(plan);sourceStale.associations[0].managementVersion='99';ok(!!(await apply(sourceStale)).error,'stale source');
+ await db`update outings set ends='2026-01-04' where id=${outing}`;const[changed]=await db`select md5(to_jsonb(o)::text) version from outings o where id=${outing}`;const mismatch=structuredClone(plan);mismatch.associations[1].targetVersion=changed.version;ok(!!(await apply(mismatch)).error,'exact dates required');await db`update outings set ends='2026-01-03' where id=${outing}`;
+ const results=await Promise.all([apply(),apply()]);ok(results.every(r=>r.saved)&&results.reduce((s,r)=>s+r.linked,0)===2&&results.reduce((s,r)=>s+r.replayed,0)===2,'concurrent retry links each once');
+ ok((await apply()).replayed===2,'durable retry');
+ ok((await db`select * from audit where action='Vinculó inscripción histórica cancelada'`).length===2,'no duplicate audit');
+ ok(data(await historicalDocument(db,f.user,f.ids['I-RES'],'management')).record.associatedOutingId===target.id,'historical target visible');
+ ok(!data(await historicalDocument(db,f.user,f.ids['I-RES'])).record.associatedOutingId,'original projection remains original');
+ ok(data(await historicalDocument(db,f.user,target.id,'management')).children===5,'historical children cross main/reserve');
+ ok(data(await listHistorical(db,f.user,{relacion:target.id},'management')).items.some(r=>r.id===f.ids['I-RES']),'historical relation filter');
+ const linked=data(await cancelledHistoricalForOuting(db,f.user,outing));ok(linked.length===1&&linked[0].status==='cancelada por coordinación','operational section preserves cancellation');
+ ok(!!(await cancelledHistoricalForOuting(db,{subject:'history-unit-fiction',grants:[]},outing)).error,'no broadened archive access');
+ const trajectory=data(await historicalTrajectory(db,f.user,f.people[2]));ok(trajectory.total===2&&trajectory.items.every(r=>r.associatedOutingId),'trajectory once per original');
+ assert.deepEqual(data(await historicalOverview(db,f.user)),balance);checks++;
+ assert.deepEqual(await snapshot(),before);checks++;
+ await assert.rejects(()=>db`delete from asvo_history.cancelled_associations`);checks++;
+ console.log(JSON.stringify({checks,source:'fictitious only',originalTables:'unchanged',newRegistrations:0,emails:0,associations:2}));
+}finally{await db.end();}

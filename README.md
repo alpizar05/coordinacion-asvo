@@ -475,3 +475,5 @@ El [aplicador local duradero de Lugares](docs/aplicador-local-duradero-lugares.m
 La [integración local de Lugares con historia principal y reserva](docs/integracion-local-lugares-historia-reserva.md) añade fases revisables y 0014: verificada con 93 lugares ficticios, 95 correspondencias y 100 vínculos, recuperación e idempotencia. No habilita importación real ni cambia lectores operativos.
 
 El [plan final de producción de Lugares e historia](docs/plan-final-produccion-historia.md) incluye ejecutor con autorización acotada, previsualización real solo lectura y procedimiento de respaldo/publicación/fases. 93 fichas nuevas, 929 coincidencias de inscripción exactas, 4375 documentos y migraciones 0010–0014 pendientes. Borrador deshabilitado: no se modificó producción ni se importó.
+
+Las [asociaciones explícitas de cancelaciones históricas](docs/vinculos-cancelaciones-historicas.md) conservan originales y estados, sin crear inscripciones ni consumir cupos.
