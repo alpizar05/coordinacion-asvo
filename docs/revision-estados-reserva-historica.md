@@ -1,5 +1,7 @@
 # Revisión de estados y vínculos de las 398 inscripciones documentales
 
+**Actualización posterior:** este documento conserva el diagnóstico de su etapa. Las confirmadas fueron regularizadas, las canceladas vinculadas o clasificadas como curso y las cuatro de Xinia retiradas de vistas/conteos. Para el seguimiento vigente, ver el [cotejo de anotaciones históricas](estado-anotaciones-historicas.md); no reabrir los pendientes descritos abajo sin considerar esos cierres.
+
 ## Alcance y decisiones
 
 Revisión local de archivos, sin SQL, proveedores, importación, cambios en fuentes o publicación. Esta revisión no compara cambios recientes del destino. La verificación de acceso en producción anterior no equivale a esta revisión documental ni modifica estos estados.

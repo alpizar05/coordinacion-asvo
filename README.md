@@ -4,6 +4,8 @@ Plataforma de coordinación e inscripción de voluntariado. La beta está desple
 
 ## Migración histórica de la beta
 
+El [cotejo de anotaciones históricas y pendientes actuales](docs/estado-anotaciones-historicas.md) distingue las 1024 anotaciones originales etiquetadas pendiente, cuyos tratamientos ya fueron atendidos, de los informes y controles actuales pendientes. Conserva los desconocidos y las etiquetas originales; no equivale a 1024 tareas ni a una nueva verificación de producción.
+
 El [reconocimiento de participaciones históricas completadas](docs/participaciones-historicas-completadas.md) muestra las 327 inscripciones documentadas como completadas, distinguiendo actualmente 311 participaciones de voluntariado y 16 de curso en Resumen, listados y Trayectoria, conservando el lote y excluyendo vínculos operativos para evitar doble conteo.
 
 La [asignación de 70 en salidas completadas](docs/asignacion-70-salidas-completadas.md) permite gestionar el responsable de un informe pendiente sin reabrir la salida, conservando los informes finalizados y los originales conciliados.
