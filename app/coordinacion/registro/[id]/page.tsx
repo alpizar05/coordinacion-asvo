@@ -82,7 +82,7 @@ export default async function VolunteerProfile({ params, searchParams }: {
       </section>
     </div>
 </>},
-      {key:'participations',label:'Participaciones',content:<>    <Participations historicalCompleted={history.data?.completedHistorical??null} rows={participations} canManage={coordinates} name={`${person.name} ${person.surname} ${person.second_surname ?? ""}`.trim()} />
+      {key:'participations',label:'Participaciones',content:<>    <Participations historicalCourses={history.data?.completedCourses??null} historicalCompleted={history.data?.completedHistorical??null} rows={participations} canManage={coordinates} name={`${person.name} ${person.surname} ${person.second_surname ?? ""}`.trim()} />
 <HistoricalTrajectory result={history} canReadArchive={allows(user,'history.read')} personId={id}/></>},
       {key:'units',label:'Unidades',content:<section className="card"><h2>Unidades de voluntariado</h2><p>Voluntariado General es obligatorio y no puede removerse.</p><ul>{person.units.map((unit:string)=><li key={unit}>{unit}</li>)}</ul>{coordinates&&<VolunteerUnits volunteerId={id} units={units.map(unit=>unit.name)} selected={person.units}/>}</section>},
       {key:'policies',label:'Pólizas',content:<>    <section className="card">

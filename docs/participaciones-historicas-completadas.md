@@ -40,3 +40,7 @@ No se ejecutaron migraciones, importaciones, UPDATE/INSERT, generación de enlac
 ## Publicación y límites
 
 Vercel confirmó el despliegue de `168a48ea9dd29f88fc07a86966246963f67431bf`. CUA de producción, Chrome con sesión Coordinación general y viewport 1710×951: Resumen y listado muestran 327; detalle y encabezado de gestión muestran completada; Trayectoria representativa muestra contador 2 y dos documentos completados, sin desbordamiento horizontal. Se consultó sin guardar datos. [Recibo agregado](verificacion-participaciones-historicas-completadas.json). No se ejecutó matriz móvil exhaustiva. Este trabajo no completa el módulo general de reportes/estadísticas, ni certifica accesibilidad integral, lectores hablados o dispositivos físicos.
+
+## Actualización posterior: curso de cartografía
+
+El adjunto confirmado por el usuario identifica 16 de las 327 participaciones como formación completada en Pico Blanco. La consulta distingue ahora **311 participaciones de voluntariado y 16 participaciones de curso**, conservando el total original completado y sin inventar asistencia. Los cuatro documentos sin estado de Xinia se retiraron de vistas y conteos mediante auditoría; no afectaban las completadas. [Aplicación y evidencia](curso-cartografia-y-retiros.md).

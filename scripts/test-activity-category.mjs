@@ -22,7 +22,8 @@ try{
  assert.deepEqual(await originals(),before);checks++;
  // A completed course remains distinct from volunteer completion without rewriting its source.
  const completedId=f.ids['I-RES'];ok(data(await historicalDocument(db,f.user,completedId,'management')).record.historicalCompleted,'fixture initially counts original completion');const cv=data(await getHistoricalManagement(db,f.user,completedId)),cf=new FormData();for(const[k,v]of Object.entries({id:completedId,expectedVersion:cv.version,sourceRevision:cv.sourceRevision,intentId:randomUUID(),operation:'editar',categoria:'curso',reason:'Clasificación ficticia para separar formación de voluntariado'}))cf.set(k,v);ok((await manageHistorical(db,f.user,cf)).saved,'classify completed course with same management rules');
- ok(!data(await historicalDocument(db,f.user,completedId,'management')).record.historicalCompleted,'course excluded from volunteer completion flag');
- const balance=data(await historicalOverview(db,f.user));ok(balance.find(r=>r.entity==='inscripciones').total===4,'classification does not create or drop registrations');
+ const courseDone=data(await historicalDocument(db,f.user,completedId,'management')).record;ok(!courseDone.historicalCompleted&&courseDone.courseCompleted&&courseDone.status==='completada','completed course is displayed as completed, not as volunteer participation');
+ const balance=data(await historicalOverview(db,f.user));ok(balance.find(r=>r.entity==='inscripciones').completedCourses===1&&balance.find(r=>r.entity==='inscripciones').completedHistorical===0,'course and volunteering counters separated');
+ ok(balance.find(r=>r.entity==='inscripciones').total===4,'classification does not create or drop registrations');
  console.log(JSON.stringify({checks,source:'fictitious',category:'curso',cancellation:'preserved',newPlaces:3,newOutings:0,newMail:0,originals:'unchanged'}));
 }finally{await db.end();}

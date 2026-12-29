@@ -4,7 +4,7 @@ Plataforma de coordinación e inscripción de voluntariado. La beta está desple
 
 ## Migración histórica de la beta
 
-El [reconocimiento de participaciones históricas completadas](docs/participaciones-historicas-completadas.md) muestra y cuenta las 327 inscripciones documentadas como completadas en Resumen, listados y Trayectoria, conservando el lote y excluyendo vínculos operativos para evitar doble conteo.
+El [reconocimiento de participaciones históricas completadas](docs/participaciones-historicas-completadas.md) muestra las 327 inscripciones documentadas como completadas, distinguiendo actualmente 311 participaciones de voluntariado y 16 de curso en Resumen, listados y Trayectoria, conservando el lote y excluyendo vínculos operativos para evitar doble conteo.
 
 La [asignación de 70 en salidas completadas](docs/asignacion-70-salidas-completadas.md) permite gestionar el responsable de un informe pendiente sin reabrir la salida, conservando los informes finalizados y los originales conciliados.
 
@@ -481,3 +481,5 @@ Las [asociaciones explícitas de cancelaciones históricas](docs/vinculos-cancel
 Las [solicitudes históricas no concretadas](docs/salidas-no-concretadas.md) agrupan periodos superpuestos autorizados, preservan cancelaciones y desconocidos y no acreditan participación.
 
 La [categoría Curso y la corrección Pico Blanco](docs/ajuste-curso-pico-blanco.md) separan formación de voluntariado, conservando originales y cancelaciones individuales.
+
+El [curso de cartografía y el retiro de cuatro documentos sin estado](docs/curso-cartografia-y-retiros.md) mantienen los originales, separan formación de voluntariado y documentan los conteos activos.

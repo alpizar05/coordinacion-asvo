@@ -7,12 +7,12 @@ import { displayDate } from '../../../lib/registration';
 import { statusLabels } from '../registration-statuses';
 import { RegistrationActions } from '../registration-actions';
 
-export function Participations({ rows, canManage, name, historicalCompleted }: { rows:ParticipationRow[]; canManage:boolean; name:string; historicalCompleted?:number|null }) {
+export function Participations({ rows, canManage, name, historicalCompleted, historicalCourses }: { rows:ParticipationRow[]; canManage:boolean; name:string; historicalCompleted?:number|null; historicalCourses?:number|null }) {
   const summary = participationSummary(rows);
   return <><NavigationResults revision={randomUUID()}/><section className="card" id="participaciones" aria-labelledby="participation-title">
     <h2 id="participation-title">Trayectoria y participaciones</h2>
     <dl className="volunteer-trajectory-summary">
-      {historicalCompleted!==undefined&&<div><dt>Participaciones históricas completadas</dt><dd>{historicalCompleted??'No disponible'}</dd></div>}
+      {historicalCourses!==undefined&&<div><dt>Participaciones históricas en cursos completadas</dt><dd>{historicalCourses??'No disponible'}</dd></div>}{historicalCompleted!==undefined&&<div><dt>Participaciones históricas completadas</dt><dd>{historicalCompleted??'No disponible'}</dd></div>}
       <div><dt>Salidas con participación confirmada</dt><dd>{summary.attended}</dd></div>
       <div><dt>Salidas con informe finalizado como 70</dt><dd>{summary.lead}</dd></div>
       <div><dt>Informes pendientes como 70</dt><dd>{summary.pending}</dd></div>

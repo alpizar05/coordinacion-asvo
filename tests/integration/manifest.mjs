@@ -1,6 +1,7 @@
 // No globs: audit which executable can receive a disposable database URL.
 export const contracts=['scripts/audit-security-boundaries.mjs','scripts/audit-functional-boundaries.mjs','scripts/audit-authorization.mjs','scripts/test-auth-diagnostics.mjs','scripts/test-mail-test-recipients.mjs'];
 export const integrationScripts=[
+ {name:'historical-withdrawals',file:'scripts/test-historical-withdrawals.mjs',localOnly:true},
  {name:'activity-category',file:'scripts/test-activity-category.mjs',localOnly:true},
  {name:'unrealized-history',file:'scripts/test-unrealized-history.mjs',localOnly:true},
  {name:'cancelled-associations',file:'scripts/test-cancelled-historical-associations.mjs',localOnly:true},
