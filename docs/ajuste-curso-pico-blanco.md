@@ -42,6 +42,12 @@ Se reutilizó ACC y se crearon **Zona Protectora Cerros de Escazú** (tipo área
 
 El ejecutor se detuvo inicialmente antes de crear fichas por un alias de fecha reservado, corregido en el script privado. La creación y corrección siguientes sí se confirmaron; un alias de conteo del informe de verificación se corrigió mediante una ejecución exclusivamente de lectura, sin repetir escritores. El diario privado y las intenciones duraderas confirman dos fichas y un evento, sin duplicados.
 
-Pendiente de registrar la comprobación de interfaz después del despliegue. Cada creación utiliza su intención duradera y la corrección conjunta de categoría/lugar reutiliza el contrato y la transacción de gestión histórica. No se trata la cancelación individual como un curso no concretado.
+Vercel confirmó el despliegue `4b7958796e820a3db79ac7b1d0d1fdee1063871f`. CUA de producción en Chrome autenticado comprobó:
+
+- Detalle de inscripción: **Categoría Curso**, 17/05/2026, cancelada por voluntariado y la cadena ACC → Zona Protectora Cerros de Escazú → Cerro Pico Blanco.
+- Filtro de solicitudes históricas `categoria=curso`: exactamente un registro, el autorizado, conservando cancelación y fecha.
+- Nueva convocatoria: selector Categoría con Sin documentar, Voluntariado y Curso. No se guardó un formulario ni se creó una salida durante la verificación.
+
+Con ello queda resuelto el pendiente anterior de lugar/categoría de Álvaro. Sigue sin una salida de voluntariado asociada por diseño: se trata de un curso, no de una solicitud de voluntariado no concretada. Cada creación utiliza su intención duradera y la corrección conjunta de categoría/lugar reutiliza el contrato y la transacción de gestión histórica. No se trata la cancelación individual como un curso no concretado.
 
 Mantener independientes lectores hablados, dispositivos físicos y la matriz visual completa; una inspección DOM no los reemplaza.
