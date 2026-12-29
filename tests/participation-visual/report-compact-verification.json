@@ -1,0 +1,29 @@
+{
+  "method": "CUA real desktop1366x900 y móvil390x844; SQL local confirmado",
+  "postgres": "18.7",
+  "reports": [
+    {
+      "status": "borrador",
+      "daily_actions_format": "by_day_v1",
+      "days": 3,
+      "declarations": 6
+    }
+  ],
+  "counts": {
+    "mail": 0,
+    "demo": 0
+  },
+  "verified": [
+    "checkbox de participación",
+    "8 horas al marcar",
+    "horas deshabilitadas sin participación",
+    "13 horas sin observación: borrador real",
+    "precarga de 13 h",
+    "sin desbordamiento móvil",
+    "sin evidencia de asistencia desde borrador"
+  ],
+  "limitations": [
+    "sin lector hablado ni dispositivo físico",
+    "sin prueba visual de todas las variantes históricas"
+  ]
+}

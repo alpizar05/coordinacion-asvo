@@ -1,0 +1,27 @@
+{
+  "method": "Real local profile CUA + SQL read-only after synthetic fixture seed",
+  "postgres": "18.7",
+  "counts": {
+    "days": 3,
+    "hours": 4,
+    "pending": 2
+  },
+  "mobile": {
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390
+  },
+  "observed": [
+    "partial total and missing history labels",
+    "daily breakdown from finalized evidence",
+    "contextual link to reconciliation and return to participations"
+  ],
+  "notVerified": [
+    "spoken screen readers",
+    "physical devices",
+    "all browsers",
+    "full visual matrix"
+  ],
+  "mail": 0,
+  "writesFromCUA": 0
+}

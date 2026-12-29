@@ -1,0 +1,26 @@
+{
+  "method": "CUA real consumer and SQL disposable fixture",
+  "postgres": "18.7",
+  "counts": {
+    "resolutions": 2,
+    "validated": 1,
+    "mail": 0
+  },
+  "mobile": {
+    "width": 390,
+    "height": 844
+  },
+  "observed": [
+    "multiple field errors and focus",
+    "hours resolution persisted",
+    "participation resolution persisted",
+    "modal closes only after success",
+    "history contains two decisions",
+    "no horizontal overflow at mobile width"
+  ],
+  "notVerified": [
+    "spoken screen readers",
+    "physical devices",
+    "full visual matrix"
+  ]
+}

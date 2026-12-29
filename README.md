@@ -2,6 +2,12 @@
 
 Plataforma de coordinación e inscripción de voluntariado. La beta está desplegada en [coordinacion-asvo.vercel.app](https://coordinacion-asvo.vercel.app), con autenticación institucional, PostgreSQL en Neon, fotos en SharePoint y correo mediante Exchange Online.
 
+## Informe diario del 70
+
+Participación y horas enteras por persona/fecha, acciones del grupo por día, navegación con índice abreviado, observaciones opcionales y revisión completa. Se precargan únicamente las fechas individuales autorizadas con 8 h; participar requiere 1–24 h para nuevas duraciones. Los borradores no acreditan asistencia y los informes finalizados permanecen bloqueados. Se conservan informes anteriores y originales históricos sin inventar días ni horas. [Definición vigente](docs/rediseno-informe-diario-70.md) y [publicación autorizada con respaldo](docs/publicacion-informe-diario-70.md).
+
+Los informes de etapas locales enlazados más abajo conservan su evidencia y estado al momento de cada revisión; la publicación posterior y las decisiones más recientes se documentan en los enlaces anteriores.
+
 ## Migración histórica de la beta
 
 El [cotejo de anotaciones históricas y pendientes actuales](docs/estado-anotaciones-historicas.md) distingue las 1024 anotaciones originales etiquetadas pendiente, cuyos tratamientos ya fueron atendidos, de los informes y controles actuales pendientes. Conserva los desconocidos y las etiquetas originales; no equivale a 1024 tareas ni a una nueva verificación de producción.
@@ -485,3 +491,18 @@ Las [solicitudes históricas no concretadas](docs/salidas-no-concretadas.md) agr
 La [categoría Curso y la corrección Pico Blanco](docs/ajuste-curso-pico-blanco.md) separan formación de voluntariado, conservando originales y cancelaciones individuales.
 
 El [curso de cartografía y el retiro de cuatro documentos sin estado](docs/curso-cartografia-y-retiros.md) mantienen los originales, separan formación de voluntariado y documentan los conteos activos.
+
+La [persistencia diaria local parcial](docs/participacion-diaria-persistencia-local.md) prepara borradores diarios con 0021; finalización, UI y métricas siguen deshabilitadas o pendientes.
+
+La [etapa 3 local del formulario diario](docs/participacion-diaria-formulario-local.md) incorpora registros diarios en borrador, sin activar finalización/acreditación hasta integrar conciliación; verificación visual pendiente.
+
+La [etapa 4 de conciliación diaria](docs/conciliacion-diaria-local.md) está integrada localmente: finalización, resoluciones por dimensión y compatibilidad con asistencia anterior verificadas con SQL y CUA representativa; matriz ampliada pendiente.
+
+La [etapa 5 local de Trayectoria y métricas diarias](docs/trayectoria-metricas-diarias-local.md) integra días-persona, días únicos y horas validadas parciales, sin sumar superposiciones ni inventar duración histórica. Verificación unitaria, SQL y CUA representativa; sin publicación.
+
+La [auditoría integral y cierre local del registro diario](docs/auditoria-final-participacion-diaria.md) reúne equivalencia, defectos corregidos, pruebas SQL/contratos y CUA del 70 desde borrador hasta finalización. Mantiene separados matriz ampliada, dispositivos/lectores y publicación; no modifica datos reales.
+
+El [rediseño local del informe diario del 70](docs/rediseno-informe-diario-70.md) organiza datos y equipo, acciones y participación por fecha, observaciones y revisión completa. Incluye compatibilidad, migración 0024 y evidencia local; todavía sin publicar.
+El informe diario usa filas compactas con casilla de participación y 8 horas sugeridas editables, sin observación individual obligatoria. El [ajuste local](docs/rediseno-informe-diario-70.md#ajuste-posterior-filas-compactas-de-participación) requiere además la migración 0025; no aplicada a datos reales.
+La navegación por jornadas del informe utiliza el [índice abreviado](docs/rediseno-informe-diario-70.md#índice-abreviado-aplicado), con selector de cualquier fecha y conservación de datos al alternar días; verificado localmente con una gira ficticia de 15 días.
+La [precarga de participación diaria](docs/rediseno-informe-diario-70.md#precarga-según-fechas-individuales-y-mínimo-de-una-hora) propone 8 h solo en fechas individuales autorizadas y exige mínimo 1 h para nuevas duraciones; migración local 0026 conserva la evidencia histórica sin backfill.

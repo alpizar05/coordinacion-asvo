@@ -16,10 +16,13 @@ export function OutingReportView({ report }: { report: OutingReport }) {
       <div><dt>Fechas reales</dt><dd>{report.starts ? displayDate(report.starts) : 'Sin indicar'} al {report.ends ? displayDate(report.ends) : 'Sin indicar'}</dd></div>
       <div><dt>Persona funcionaria o responsable de la actividad</dt><dd>{report.host}</dd></div>
     </dl>
-    <h3>Acciones realizadas</h3><p className="copy">{report.actions}</p>
+    {report.daily_actions_format==='by_day_v1'?report.work?.map(work=><section key={work.date}><h3>{displayDate(work.date)} · Acciones realizadas del grupo</h3><p className="copy">{work.actions}</p><h4>Participación y horas</h4><ul>{report.daily?.filter(row=>row.date===work.date).map(row=><li key={row.registrationId}><strong>{row.name}{row.registrationId===report.lead_registration_id?' · 70':''}</strong> · {row.participation==='participo'?'Participó':row.participation==='no_participo'?'No participó':'Sin registrar'} · {row.hours===null?'Sin horas registradas':`${row.hours} h`}{row.observation&&<p>{row.observation}</p>}</li>)}</ul></section>):<><h3>Acciones realizadas</h3><p className="copy">{report.actions}</p></>}
+    {report.daily_actions_format==='by_day_v1'&&report.actions&&<><h3>Relato general previamente guardado</h3><p className="copy">{report.actions}</p></>}
     <h3>Observaciones y recomendaciones</h3><p className="copy">{report.observations || 'Sin observaciones.'}</p>
+    {report.participation_format==='daily_v1'?(report.daily_actions_format==='by_day_v1'?null:<section><h3>Participación y horas por día</h3><ul>{report.daily?.map(row=><li key={`${row.registrationId}:${row.date}`}><strong>{row.name}</strong> · {displayDate(row.date)} · {row.participation==='participo'?'Participó':row.participation==='no_participo'?'No participó':'Sin registrar'} · {row.hours===null?'Sin horas registradas':`${row.hours} h`}<p>{row.observation}</p></li>)}</ul></section>):<><p className="muted">Informe anterior: sin desglose diario documentado.</p>
     <h3>{report.status === 'borrador' ? 'Selección provisional de asistencia' : 'Asistencia confirmada por el 70'}</h3>
     <p>{report.participants.filter(person => person.attended).length} de {report.participants.length} personas {report.status === 'borrador' ? 'seleccionadas en el borrador' : 'participaron'}.</p>
     <ul className="brief-notes">{report.participants.map(person => <li key={person.id}><strong>{person.name}</strong> · {report.status === 'borrador' ? (person.attended ? 'Seleccionada provisionalmente' : 'Sin seleccionar') : person.attended ? 'Participó' : 'No participó'}</li>)}</ul>
+    </>}
   </article>;
 }

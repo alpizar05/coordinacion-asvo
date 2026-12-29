@@ -1,0 +1,29 @@
+{
+  "method": "CUA real desktop1366x900 y móvil390x844; SQL local confirmado",
+  "postgres": "18.7",
+  "reports": [
+    {
+      "status": "finalizado",
+      "daily_actions_format": "by_day_v1",
+      "days": 3,
+      "declarations": 6
+    }
+  ],
+  "counts": {
+    "mail": 0,
+    "demo": 0
+  },
+  "verified": [
+    "borrador y precarga",
+    "acciones por día",
+    "errores múltiples y revelado de fecha",
+    "participación del 70",
+    "vista previa completa",
+    "finalización bloqueada",
+    "sin desbordamiento móvil"
+  ],
+  "limitations": [
+    "sin lector hablado ni dispositivo físico",
+    "sin prueba visual de todas las variantes históricas"
+  ]
+}

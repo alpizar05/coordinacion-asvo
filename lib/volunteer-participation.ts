@@ -11,7 +11,12 @@ export async function volunteerParticipations(volunteerId: string) {
         jsonb_agg(e.evidence_entry order by e.report_id) as snapshot
       from volunteer_attendance_evidence e where e.volunteer_id=${volunteerId} group by e.outing_id
     )
-    select o.category,r.id,r.outing_id,o.title,o.unit,r.starts::text,r.ends::text,o.starts::text as outing_start,o.ends::text as outing_end,
+    select coalesce((select jsonb_agg(jsonb_build_object('date',d.work_date::text,'participation',d.participation,'validatedHours',d.validated_hours,
+      'overlapping',exists(select 1 from daily_attendance_effective other join outings other_outing on other_outing.id=other.outing_id
+        where other.volunteer_id=d.volunteer_id and other.work_date=d.work_date and other.outing_id<>d.outing_id
+        and other.participation='participo' and other_outing.category is distinct from 'curso')) order by d.work_date)
+      from daily_attendance_effective d where d.outing_id=o.id and d.volunteer_id=${volunteerId}),'[]'::jsonb) as daily,
+    o.category,r.id,r.outing_id,o.title,o.unit,r.starts::text,r.ends::text,o.starts::text as outing_start,o.ends::text as outing_end,
       r.status,o.status as outing_status,o.flexible,r.details->>'historical_participation' as historical_participation,
       (r.status='confirmada' and r.details->'assigned70'='true'::jsonb) is true as assigned70,
       exists(select 1 from outing_reports p join registrations lead on lead.id=p.lead_registration_id

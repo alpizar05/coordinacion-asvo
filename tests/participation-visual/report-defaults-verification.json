@@ -1,0 +1,28 @@
+{
+  "method": "CUA consumidor real + PostgreSQL desechable18.7",
+  "viewports": [
+    "390x844",
+    "1366x900"
+  ],
+  "verified": [
+    "precarga checked8 solo en fechas individuales",
+    "participante flexible visible días3a5",
+    "uncheck deshabilita y vacía horas",
+    "check propone8",
+    "0rechazado",
+    "1aceptado",
+    "borrador conserva desmarcado tras guardar"
+  ],
+  "counts": {
+    "declarations": 18,
+    "leadDays": 15,
+    "flexibleDays": 3,
+    "evidence": 0,
+    "mail": 0,
+    "demo": 0
+  },
+  "limitations": [
+    "sin lector hablado o dispositivo físico",
+    "no se repitió finalización completa en CUA"
+  ]
+}

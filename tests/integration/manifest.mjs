@@ -39,6 +39,8 @@ export const integrationScripts=[
  {name:'form-audit',file:'scripts/test-form-audit.mjs'},
  {name:'outing-editor',file:'scripts/test-outing-editor.mjs'},
  {name:'volunteer-search',file:'scripts/test-volunteer-search.mjs'},
+ {name:'daily-conciliation',file:'scripts/test-daily-conciliation.mjs'},
+ {name:'daily-report',file:'scripts/test-daily-report.mjs'},
  {name:'volunteer-participation',file:'scripts/test-volunteer-participation.mjs'},
  {name:'summary',file:'scripts/test-coordination-summary.mjs'},
  {name:'db-commands',file:'scripts/test-db-commands.mjs',ownsDatabase:true},

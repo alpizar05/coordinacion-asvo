@@ -34,7 +34,7 @@ async function businessSnapshot(sql){
   const result={};for(const table of tables)result[table]=await sql.unsafe(`select * from ${table} order by 1`);
   for(const policy of result.policies)delete policy.reported_status;
   for(const person of result.volunteers){delete person.additional_phones;delete person.policy_declaration;delete person.import_metadata;}
-  for(const record of [...result.requests,...result.outings]){delete record.place_id;delete record.place_snapshot;delete record.place_information;}
+  for(const record of [...result.requests,...result.outings]){delete record.place_id;delete record.place_snapshot;delete record.place_information;delete record.category;}
   for(const table of ['request_outing_photos','outing_photos'])for(const p of result[table]){delete p.source_place_photo;delete p.place_photo_snapshot;}
   for(const link of result.links)delete link.revoked_at;
   for(const mail of result.registration_mail_outbox){delete mail.delivery_state;delete mail.active_attempt;}
@@ -44,7 +44,7 @@ try{
   baselineFolder=await folder();
   assert.equal(manifest.sourceChecksum,initial.checksum);
   {
-  const previousFolder=await folder();for(const f of await readdir(new URL('../migrations/',import.meta.url)))if(!['0011_multiple_place_destinations.sql','0012_historical_reserve_documents.sql','0013_local_place_catalogue_application.sql','0014_local_history_catalogue_pipeline.sql'].includes(f))await cp(new URL('../migrations/'+f,import.meta.url),join(fileURLToPath(previousFolder),f));
+  const previousFolder=await folder(),archiveUpgradeFolder=await folder();for(const f of await readdir(new URL('../migrations/',import.meta.url))){if(Number.parseInt(f,10)<=10)await cp(new URL('../migrations/'+f,import.meta.url),join(fileURLToPath(previousFolder),f));if(Number.parseInt(f,10)<=14)await cp(new URL('../migrations/'+f,import.meta.url),join(fileURLToPath(archiveUpgradeFolder),f));}
   const previous=await database();await runMigrations(previous,{folder:previousFolder});
   const place=randomUUID(),request=randomUUID(),outing=randomUUID(),label='Destino único ficticio';
   await previous`insert into places(id,name,kind,active,fields,created_by,creation_intent_id,creation_payload_hash)values(${place},${label},'other',true,'{}','fixture',${randomUUID()},${'a'.repeat(64)})`;
@@ -60,13 +60,13 @@ try{
   await tx`insert into asvo_history.convocatorias(batch_id,record_id)values(${archivedBatch},${archivedId})`;await tx`insert into asvo_history.events(batch_id,actor,operation)values(${archivedBatch},'fixture','stored-local-archive')`;});
   const archivedBefore=await previous`select r.id,v.raw,m.scope from asvo_history.records r join asvo_history.revisions v on v.record_id=r.id join asvo_history.members m on m.record_id=r.id`;
   const prior=await previous`select to_jsonb(o) row from outings o where id=${outing}`;
-  assert.deepEqual((await runMigrations(previous)).executed,['0011_multiple_place_destinations','0012_historical_reserve_documents','0013_local_place_catalogue_application','0014_local_history_catalogue_pipeline']);
+  assert.deepEqual((await runMigrations(previous,{folder:archiveUpgradeFolder})).executed,['0011_multiple_place_destinations','0012_historical_reserve_documents','0013_local_place_catalogue_application','0014_local_history_catalogue_pipeline']);
   assert.deepEqual(await previous`select to_jsonb(o) row from outings o where id=${outing}`,prior);
   assert.equal((await previous`select * from outings_place_destinations where owner_id=${outing}`).length,1);
   assert.equal((await previous`select * from requests_place_destinations where owner_id=${request}`).length,1);
   assert.deepEqual(await previous`select r.id,v.raw,m.scope from asvo_history.records r join asvo_history.revisions v on v.record_id=r.id join asvo_history.members m on m.record_id=r.id`,archivedBefore);
   assert.equal((await previous`select scope from asvo_history.document_scopes where record_id=${archivedId}`)[0].scope,'principal');
-  assert.deepEqual((await runMigrations(previous)).executed,[]);
+  assert.deepEqual((await runMigrations(previous,{folder:archiveUpgradeFolder})).executed,[]);
   console.log('OK: 0011 conserva filas/snapshots previos, deriva vínculos FK de destino único y no repite el backfill.');
   }
   const empty=await database();
@@ -116,7 +116,9 @@ try{
   console.log('OK: adopción compatible, extensiones históricas, restricción validada y marcas/datos/cola/enlaces intactos.');
 
   // Apply the real additive photo migration to an adopted legacy database, retaining business data.
-  assert.deepEqual((await runMigrations(legacy)).executed,['0002_photo_upload_lifecycle','0003_mail_attempt_outcomes','0004_private_link_revocation','0005_registry_import_details','0006_places','0007_outing_place_snapshots','0008_place_information','0009_place_photos','0010_historical_archive','0011_multiple_place_destinations','0012_historical_reserve_documents','0013_local_place_catalogue_application','0014_local_history_catalogue_pipeline']);
+  assert.deepEqual((await runMigrations(legacy)).executed,(await loadSchemaMigrations()).slice(1).map(m=>m.id));
+  assert.equal((await legacy`select category from outings where id=${outing}`)[0].category,null,'Upgrade must not classify legacy outings');
+  assert.equal((await legacy`select count(*)::int n from outing_report_daily_declarations`)[0].n,0,'Upgrade never fabricates daily history');
   assert.deepEqual(await businessSnapshot(legacy),oldData);
   assert.deepEqual((await runMigrations(legacy)).executed,[]);
   assert.equal(await exists(legacy,'photo_upload_items'),true);

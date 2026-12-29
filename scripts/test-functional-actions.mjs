@@ -86,6 +86,10 @@ try{
  const invalidReport=await reportFailure(()=>reports.submitReport(token,{},invalidFinal),{fields:true});
  for(const key of ['labour','activity','location','starts','ends','actions','host','participants','accuracy'])assert.ok(invalidReport.fieldErrors[key]);
  assert.equal(invalidReport.errors,undefined,'No legacy error mirror');
+ const dailyFinal=form({intent:'finalizar',daily:'[]'});
+ await reportFailure(()=>reports.submitDailyReport(token,{},dailyFinal));
+ const dailyMalformed=form({intent:'borrador',daily:'{invalid'});
+ await reportFailure(()=>reports.submitDailyReport(token,{},dailyMalformed),{fields:true});
  const saved=await invoke(null,()=>reports.submitReport(token,{},draft));assert.equal(saved.value.saved,true);
  assert.equal(saved.value.destination,`/resumen-salida/${token}/informe?borrador=1`);assert.equal(saved.effects.length,2);
  const [savedDraft]=await sql`select updated_at,status,participants from outing_reports where outing_id=${outing}`;assert.equal(savedDraft.status,'borrador');assert.ok(savedDraft.participants.every(p=>!p.attended));

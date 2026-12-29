@@ -1,0 +1,40 @@
+.outing-report-form .report-person-day,.outing-report-form .report-day-preview{border-top:1px solid var(--line);padding-block:1rem}.outing-report-form .report-person-day h4{margin-top:0}.outing-report-form .copy{white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:640px){.outing-report-form .report-fields{grid-template-columns:minmax(0,1fr)}}
+.outing-report-form .report-person-day-compact{display:grid;grid-template-columns:minmax(0,1fr) 7rem;gap:.75rem;align-items:center;padding-block:.65rem}.outing-report-form .report-person-day-compact>.form-feedback-field:first-child label{display:flex;align-items:center;gap:.55rem;min-height:44px;overflow-wrap:anywhere}.outing-report-form .report-person-day-compact input[type=checkbox]{flex:0 0 auto;width:1.15rem;height:1.15rem}.outing-report-form .report-person-day-compact input[type=number]{width:100%;min-width:0}
+
+/* The private report uses Coordination's current action hierarchy; no public overrides. */
+.outing-report-page{--report-primary:var(--coord-primary,#526a3d);--report-primary-hover:var(--coord-primary-hover,#40552e);--report-soft:var(--coord-soft,#f3f5ef)}
+.outing-report-page .outing-report-form button{background:var(--paper);color:var(--ink);border-color:var(--line);font-weight:600;box-shadow:none}
+.outing-report-page .outing-report-form button:hover:enabled{background:var(--report-soft);color:var(--ink);border-color:var(--moss)}
+.outing-report-page .outing-report-form button:is(.workspace-primary,.report-primary){background:var(--report-primary);color:var(--paper);border-color:var(--report-primary)}
+.outing-report-page .outing-report-form button:is(.workspace-primary,.report-primary):hover:enabled{background:var(--report-primary-hover);color:var(--paper);border-color:var(--report-primary-hover)}
+.outing-report-page .outing-report-form button[type=submit]{margin-top:0}
+.outing-report-page .outing-report-form .section-workspace-nav button{background:transparent;border:0;color:var(--ink)}
+.outing-report-page .outing-report-form .section-workspace-nav button[aria-current=step]{background:#edf2e6;color:var(--report-primary)}
+.outing-report-page .outing-report-form .form-error-summary button,.outing-report-page .outing-report-form .form-error-summary button:hover{background:transparent;border:0;color:inherit}
+.outing-report-page .outing-report-form input[type=checkbox]{accent-color:var(--report-primary)}
+.outing-report-page .outing-report-form .coordination-modal{box-sizing:border-box;width:calc(100% - 2rem);max-width:36rem;max-height:calc(100dvh - 2rem);margin:auto;padding:1.25rem;border:1px solid var(--line);border-radius:.625rem;background:var(--paper);color:var(--ink);overflow-y:auto}
+.outing-report-page .outing-report-form .coordination-modal::backdrop{background:rgb(8 9 7 / .45)}
+.outing-report-page .outing-report-form .coordination-modal-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:1rem}
+.outing-report-page .outing-report-form .coordination-modal-heading h2{margin:0}
+.outing-report-page .outing-report-form button.coordination-modal-close,.outing-report-page .outing-report-form button.coordination-modal-close:hover{width:44px;height:44px;flex:0 0 44px;padding:0;border:0;background:transparent;color:var(--gray);font-size:1.8rem}
+.outing-report-page .outing-report-form .coordination-modal-footer{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:.75rem;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line)}
+.outing-report-page .outing-report-form button.coord-button-danger{background:#fbefec;color:#852f24;border-color:#d9b3ac}
+.outing-report-page .outing-report-form button.coord-button-danger:hover:enabled{background:#852f24;color:var(--paper);border-color:#852f24}
+
+.outing-report-form .report-day-navigation{container-type:inline-size;margin-block:1rem 1.25rem}
+.outing-report-form .report-day-index-caption{display:flex;justify-content:space-between;gap:.75rem;font-size:.875rem;color:var(--gray);margin-bottom:.5rem}
+.outing-report-form .report-day-index-wide{display:flex;justify-content:center;gap:.25rem}
+.outing-report-form .report-day-index-compact{display:none;justify-content:center;gap:.25rem;flex-wrap:wrap}
+.outing-report-page .outing-report-form .report-day-index button{flex:0 0 44px;min-width:44px;height:44px;min-height:44px;padding:.4rem}
+.outing-report-page .outing-report-form .report-day-index button[aria-current=date],.outing-report-page .outing-report-form .report-day-picker button[aria-current=date]{background:var(--report-soft);color:var(--report-primary);border-color:var(--report-primary);box-shadow:inset 0 -3px var(--report-primary)}
+.outing-report-form .report-day-picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(7rem,1fr));gap:.5rem;margin-top:1rem}
+.outing-report-form .report-day-picker button{width:100%;display:grid;gap:.25rem;text-align:left;justify-content:start;min-width:0}
+.outing-report-form .report-day-picker button span{font-size:.8rem;font-weight:400}
+@container(max-width:360px){.outing-report-form .report-day-index-wide{display:none}.outing-report-form .report-day-index-compact{display:flex}}
+@container(max-width:240px){.outing-report-form .report-day-index-compact:has(button[aria-haspopup=dialog]) button[data-neighbor=true],.outing-report-form .report-day-index-compact button[aria-haspopup=dialog]~button[aria-haspopup=dialog]{display:none}}
+@media(max-width:640px){
+ .outing-report-form .report-person-day-compact{grid-template-columns:minmax(0,1fr);gap:.3rem;align-items:start}
+ .outing-report-form .report-person-day-compact>.form-feedback-field:first-child label{align-items:center;overflow-wrap:break-word;word-break:normal;line-height:1.4}
+ .outing-report-form .report-person-day-compact>.form-feedback-field:last-child{display:grid;grid-template-columns:auto 5rem;gap:.5rem;align-items:center;justify-content:start;margin-inline-start:1.7rem}
+ .outing-report-form .report-person-day-compact>.form-feedback-field:last-child .form-field-error{grid-column:1/-1}
+}

@@ -26,6 +26,8 @@ export default async function Page({ params, searchParams }: {
   const defaults = reportDefaults(String(brief.outing.unit));
   const savedLabour = report ? report.labour_types.length ? report.labour_types : labourOptions.filter(option => option === report.labour) : defaults.labour;
   const query = await searchParams;
+  const daily=report?.participation_format==='daily_v1'||!report;
+  const dailyRows=report&&daily?await sql<{registrationId:string;date:string;participation:'participo'|'no_participo'|'sin_registrar';hours:number|null;observation:string}[]>`select registration_id as "registrationId",work_date::text as date,participation,hours,observation from outing_report_daily_declarations where report_id=${report.id} order by volunteer_id,work_date`:[];
   const editing = !report || report.status === 'borrador';
   const confirmation = reportConfirmation(report?.status,query);
   return <div className="outing-report-page">
@@ -33,11 +35,12 @@ export default async function Page({ params, searchParams }: {
     <h1>Informe de salida</h1><p>{brief.outing.title}</p>
     {confirmation && <StatusRibbon message={confirmation} />}
     {report?.status === 'borrador' && <p className="note">Borrador · Sin finalizar. Los cambios guardados se precargan a continuación.</p>}
-    {editing ? <ReportForm key={`${report?.id??'new'}:${report?.updated_at?.toISOString()??'new'}`} token={token} version={report?.updated_at?.toISOString()??'new'} lead={{ name: String(lead.name), email: String(lead.email || '') }}
+    {editing ? <ReportForm key={`${report?.id??'new'}:${report?.updated_at?.toISOString()??'new'}`} token={token} version={report?.updated_at?.toISOString()??'new'} lead={{ id:access.lead_registration_id, name: String(lead.name), email: String(lead.email || '') }}
       initial={{ labour: savedLabour, location: report?.location ?? brief.outing.location,
         activity: report ? activityOptions.find(option => option === report.activity) ?? '' : defaults.activity, starts: report?.starts ?? brief.outing.starts, ends: report?.ends ?? brief.outing.ends,
         actions: report?.actions ?? '', host: report?.host ?? '', observations: report?.observations ?? '' }}
-      participants={brief.people.map(person => ({ id: person.id, name: person.name }))}
+      daily={daily} initialDaily={dailyRows} initialWork={report?.work||[]}
+      participants={brief.people.map(person => ({ id: person.id, name: person.name, starts:person.starts, ends:person.ends }))}
       selected={report?.participants.filter(person => person.attended && brief.people.some(current => current.id === person.id)).map(person => person.id)} />
       : <section className="card"><h2>Informe finalizado</h2><p>Este informe es definitivo y ya no se puede editar.</p><OutingReportView report={report} /></section>}
   </div>;

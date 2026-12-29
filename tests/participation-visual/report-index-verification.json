@@ -1,0 +1,33 @@
+{
+  "method": "CUA consumidor real; PostgreSQL local 18.7 confirmado",
+  "viewports": [
+    "1366x900",
+    "390x844",
+    "320x740"
+  ],
+  "verified": [
+    "índice 1 … 6 7 8 … 15 en desktop",
+    "índice 1 … 7 … 15 en celular",
+    "índice mínimo 1 7 15 a 320 px con selector disponible",
+    "selector de las 15 fechas",
+    "datos independientes conservados entre fechas",
+    "error de horas revela día 7 y enfoca campo",
+    "Escape retorna foco al disparador",
+    "controles bloqueados durante guardado",
+    "borrador persistido y sin acreditar asistencia"
+  ],
+  "persistence": {
+    "days": 15,
+    "declarations": 30,
+    "status": "borrador",
+    "counts": {
+      "evidence": 0,
+      "mail": 0,
+      "demo": 0
+    }
+  },
+  "limitations": [
+    "sin lector hablado ni dispositivo físico",
+    "no se repitió finalización en CUA ni integración de negocio para este cambio solo de navegación"
+  ]
+}

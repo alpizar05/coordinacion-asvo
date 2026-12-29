@@ -1,0 +1,38 @@
+{
+  "method": "CUA real report + isolated SQL verification",
+  "postgres": "18.7",
+  "counts": {
+    "reports": 1,
+    "declarations": 2,
+    "drafts": 1,
+    "finals": 1,
+    "mail": 0,
+    "demo_mail": 0
+  },
+  "mobile": {
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390
+  },
+  "observed": [
+    "multiple errors reveal hidden section",
+    "13-hour observation requirement and independent correction",
+    "group application retained two rows",
+    "double click pending disabled",
+    "malformed result no false success",
+    "general and multiple field errors together",
+    "unexpected rejection preserves fields",
+    "real draft committed once",
+    "draft reload",
+    "real finalization on mobile committed once",
+    "finalized read-only after reload",
+    "daily summary no legacy participants error after fix",
+    "prepared last-row removal returns focus and does not persist"
+  ],
+  "notVerified": [
+    "spoken screen readers",
+    "physical devices",
+    "other browser engines",
+    "full visual matrix"
+  ]
+}

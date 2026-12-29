@@ -1,4 +1,9 @@
+export type DailyParticipation = {
+ date:string; participation:'participo'|'no_participo'|'conflicto'|'pendiente';
+ validatedHours:number|null; overlapping:boolean;
+};
 export type ParticipationRow = {
+  daily?:DailyParticipation[];
   category?:string|null;id:string; outing_id:string; title:string; unit:string; starts:string; ends:string;
   outing_start:string; outing_end:string; status:string; outing_status:string; flexible:boolean;
   historical_participation?: string | null;

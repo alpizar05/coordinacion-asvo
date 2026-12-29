@@ -1,0 +1,17 @@
+{
+  "method": "CUA consumidor real con nombres ficticios largos; sin enviar formulario",
+  "viewports": ["390x844", "320x740", "1366x900"],
+  "results": {
+    "chooseDateButtonCount": 0,
+    "pickerDateCount": 15,
+    "smallIndex": ["1", "…", "7", "15"],
+    "mobileNameWidth": 264,
+    "mobileRowWidth": 264,
+    "hoursBelowName": true,
+    "mobileScrollWidths": {"390": 390, "320": 320},
+    "desktopColumns": "542px 112px",
+    "preparedLeadHoursAfterNavigation": 7,
+    "escapeReturnsToEllipsis": true
+  },
+  "limitations": ["sin lector hablado ni dispositivo físico", "sin nuevo guardado SQL: cambio de presentación"]
+}
