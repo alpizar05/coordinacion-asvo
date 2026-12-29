@@ -20,7 +20,7 @@ Alcance preparado: informe del 70, conciliación diaria, Trayectoria/métricas p
 
 Tipos, lint, formato configurado, contratos y compilación Next aislada con comprobaciones HTTP/Auth.js/cron/server-only correctos antes de publicar. 242 unitarias y pruebas SQL locales daily-report/daily-conciliation/schema-migrations vigentes; evidencia CUA local desktop/celular y persistencia ficticia en el [rediseño](rediseno-informe-diario-70.md). Escáner del diff seleccionado: cero hallazgos; no certifica ausencia universal de secretos.
 
-La rama de producción es main. El estado del despliegue de este código se verifica después del push; este apartado registra la preparación y el esquema aplicado, sin anticipar un resultado de Vercel.
+La rama de producción es main. El commit funcional `df0c2406d4f961e693703a47ec60eca0bf3a9f76` se subió a GitHub y Vercel confirmó estado **success** en [el despliegue del informe](https://vercel.com/asvo-coordinacion/coordinacion-asvo/kSRw26ND3YoMXotFeA6Wk7a3w2Bt). Lecturas HTTP posteriores: portada, Coordinación y `/api/auth/providers` responden 200. La ruta del informe rechaza un enlace ficticio inválido y sirve el CSS nuevo del índice/filas compactas; sin consultar enlaces privados reales ni efectuar guardados. [Recibo agregado](publicacion-informe-diario-70.json).
 
 ## Límites conservados
 

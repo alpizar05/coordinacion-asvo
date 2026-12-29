@@ -1,0 +1,101 @@
+{
+  "verifiedAt": "2026-12-29T14:17:35.268832+00:00",
+  "commit": "df0c2406d4f961e693703a47ec60eca0bf3a9f76",
+  "deployment": {
+    "provider": "Vercel",
+    "status": "success",
+    "url": "https://vercel.com/asvo-coordinacion/coordinacion-asvo/kSRw26ND3YoMXotFeA6Wk7a3w2Bt"
+  },
+  "schema": {
+    "executed": [
+      "0021_daily_report_drafts",
+      "0022_daily_attendance_resolutions",
+      "0023_daily_attendance_activation",
+      "0024_daily_report_group_actions",
+      "0025_daily_hours_optional_observation",
+      "0026_daily_report_minimum_hour"
+    ],
+    "checksums": [
+      {
+        "id": "0021_daily_report_drafts",
+        "checksum": "665db83c91535e51575506f84a904acd1582aa2fe70d97173ad839ea308908de"
+      },
+      {
+        "id": "0022_daily_attendance_resolutions",
+        "checksum": "1861da45559943de9b34801e798dced4dff29b5b7430ee75d8b1c4c692123d55"
+      },
+      {
+        "id": "0023_daily_attendance_activation",
+        "checksum": "6ae865aba4613c3c69aef17bbe36489a131a6d290a68d0d98fbdb5fe7990f3e7"
+      },
+      {
+        "id": "0024_daily_report_group_actions",
+        "checksum": "96f0a56692572cc4cd2a22f42cde455e3da996bf6a1bc11ac304b40bb9e65908"
+      },
+      {
+        "id": "0025_daily_hours_optional_observation",
+        "checksum": "c450da81b127e37f1776e61602841b357489a1acb8da5e0d4d53bb35e8d87e6c"
+      },
+      {
+        "id": "0026_daily_report_minimum_hour",
+        "checksum": "b5e970ceb809e0ba7a198163235ba912d47759d5ab2176a02d0b6dd23cb56c56"
+      }
+    ],
+    "pending": [],
+    "originalTables": 74,
+    "originalDataUnchanged": true,
+    "newCounts": [
+      {
+        "declarations": 0,
+        "resolutions": 0,
+        "actions": 0
+      }
+    ],
+    "minimumHoursConstraint": [
+      {
+        "conname": "daily_report_minimum_hour",
+        "convalidated": false
+      }
+    ]
+  },
+  "backup": {
+    "created": true,
+    "sha256": "5ffbb3335a0181784b715cdc60cc86f9be7e1b51875d4ffe45fb1208a7dde20d",
+    "bytes": 6581042,
+    "indexReadable": true,
+    "restorationTest": true,
+    "restoredTables": 74,
+    "temporaryClusterRemoved": true
+  },
+  "checks": {
+    "types": true,
+    "lint": true,
+    "format": true,
+    "contracts": true,
+    "isolatedSecurityBuild": true,
+    "unitTests": 242,
+    "integration": [
+      "daily-report",
+      "daily-conciliation",
+      "schema-migrations"
+    ],
+    "stagedSecretFindings": 0,
+    "http": {
+      "/": 200,
+      "/coordinacion": 200,
+      "/api/auth/providers": 200
+    },
+    "invalidPrivateLinkDenied": true,
+    "newReportCssServed": true
+  },
+  "realSaves": 0,
+  "importsExecuted": false,
+  "communicationsExecuted": false,
+  "pending": [
+    "production save end-to-end not executed",
+    "expanded visual matrix",
+    "spoken screen readers and physical devices",
+    "first remote CI remains independent",
+    "retention and infrastructure controls"
+  ]
+}
