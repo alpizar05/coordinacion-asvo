@@ -1,0 +1,44 @@
+{
+  "recordedAt": "2026-12-30T00:47:11.047685+00:00",
+  "functionalCommit": "ca4904f290555e763c7af101e9ef12605bf9825d",
+  "deployment": {
+    "state": "success",
+    "url": "https://vercel.com/asvo-coordinacion/coordinacion-asvo/4kMH95MzTrCnLQRv348eCKjdYKUy"
+  },
+  "backup": {
+    "bytes": 6612626,
+    "sha256": "7ebd82a3d8eb2b3d93f6852b176216d0c61fae7a0c63a0f6ed36e2de32e4e9b0",
+    "restoreVerified": true,
+    "tablesVerified": 77,
+    "privateFilesOutsideRepository": true
+  },
+  "migration": {
+    "executed": [
+      "0027_meetings"
+    ],
+    "originalTables": 77,
+    "originalDataUnchanged": true,
+    "pending": []
+  },
+  "readOnlyVerification": {
+    "unauthenticatedMeetingsStatus": 404,
+    "publicHomeStatus": 200,
+    "authProvidersStatus": 200,
+    "institutionalSession": true,
+    "emptyListObserved": true,
+    "createDialogOpenedWithoutSubmit": true,
+    "mobileViewport": [
+      390,
+      844
+    ],
+    "mobileOverflow": false,
+    "counts": {
+      "meetings": 0,
+      "participants": 0,
+      "changes": 0
+    }
+  },
+  "institutionalRetention": "pending",
+  "realMeetingWrites": false,
+  "workflowActivated": false
+}

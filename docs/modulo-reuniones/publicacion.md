@@ -18,7 +18,9 @@ Alcance exclusivo del módulo de reuniones y sus dependencias compartidas necesa
 
 [Auditoría final local](auditoria-final.md): 254 unitarias con cobertura acotada, 137 controles SQL del módulo y regresiones, contratos, tipos, lint/formato y compilación aislada. CUA desktop/celular y SQL ficticio separados. Los controles previos no se presentan como pruebas de escritura en producción. Revisión de secretos de archivos seleccionados sin hallazgos; escaneo heurístico, no garantía universal.
 
-Publicación del código y comprobación del despliegue: en curso al preparar este registro; se incorporará el recibo remoto confirmado. No se activan workflows ni se cambia configuración de proveedores.
+El commit funcional `ca4904f290555e763c7af101e9ef12605bf9825d` se subió a `main` y Vercel confirmó **success** en [el despliegue del módulo](https://vercel.com/asvo-coordinacion/coordinacion-asvo/4kMH95MzTrCnLQRv348eCKjdYKUy). El build del contenido exacto seleccionado también pasó en una copia aislada; se retiró después. No se activaron workflows ni se cambió configuración de proveedores.
+
+Verificación remota sin guardados: portada y `/api/auth/providers` responden 200; `/coordinacion/reuniones` devuelve 404 sin autorización. La sesión institucional existente se renovó mediante Microsoft y permitió consultar el menú Reuniones, el listado de **0 reuniones** y abrir/cerrar el formulario sin completarlo ni enviarlo. La presentación móvil a 390×844 no mostró desbordamiento. SQL posterior confirmó **0 reuniones, 0 participantes y 0 cambios**. No se crearon datos reales para probar asistencia, estados o Trayectoria: esas operaciones mantienen su evidencia local. [Recibo agregado](publicacion.json).
 
 ## Pendientes que se conservan
 
