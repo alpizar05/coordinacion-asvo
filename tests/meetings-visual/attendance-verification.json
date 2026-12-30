@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-29T21:57:48.086Z",
+  "method": "CUA consumidores reales + SQL local confirmado; respuestas defectuosas simuladas antes del commit",
+  "runtimes": {
+    "node": "26.13.1",
+    "postgres": "18.7"
+  },
+  "viewports": [
+    [
+      1366,
+      900
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "counts": {
+    "meetings": 31,
+    "participants": 6,
+    "changes": 6,
+    "updates": 6,
+    "mail": 0,
+    "demo_mail": 0,
+    "outings": 0,
+    "registrations": 0,
+    "reports": 0
+  },
+  "main": {
+    "title": "Mesa ficticia 01 corregida",
+    "status": "cancelada",
+    "version": "6"
+  },
+  "history": [
+    "attendance",
+    "realized",
+    "attendance",
+    "cancelled",
+    "corrected"
+  ],
+  "eventRecords": 1,
+  "observed": [
+    "payload incompleto no cierra ni confirma",
+    "error general y varios errores por persona/motivo",
+    "conservación de selección y motivo ante rechazo",
+    "Escape durante pending conserva modal y controles deshabilitados",
+    "doble clic durante pending produce una mutación",
+    "realización exige revisión explícita y conserva pendientes",
+    "corrección de asistencia exige motivo",
+    "cancelación exige motivo y confirmación de impacto; conserva evidencia",
+    "corrección de datos cancelados conserva estado y asistencia",
+    "selector compartido oculto por CSS corregido",
+    "foco tras realización llega a Asistencia y estado",
+    "regreso conserva búsqueda y enfoca fila",
+    "sin desbordamiento en viewports probados"
+  ],
+  "limits": [
+    "sin lector hablado ni dispositivos físicos",
+    "sin otros motores zoom forced-colors ni matriz exhaustiva",
+    "sin prueba UI de respuesta perdida después del commit",
+    "sin Trayectoria, etapa 5 pendiente",
+    "no representa datos reales ni publicación"
+  ]
+}

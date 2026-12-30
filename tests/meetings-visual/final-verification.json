@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-29T23:15:06.764Z",
+  "method": "CUA consumidor real con respuesta fallida simulada después de commit real; SQL local de solo lectura y eventos sin formularios",
+  "runtimes": {
+    "node": "26.13.1",
+    "postgres": "18.7"
+  },
+  "viewports": [
+    [
+      1366,
+      900
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "counts": {
+    "meetings": 32,
+    "participants": 6,
+    "changes": 3,
+    "creations": 1,
+    "updates": 2,
+    "outings": 0,
+    "registrations": 0,
+    "reports": 0,
+    "mail": 0,
+    "demo_mail": 0
+  },
+  "events": {
+    "create": 1,
+    "attendance": 1,
+    "realize": 1
+  },
+  "observed": [
+    "doble clic: una invocación y una creación durable; respuesta posterior al commit fallida sin cierre ni confirmación",
+    "título fecha modalidad conservados, controles recuperados y descarte de formulario no elimina reunión",
+    "consulta explícita del guardado por filtro y detalle",
+    "menú compacto desktop y panel inferior móvil",
+    "Escape durante pending de asistencia conserva modal con cierre deshabilitado",
+    "doble clic en asistencia: una invocación y una mutación",
+    "realización parcial conserva pendiente y foco en encabezado al ocultar acción",
+    "lista filtrada → reunión → persona → Participaciones → reunión → lista filtrada",
+    "una reunión acreditada por separado de salidas días y horas; retorno a fila y sin desbordamiento"
+  ],
+  "sourceSha256": {
+    "app/actions/meetings.ts": "5996e9a7bf2912f86753a0ffcf9ed5b8d943161c6bc2cfb639242fc2a7f628fb",
+    "app/coordinacion/registro/meeting-trajectory.tsx": "b62394bda397fea469380be5f64e72c0dfe172a040265ffbd51087d82af27b15",
+    "app/coordinacion/registro/[id]/page.tsx": "d212e8d9d72d0dee2e21a1e0c8c46760c3a04399500a0268aaa62c87451ec266",
+    "migrations/0027_meetings.sql": "ef0bdc16a7b338fd297aa455875f0f4d44640dc5785ebfd5e3c7428c370b8c5c",
+    "lib/meeting-decision-input.ts": "c3dd6bbf80cdcd2c057c530c1e59dc0d87e0f77fc3231e831a01f5a8e0950525",
+    "lib/meeting-decisions.ts": "8662a0360477ba9d3d9f079958fa407fa1ee7ee607842d922a0e6271b4645277",
+    "lib/meeting-editor.ts": "315ad4906fe26345aa6923dbccdbc178596aecfe5ad85ee1ce308a119041952d",
+    "lib/meeting-management.ts": "acdb6930d1da7bb2c636fe1bc263d93df61e8d4eea7cb86742a726fa2038d336",
+    "lib/meeting-presentation.ts": "01e161d2d7a1ce510ff5f47b23886618652a4e27b165bffd0fe79a1243930b5b",
+    "lib/meeting-queries.ts": "bc70362e37f91479da83e79ffd95d908662631f87a825d39017baa1980f33f65",
+    "lib/meeting-store.ts": "ca61cfa239e3660a1c30fcfc5bda5c15e80525625611f53502cc19537dd9c612",
+    "lib/meeting-trajectory.ts": "808d529707b56acdc7d54ed42b838669d7ffe0a4f468458da6d3b3102e85c645",
+    "lib/meeting-types.ts": "bb233fc146fe809a431f5b5580a044c9578b20f4b59a42ae6b6a3cda09b3ec36",
+    "lib/meeting-validation.ts": "0f4bef483edfebe27371c80646df8cb82218cb16e2fbae53863adcd79274c717",
+    "app/coordinacion/reuniones/attendance.tsx": "b969e638feb9c5a21edc5526f534966555e849e52f1a0a86d9f158779ba4e5fa",
+    "app/coordinacion/reuniones/editor.tsx": "cf803361f751105f8e957d916dc96bc543f9846225bc5625419d1a15cf3f7f21",
+    "app/coordinacion/reuniones/filters.tsx": "e2189675d97a6b26b77de67228c097138db2db01c65d942905ee8412615ec212",
+    "app/coordinacion/reuniones/meetings.css": "2da61ea5c867274da76f0d5d23e3d11a10c10e489f8b97330bb5f683352ac968",
+    "app/coordinacion/reuniones/page.tsx": "dbcc6d6e563bc279e7582b71bcd93cb70df3cb73c08c98bf1cbf37befbfa9621",
+    "app/coordinacion/reuniones/row-menu.tsx": "a49c4cf4d2c356b496c3922d99cbd61f9ef82ad1bf2c8b66be52c075831eb387",
+    "app/coordinacion/reuniones/[id]/page.tsx": "87e1b2b6df85bdeec9ae97e6ed6609dc885a29d02954958d16c4832da5c3e048"
+  },
+  "limits": [
+    "fallo posterior simulado: no reproduce una caída real de red",
+    "sin fallo de conexión de consulta Trayectoria por UI",
+    "sin lector hablado dispositivos físicos otros motores zoom forced-colors ni CI remota",
+    "evidencia histórica complementaria para demás variantes; no matriz exhaustiva",
+    "retención institucional pendiente, sin políticas de borrado"
+  ]
+}

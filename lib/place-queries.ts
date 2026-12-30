@@ -3,7 +3,7 @@ import {allows,type StaffPrincipal} from './authorization';
 import {uuid,outingIsEditable,type Transaction} from './registration';
 import {historicalId} from './historical-reading';
 import {isPlaceKind,inputObject} from './place-validation';
-import type {PlaceNode,PlaceDetail,PlaceImpact,PlaceQueryResult,PlaceSelectionContext,PlaceSelectionItem} from './place-types';
+import type {PlaceNode,PlaceDetail,PlaceImpact,PlaceQueryResult,PlaceSelectionContext,PlaceSelectionItem,MeetingPlaceSelectionContext} from './place-types';
 import {PlaceFailure,placeFail,placePrincipal,placeLock,requirePlaceOperation,placeChain,requirePlaceDetail,placeImpact,type PlaceDb} from './place-store';
 import {selectionItem} from './place-hierarchy';
 async function read<T>(db:PlaceDb,user:StaffPrincipal,callback:(tx:Transaction)=>Promise<T>):Promise<PlaceQueryResult<T>>{
@@ -57,9 +57,19 @@ export async function authorizePlaceSelection(tx:Transaction,user:StaffPrincipal
   if(!rows.length||!rows.some(r=>outingIsEditable(r.status))||!allows(p,'series.common-edit',{units:rows.map(r=>r.unit)})||!rows.every(r=>allows(p,'places.select',{unit:r.unit})))placeFail('No tenés permiso para seleccionar datos comunes de esa convocatoria.');
  }else placeFail('El contexto de selección no es válido.');
 }
-export function selectPlaces(db:PlaceDb,user:StaffPrincipal,context:PlaceSelectionContext,query=''):Promise<PlaceQueryResult<PlaceSelectionItem[]>>{
+async function authorizeMeetingPlaceSelection(tx:Transaction,user:StaffPrincipal,context:MeetingPlaceSelectionContext){
+ const p=await placePrincipal(tx,user);
+ if(context.kind==='meeting-create'){
+  if(Object.keys(context).some(k=>!['kind','unit'].includes(k))||typeof context.unit!=='string'||!allows(p,'meetings.create',{unit:context.unit})||!(await tx`select 1 from units where name=${context.unit}`).length)placeFail('No tenés permiso para seleccionar lugares de esa reunión.');
+ }else if(context.kind==='meeting'){
+  if(Object.keys(context).some(k=>!['kind','id'].includes(k))||!uuid(context.id))placeFail('La reunión no es válida.');
+  const [meeting]=await tx<{unit:string}[]>`select unit from meetings where id=${context.id}`;
+  if(!meeting||!allows(p,'meetings.update',{unit:meeting.unit}))placeFail('No tenés permiso para seleccionar lugares de esa reunión.');
+ }
+}
+export function selectPlaces(db:PlaceDb,user:StaffPrincipal,context:PlaceSelectionContext|MeetingPlaceSelectionContext,query=''):Promise<PlaceQueryResult<PlaceSelectionItem[]>>{
  return read(db,user,async tx=>{
-  await authorizePlaceSelection(tx,user,context);if(typeof query!=='string'||query.length>240)placeFail('Usá hasta 240 caracteres para buscar.');
+  if(context.kind==='meeting-create'||context.kind==='meeting')await authorizeMeetingPlaceSelection(tx,user,context);else await authorizePlaceSelection(tx,user,context);if(typeof query!=='string'||query.length>240)placeFail('Usá hasta 240 caracteres para buscar.');
   const rows=await tx<{id:string}[]>`with recursive eligible as (
    select id,array[id] visited,name::text route from places where parent_id is null and active
    union all select p.id,e.visited||p.id,e.route||' › '||p.name from places p join eligible e on p.parent_id=e.id where p.active and not p.id=any(e.visited)

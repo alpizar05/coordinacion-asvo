@@ -173,3 +173,11 @@ La [etapa 4 de Lugares y convocatorias](modulo-lugares/integracion-convocatorias
 ### Cierre local de Lugares — etapa 8
 
 [Auditoría integral](modulo-lugares/auditoria-final.md): regresión CUA nueva de edición/foco/ARIA, descarte, fotos con error general, pending/reintento y regreso a catálogo filtrado. SQL confirma una foto, un evento y cero comunicaciones. Solo se cierra la presentación general del error de proveedor en la matriz específica de fotos; no se alteran totales históricos ni se completa la matriz global, lectores, dispositivos o contactos.
+
+## Extensión local: gestión de Reuniones (etapa 3)
+
+[Recorridos y evidencia](modulo-reuniones/gestion-coordinacion.md): listado/filtros/páginas, alta desktop y edición móvil, errores, selección estable, menú compacto/panel inferior, roles y regreso contextual en 1366×900/390×844. SQL ficticio: una creación/una actualización y cero mensajes. No completa asistencia/estados, Trayectoria, Escape durante pending o matrices de lectores/dispositivos/otros motores. No promueve celdas anteriores por analogía.
+
+## Cierre local de Reuniones — etapas 4–6
+
+[Asistencia/estados](modulo-reuniones/asistencia-estados.md), [Trayectoria](modulo-reuniones/trayectoria.md) y [auditoría final](modulo-reuniones/auditoria-final.md) amplían la evidencia de etapa 3 sin modificar sus totales históricos. CUA nueva de cierre en 1366×900/390×844: respuesta fallida simulada después de commit real sin cierre/confirmación, conservación y consulta explícita; menú desktop/panel móvil; Escape bloqueado durante pending de asistencia, una invocación, realización parcial/foco y recorrido multinivel. SQL: una creación, dos actualizaciones y cero correos/salidas/informes. Errores múltiples, secciones ocultas y privacidad/roles mantienen evidencia previa aplicable. Persisten matriz exhaustiva, concurrencia/buscadores por UI, fallo de conexión de Trayectoria, lectores hablados, dispositivos físicos, otros motores, zoom/forced-colors e infraestructura/CI remota. Retención institucional separada y pendiente.

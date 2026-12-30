@@ -1,0 +1,22 @@
+.coordination-content .meeting-heading,.coordination-content .meeting-actions{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.coordination-content .meeting-grid,.coordination-content .meeting-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.coordination-content .meeting-facts dt{font-weight:700}.coordination-content .meeting-facts dd{margin:.3rem 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.coordination-content .meeting-editor details{margin-block:1rem}.coordination-content .meeting-editor summary{cursor:pointer;font-weight:700}
+.coordination-content .meeting-options{display:grid;gap:.5rem;margin-block:.75rem}.coordination-content .meeting-options label{display:flex;flex-direction:row;align-items:flex-start;gap:.5rem;overflow-wrap:anywhere}
+.coordination-content .meeting-options input[type=radio],.coordination-content .meeting-options input[type=checkbox]{width:1.2rem;height:1.2rem;min-height:0;padding:0;margin:.15rem 0 0;flex:0 0 1.2rem}
+.coordination-content .meeting-people{list-style:none;padding:0}.coordination-content .meeting-people li{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.75rem 0;border-bottom:1px solid var(--line)}
+.coordination-content .meeting-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-block:.6rem}.coordination-content .meeting-tags a{font-size:.85rem;background:var(--soft);padding:.2rem .5rem;border-radius:1rem}
+@media(max-width:700px){.coordination-content .meeting-grid,.coordination-content .meeting-facts{grid-template-columns:1fr}.coordination-content .meeting-heading h1{font-size:2rem;overflow-wrap:anywhere}.coordination-content .compact-meetings thead{display:none}.coordination-content .compact-meetings tbody tr{display:grid;grid-template-columns:1fr;gap:.65rem;padding-block:1rem}.coordination-content .compact-meetings tbody th,.coordination-content .compact-meetings tbody td{display:block;width:auto}.coordination-content .compact-meetings td[data-label]::before{content:attr(data-label);display:block;font-size:.85rem;color:var(--muted)}}
+
+.coordination-content .meeting-row-menu{display:grid;gap:.25rem}.coordination-content .meeting-row-menu a{display:flex;align-items:center;min-height:44px;padding:.4rem .65rem;white-space:normal;overflow-wrap:anywhere}
+
+.coordination-content .meeting-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:1rem}.coordination-content .meeting-filters .form-error-summary{grid-column:1/-1}.coordination-content .meeting-filters .form-feedback-field{min-width:0}.coordination-content .meeting-filter-actions{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+@media(max-width:700px){.coordination-content .meeting-filters{grid-template-columns:1fr}}
+
+.coordination-content .meeting-attendance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.coordination-content .meeting-attendance-grid label{overflow-wrap:anywhere}
+@media(max-width:700px){.coordination-content .meeting-attendance-grid{grid-template-columns:1fr}}
+
+.coordination-content .meeting-decision-cancel .coordination-modal-footer button[type=submit]{background:var(--coord-danger-soft);color:var(--coord-danger);border-color:var(--coord-danger)}
+.coordination-content .meeting-decision-cancel .coordination-modal-footer button[type=submit]:hover{background:var(--coord-danger);color:var(--paper)}
+
+.meeting-actions button[hidden]{display:none;}

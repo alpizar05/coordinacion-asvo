@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { StatusRibbon } from '../status-ribbon';
 
 const messages: Record<string,string> = {
+  'reunion-creada': 'Reunión creada.',
   'lugar-creado': 'Lugar creado.',
   creada: 'Convocatoria creada.',
   borrador: 'Convocatoria guardada como borrador.',

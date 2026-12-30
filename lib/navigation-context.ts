@@ -1,9 +1,10 @@
-const detailPattern = /^\/coordinacion\/(?:(?:registro|lugares)\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|(?:archivo|convocatorias|salidas|inscripciones|informes|revisiones)\/[0-9a-f]{64}|salidas\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?:\/resumen)?|colecciones\/(?:automaticas|manuales)\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/;
+const detailPattern = /^\/coordinacion\/(?:(?:registro|lugares|reuniones)\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|(?:archivo|convocatorias|salidas|inscripciones|informes|revisiones)\/[0-9a-f]{64}|salidas\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?:\/resumen)?|colecciones\/(?:automaticas|manuales)\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/;
 const criteria: Record<string, string[]> = {
   '/coordinacion': ['unidad','dias','pestana'],
   '/coordinacion/inscripciones': ['estado','unidad','desde','hasta','vista','categoria','buscar','tipo','ambito','pagina','relacion'],
   '/coordinacion/informes': ['estado','unidad','desde','hasta','vista','categoria','buscar','tipo','ambito','pagina','relacion'],
   '/coordinacion/archivo':['categoria','buscar','tipo','ambito','desde','hasta','pagina','relacion'],
+  '/coordinacion/reuniones': ['buscar','unidad','desde','hasta','estado','pagina'],
   '/coordinacion/lugares': ['buscar','tipo','estado','pagina'],
   '/coordinacion/registro': ['buscar','unidad','pagina'],
   '/coordinacion/convocatorias': ['vista','categoria','buscar','tipo','ambito','desde','hasta','pagina','relacion','salidaCategoria','salidaBuscar','salidaUnidad','salidaEstado','salidaAcceso','salidaOrden','serieBuscar','serieTipo','serieDisponibilidad'],
@@ -40,6 +41,8 @@ export function navigationLabel(destination: string): string {
   if(path==='/coordinacion/inscripciones')return 'Volver a solicitudes de inscripción';
   if(path==='/coordinacion/archivo')return 'Volver al archivo histórico';
   if(path.startsWith('/coordinacion/archivo/'))return 'Volver al documento histórico';
+  if(path==='/coordinacion/reuniones')return 'Volver a reuniones';
+  if(path.startsWith('/coordinacion/reuniones/'))return 'Volver a la reunión';
   if(path==='/coordinacion/lugares')return 'Volver a lugares';
   if(path.startsWith('/coordinacion/lugares/'))return 'Volver a la ficha del lugar';
   if(path==='/coordinacion/registro')return 'Volver a voluntariado';
@@ -57,7 +60,7 @@ function validFrame(value: unknown): value is NavigationFrame {
   if(!value || typeof value!=='object')return false;
   const c=value as NavigationFrame;
   return typeof c.destination==='string' && navigationDestination(c.destination)===c.destination
-    && typeof c.anchor==='string' && (/^archivo-[a-f0-9]{64}$/.test(c.anchor)||/^(?:lugar|inscripcion|salida|persona|informe|participacion|bloque|serie-automaticas|serie-manuales|summary-review|summary-no-lead|summary-report|summary-upcoming|transporte|alimentacion)-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(c.anchor))
+    && typeof c.anchor==='string' && (/^archivo-[a-f0-9]{64}$/.test(c.anchor)||/^(?:reunion|lugar|inscripcion|salida|persona|informe|participacion|bloque|serie-automaticas|serie-manuales|summary-review|summary-no-lead|summary-report|summary-upcoming|transporte|alimentacion)-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(c.anchor))
     && (c.list===undefined || /^[a-z-]{1,60}$/.test(c.list))
     && (c.index===undefined || (Number.isSafeInteger(c.index)&&c.index>=0))
     && (c.neighbors===undefined || (Array.isArray(c.neighbors)&&c.neighbors.length<=16&&c.neighbors.every(id=>typeof id==='string'&&(/^archivo-[a-f0-9]{64}$/.test(id)||/^[a-z-]+-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id)))))
@@ -115,6 +118,7 @@ export function navigationResetList(before:string,after:string):string|undefined
   }
   if(url.pathname==='/coordinacion/archivo')return 'historical-documents';
   if(/^\/coordinacion\/registro\//.test(url.pathname))return 'historical-trajectory';
+  if(url.pathname==='/coordinacion/reuniones')return 'meetings';
   if(url.pathname==='/coordinacion/lugares')return 'places';
   if(url.pathname==='/coordinacion/registro')return 'volunteers';
   if(url.pathname==='/coordinacion/inscripciones')return 'requests';

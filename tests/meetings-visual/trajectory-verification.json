@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-29T22:36:42.172Z",
+  "method": "CUA consumidores reales + SQL local de solo lectura; corrección y cancelación mediante acciones reales",
+  "runtimes": {
+    "node": "26.13.1",
+    "postgres": "18.7"
+  },
+  "viewports": [
+    [
+      1366,
+      900
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "counts": {
+    "meetings": 31,
+    "participants": 8,
+    "changes": 2,
+    "updates": 2,
+    "outings": 0,
+    "registrations": 0,
+    "reports": 0,
+    "mail": 0,
+    "demo_mail": 0
+  },
+  "states": [
+    {
+      "id": "33333333-3333-4333-8333-000000001002",
+      "status": "realizada",
+      "version": "2",
+      "attendance": "ausente"
+    },
+    {
+      "id": "33333333-3333-4333-8333-000000001031",
+      "status": "cancelada",
+      "version": "2",
+      "attendance": "presente"
+    }
+  ],
+  "observed": [
+    "dos reuniones asistidas de unidades diferentes, sin sumar salidas días u horas",
+    "detalle desde Trayectoria por teclado y regreso a sección y fila en desktop/celular",
+    "presentación compacta móvil sin desbordamiento",
+    "corrección a ausente retira fila y vuelve al siguiente registro disponible",
+    "Administración: proyección mínima sin enlaces ni datos restringidos en HTML",
+    "acceso directo de Administración a detalle denegado",
+    "Coordinación de unidad no obtiene acceso a ficha completa",
+    "cancelación conserva presencia original y retira acreditación",
+    "estado vacío correcto con contador cero"
+  ],
+  "limits": [
+    "sin lector hablado ni dispositivos físicos",
+    "sin otros motores zoom forced-colors ni CI remota",
+    "sin prueba visual de caída de conexión de la consulta",
+    "no cubre matriz exhaustiva de reuniones ni cierre integral etapa 6"
+  ]
+}

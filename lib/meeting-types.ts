@@ -1,0 +1,11 @@
+import type {FormResult} from './form-result';
+export type MeetingStatus='programada'|'realizada'|'cancelada';
+export type MeetingModality='presencial'|'virtual'|'hibrida';
+export type MeetingAttendance='pendiente'|'presente'|'ausente';
+export type MeetingParticipant={volunteerId:string;attendance:MeetingAttendance};
+export type MeetingValues={title:string;unit:string;date:string;modality:MeetingModality;placeId:string|null;placeVersion:string|null;placeText:string|null;virtualUrl:string|null;objective:string;agreements:string;participants:MeetingParticipant[]};
+export type MeetingCommand=MeetingValues&{id?:string;expectedVersion?:string;creationIntent?:string;status:MeetingStatus;reason:string};
+export type MeetingResult=FormResult<string,{id:string;version:string;outcome:'created'|'updated'|'unchanged'|'replayed'}>;
+export type MeetingQuery<T>={data:T;error?:never}|{data?:never;error:string};
+export type MeetingDecision='attendance'|'realize'|'cancel';
+export type MeetingDecisionSnapshot={id:string;title:string;date:string;status:MeetingStatus;version:string;participants:(MeetingParticipant&{name?:string})[]};

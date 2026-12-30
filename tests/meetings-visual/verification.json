@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-29T21:20:02.441Z",
+  "method": "CUA consumidores reales y SQL local ficticio",
+  "runtimes": {
+    "node": "26.13.1",
+    "postgres": "18.7"
+  },
+  "viewports": [
+    [
+      1366,
+      900
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "counts": {
+    "meetings": 32,
+    "participants": 4,
+    "changes": 2,
+    "creations": 1,
+    "updates": 1,
+    "mail": 0,
+    "demo_mail": 0,
+    "outings": 0,
+    "registrations": 0,
+    "reports": 0,
+    "volunteers": 28
+  },
+  "observed": [
+    "listado y filtros combinados",
+    "Hasta invertido conserva criterios y recibe foco",
+    "paginación y reinicio al cambiar filtros",
+    "crear desde modal real con catálogo y dos personas de distintas unidades",
+    "errores múltiples iniciales",
+    "respuesta sin payload no cierra ni confirma",
+    "error general y varios mensajes por campo",
+    "resumen revela detalles opcionales y enfoca campo con ARIA",
+    "corrección independiente conserva otros errores",
+    "rechazo conserva título lugar y participantes",
+    "pending deshabilita envío",
+    "doble clic crea una sola reunión y actualiza una vez",
+    "selección con controles estables conserva foco",
+    "menú compacto desktop y panel inferior móvil",
+    "descarte Escape conserva datos hasta confirmación",
+    "modalidad virtual conserva preparación al alternar sin guardar",
+    "lista detalle persona regreso",
+    "regreso conserva filtros página y enfoca registro editado",
+    "unidad limitada a BRIF sin enlaces a fichas completas",
+    "admin y sin sesión muestran 404",
+    "documento móvil 390 px sin desbordamiento"
+  ],
+  "limits": [
+    "Escape durante guardado no medido: intento llegó después de terminar; no se presenta como verificado",
+    "sin lector hablado ni dispositivo físico",
+    "sin otros motores zoom ni forced-colors",
+    "sin matriz exhaustiva ni CI remota",
+    "sin formularios de asistencia o acreditación en Trayectoria"
+  ]
+}

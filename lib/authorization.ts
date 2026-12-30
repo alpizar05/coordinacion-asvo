@@ -4,6 +4,7 @@ export type PolicyResource={unit?:string;units?:readonly string[];createdBy?:str
 type Rule='admin'|'general'|'registry'|'unit'|'operations'|'all-units'|'owned-collection'|'place-selection';
 /** Executable operation/role/resource matrix. Unknown operations deny by default. */
 export const authorizationMatrix={
+ 'meetings.read':'unit','meetings.create':'unit','meetings.update':'unit','meetings.participants':'unit','meetings.attendance':'unit','meetings.transition':'unit','meetings.change-unit':'general','meetings.select-volunteers':'unit','meetings.trajectory':'registry',
  'history.read':'general','history.trajectory':'registry','history.manage':'general',
  'history.local.review':'general','history.local.apply':'general',
  'places.photos.manage':'general','places.read':'general','places.create':'general','places.update':'general','places.move':'general','places.set-status':'general','places.select':'place-selection',

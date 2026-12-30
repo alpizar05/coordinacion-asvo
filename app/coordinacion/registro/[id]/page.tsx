@@ -1,3 +1,5 @@
+import {meetingTrajectory} from '../../../../lib/meeting-trajectory';
+import {MeetingTrajectory} from '../meeting-trajectory';
 import {historicalTrajectory} from '../../../../lib/historical-queries';
 import {HistoricalTrajectory} from '../historical-trajectory';
 import { ContextReturnLink } from '../../navigation-context';
@@ -42,7 +44,7 @@ export default async function VolunteerProfile({ params, searchParams }: {
       where exists (select 1 from registrations r where r.volunteer_id = ${id} and r.outing_id = o.id)
       order by o.starts desc, o.title, o.id`,
   ]);
-  const [participations,history] = await Promise.all([volunteerParticipations(id),historicalTrajectory(sql,user,id,Number(archivoPagina||1))]);
+  const [participations,history,meetings] = await Promise.all([volunteerParticipations(id),historicalTrajectory(sql,user,id,Number(archivoPagina||1)),meetingTrajectory(sql,user,id)]);
   return <>
     <ContextReturnLink />
     <CoordinationBreadcrumb current={`${person.name} ${person.surname} ${person.second_surname ?? ""}`.trim()} parent={{ href: "/coordinacion/registro", label: "Voluntariado" }} />
@@ -83,7 +85,7 @@ export default async function VolunteerProfile({ params, searchParams }: {
     </div>
 </>},
       {key:'participations',label:'Participaciones',content:<>    <Participations historicalCourses={history.data?.completedCourses??null} historicalCompleted={history.data?.completedHistorical??null} rows={participations} canManage={coordinates} name={`${person.name} ${person.surname} ${person.second_surname ?? ""}`.trim()} />
-<HistoricalTrajectory result={history} canReadArchive={allows(user,'history.read')} personId={id}/></>},
+<MeetingTrajectory result={meetings}/><HistoricalTrajectory result={history} canReadArchive={allows(user,'history.read')} personId={id}/></>},
       {key:'units',label:'Unidades',content:<section className="card"><h2>Unidades de voluntariado</h2><p>Voluntariado General es obligatorio y no puede removerse.</p><ul>{person.units.map((unit:string)=><li key={unit}>{unit}</li>)}</ul>{coordinates&&<VolunteerUnits volunteerId={id} units={units.map(unit=>unit.name)} selected={person.units}/>}</section>},
       {key:'policies',label:'Pólizas',content:<>    <section className="card">
       <h2>Historial de pólizas</h2>

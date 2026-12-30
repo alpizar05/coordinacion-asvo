@@ -47,7 +47,7 @@ export function Participations({ rows, canManage, name, historicalCompleted, his
             outing={{flexible:row.flexible,first_day:row.outing_start,last_day:row.outing_end}} /></td>}
         </tr>)}</tbody>
       </table>
-    </div> : <p>Todavía no hay inscripciones o participaciones registradas para esta persona.</p>}
+    </div> : <p>Todavía no hay inscripciones o participaciones de salidas registradas para esta persona.</p>}
     <p className="muted">Se muestra la trayectoria disponible en la plataforma. La ausencia de registros no significa que la persona no haya participado anteriormente en ASVO.</p>
   </section></>;
 }

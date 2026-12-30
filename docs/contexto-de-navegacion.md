@@ -101,3 +101,7 @@ Se verificaron con CUA las tres bandejas, filtros combinados, recarga, consulta 
 ## Consulta histórica local
 
 Archivo (`buscar`, `tipo`, `ambito`, `desde`, `hasta`, `pagina`, `relacion`) → documento SHA → persona/Lugar → regreso reutiliza el mismo almacén y restaurador. Anchors `archivo-` con SHA de 64 dígitos hexadecimales; no se habilitan destinos externos ni enlaces privados. La ficha conserva `archivoPagina` con `seccion=participations`; las búsquedas siguen solo en memoria. CUA verificó reserva → documento → persona → documento → reserva y página2 → documento → regreso con foco/página; teclado móvil permite página3. [Evidencia y límites](consulta-archivo-historico.md).
+
+## Extensión local: Reuniones
+
+Etapa 3 añade lista/detalle de reuniones, filtros buscar/unidad/desde/hasta/estado/pagina, anclas reunion-UUID y etiquetas de regreso específicas. Reutiliza el almacén, normalización y restauración existentes; no guarda contenido de reuniones ni participantes. CUA local verificó reunión → persona → reunión y lista filtrada página 2 → edición → regreso con foco al registro. [Evidencia y límites](modulo-reuniones/gestion-coordinacion.md). No amplía permisos de fichas ni integra todavía Trayectoria.
