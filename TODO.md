@@ -387,3 +387,8 @@ Los pendientes de interfaz histórica, CI remota, infraestructura, accesibilidad
 
 - [x] **Habilitar las cinco salidas sin informe identificadas en el adjunto de diciembre.** Cinco salidas confirmadas/18 inscripciones vinculadas, respaldo previo, 73 tablas protegidas intactas y reconocimiento histórico conservado. Tipos/lint/build y pruebas acotadas correctos; sin migraciones ni correo. [Evidencia y límites](docs/salidas-diciembre-sin-informe.md).
 - [ ] **Resolver las cuatro solicitudes nuevas del adjunto.** Dos confirmadas de Junquillal 01–05/01/2027 sin alta, Junquillal 27–30/12 y Corcovado 04–09/01 sin estado. No inferir estado ni asociaciones.
+
+### Compartir el resumen con el 70
+
+- [x] Mostrar enlaces vigentes al cargar y compartir por WhatsApp con mensaje contextual; impedir reemplazo implícito y reutilizar por persona ante reintentos/concurrencia. Cifrado de nuevos enlaces, compatibilidad explícita con huellas anteriores y migración 0028 verificados localmente. [Evidencia y límites](docs/enlace-vigente-70-whatsapp.md).
+- [x] Aplicar migración 0028 con respaldo previo a la publicación autorizada: 80 tablas de datos y tres enlaces originales conservados; cero correo/generación/backfill. [Recibo y límites](docs/enlace-vigente-70-whatsapp.md#publicación-autorizada-y-migración-0028). Enlaces antiguos que solo conservan digest requieren el original o revocación explícita para reemplazarlos.

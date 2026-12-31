@@ -27,11 +27,10 @@ export async function generateBrief(id: string, _previous: FormResult & {link?:s
     const user = await staff();
     if (!user) return {error:'No tenés permiso para generar enlaces de esta salida.'};
     const token = randomBytes(32).toString('base64url');
-    const link = `${appUrl()}/resumen-salida/${token}`;
     const result=await sql.begin(tx=>generateStaffBrief(tx,id,lead,token,user));
     if (result.saved !== true) return result;
     revalidatePath(`/coordinacion/salidas/${id}/resumen`);
-    return {saved:true,link};
+    return result;
   } catch {
     return {error:'No se pudo generar el enlace. Los datos se conservan para reintentar.'};
   }
