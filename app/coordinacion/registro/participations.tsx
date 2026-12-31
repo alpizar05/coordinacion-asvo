@@ -10,15 +10,16 @@ import { RegistrationActions } from '../registration-actions';
 
 export function Participations({ rows, canManage, name, historicalCompleted, historicalCourses }: { rows:ParticipationRow[]; canManage:boolean; name:string; historicalCompleted?:number|null; historicalCourses?:number|null }) {
   const summary = participationSummary(rows);
+  const historicalTotal=historicalCompleted==null?historicalCompleted:historicalCompleted+new Set(rows.filter(r=>r.category!=='curso'&&r.historical_participation==='completada').map(r=>r.id)).size;
   const dailySummary=dailyParticipationMetrics(rows);
   return <><NavigationResults revision={randomUUID()}/><section className="card" id="participaciones" aria-labelledby="participation-title">
     <h2 id="participation-title">Trayectoria y participaciones</h2>
     <dl className="volunteer-trajectory-summary">
-      {historicalCourses!==undefined&&<div><dt>Participaciones históricas en cursos completadas</dt><dd>{historicalCourses??'No disponible'}</dd></div>}{historicalCompleted!==undefined&&<div><dt>Participaciones históricas completadas</dt><dd>{historicalCompleted??'No disponible'}</dd></div>}
+      {historicalCourses!==undefined&&<div><dt>Participaciones históricas en cursos completadas</dt><dd>{historicalCourses??'No disponible'}</dd></div>}{historicalCompleted!==undefined&&<div><dt>Participaciones históricas completadas</dt><dd>{historicalTotal??'No disponible'}</dd></div>}
       <div><dt>Salidas con participación confirmada</dt><dd>{summary.attended}</dd></div>
       <div><dt>Días-persona de voluntariado acreditados</dt><dd>{dailySummary.daysPerson}</dd></div>
       <div><dt>Días calendario únicos acreditados</dt><dd>{dailySummary.calendarDays}</dd></div>
-      <div><dt>Horas de voluntariado validadas{dailySummary.pendingHoursDays||dailySummary.withoutDailyOutings||dailySummary.unclassifiedDays||(historicalCompleted??0)>0?' · total parcial':''}</dt><dd>{dailySummary.hours}</dd></div>
+      <div><dt>Horas de voluntariado validadas{dailySummary.pendingHoursDays||dailySummary.withoutDailyOutings||dailySummary.unclassifiedDays||(historicalTotal??0)>0?' · total parcial':''}</dt><dd>{dailySummary.hours}</dd></div>
       <div><dt>Días con participación pendiente de conciliación</dt><dd>{dailySummary.pendingParticipationDays}</dd></div>
       <div><dt>Registros diarios con horas pendientes o posible superposición</dt><dd>{dailySummary.pendingHoursDays}</dd></div>
       <div><dt>Salidas con informe finalizado como 70</dt><dd>{summary.lead}</dd></div>

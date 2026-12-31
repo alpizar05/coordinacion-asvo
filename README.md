@@ -514,3 +514,7 @@ La [precarga de participación diaria](docs/rediseno-informe-diario-70.md#precar
 ## Selectores de Lugares
 
 Búsqueda inmediata por nombre y jerarquía en convocatorias, reuniones y selección de superior. Coordinación general puede crear una ficha desde el selector, revisar coincidencias y recuperarla sin guardar el formulario original. No requiere migraciones ni carga de datos. [Búsqueda compartida](docs/selector-lugares-busqueda-inmediata.md) y [creación contextual, pruebas y límites](docs/selector-lugares-creacion-contextual.md). Código publicado y [verificación en producción desde Nueva convocatoria](docs/verificacion-produccion-selectores-lugares.md): búsqueda y apertura/cancelación sin crear fichas ni guardar cambios; matriz restante pendiente. Funcionarios/contactos siguen en pausa; no se retoma la migración histórica.
+
+## Salidas de diciembre sin informe
+
+[Corrección operativa acotada](docs/salidas-diciembre-sin-informe.md): cinco salidas confirmadas con 18 inscripciones ya archivadas, reconocimiento histórico conservado y listado inicial con todos los estados. Sin importar de nuevo el lote ni enviar correos.

@@ -8,7 +8,7 @@ import {validFormDate} from './form-dates.mjs';
 import {audit} from './registration';
 import type {FormResult} from './form-result';
 
-type Source={id:string;revision:string;version:string;starts:string;ends:string};
+type Source={id:string;revision:string;version:string;starts:string;ends:string;originalStatus?:'confirmada'|'completada'};
 export type RegularizationGroup={key:string;title:string;location:string;unit:string;starts:string;ends:string;capacity:number;flexible:boolean;status:'confirmada'|'completada';sources:Source[]};
 export type RegularizationPlan={key:string;reason:string;groups:RegularizationGroup[]};
 type Receipt={outings:{key:string;id:string;status:string;capacity:number;registrations:string[]}[];registrations:number};
@@ -21,7 +21,7 @@ export function validateRegularization(plan:RegularizationPlan){
  const keys=new Set<string>(),sources=new Set<string>();
  for(const g of plan.groups){
   if(!g||typeof g.key!=='string'||!/^[-a-z0-9]{1,120}$/.test(g.key)||keys.has(g.key)||typeof g.title!=='string'||!g.title.trim()||g.title.length>240||typeof g.location!=='string'||!g.location.trim()||g.location.length>240||!['Voluntariado General','Control y Protección/COVIRENA','BRIF','UEA'].includes(g.unit)||!validFormDate(g.starts)||!validFormDate(g.ends)||g.ends<g.starts||!Number.isSafeInteger(g.capacity)||g.capacity<1||g.capacity>10000||typeof g.flexible!=='boolean'||!['confirmada','completada'].includes(g.status)||!Array.isArray(g.sources)||!g.sources.length||g.capacity<g.sources.length)throw Error('GRUPO_INVALIDO');keys.add(g.key);
-  for(const s of g.sources){if(!s||!historicalId(s.id)||!historicalId(s.revision)||sources.has(s.id)||typeof s.version!=='string'||!/^\d+$/.test(s.version)||!validFormDate(s.starts)||!validFormDate(s.ends)||s.ends<s.starts||s.starts<g.starts||s.ends>g.ends||!g.flexible&&(s.starts!==g.starts||s.ends!==g.ends))throw Error('INSCRIPCION_INVALIDA');sources.add(s.id);}
+  for(const s of g.sources){if(!s||(s.originalStatus!==undefined&&!['confirmada','completada'].includes(s.originalStatus))||!historicalId(s.id)||!historicalId(s.revision)||sources.has(s.id)||typeof s.version!=='string'||!/^\d+$/.test(s.version)||!validFormDate(s.starts)||!validFormDate(s.ends)||s.ends<s.starts||s.starts<g.starts||s.ends>g.ends||!g.flexible&&(s.starts!==g.starts||s.ends!==g.ends))throw Error('INSCRIPCION_INVALIDA');sources.add(s.id);}
  }
  return hash(plan);
 }
@@ -45,7 +45,7 @@ export async function regularizeHistorical(db:postgres.Sql,user:StaffPrincipal,p
      await tx`select pg_advisory_xact_lock(hashtextextended(${'history-management:'+s.id},0))`;
      await tx`select id from asvo_history.records where id=${s.id} for update`;
      const [r]=await tx<SourceRow[]>`${historicalDocumentsQuery(tx,'management')} select * from visible where id=${s.id}`;
-     if(!r||r.entity!=='inscripciones'||r.scope!=='reserva'||r.management_conflict||r.revision_id!==s.revision||r.management_version!==s.version||historicalText(r.raw,'estado')!=='confirmada'||historicalText(r.original_raw,'estado_original').toLowerCase()!=='confirmada'||historicalText(r.raw,'llegada')!==s.starts||historicalText(r.raw,'regreso')!==s.ends||!r.volunteer_id)throw Error('ORIGEN_CAMBIO_O_NO_ADMISIBLE');
+     if(!r||r.entity!=='inscripciones'||r.scope!=='reserva'||r.management_conflict||r.revision_id!==s.revision||r.management_version!==s.version||historicalText(r.raw,'estado')!=='confirmada'||historicalText(r.original_raw,'estado_original').trim().toLowerCase()!==(s.originalStatus??'confirmada')||historicalText(r.raw,'llegada')!==s.starts||historicalText(r.raw,'regreso')!==s.ends||!r.volunteer_id)throw Error('ORIGEN_CAMBIO_O_NO_ADMISIBLE');
      if((await tx`select 1 from asvo_history.operational_links where record_id=${s.id}`).length)throw Error('ORIGEN_YA_VINCULADO');
      sourceRows.push(r);
     }
@@ -62,6 +62,7 @@ export async function regularizeHistorical(db:postgres.Sql,user:StaffPrincipal,p
      const original=historicalText(r.original_raw,'identificacion'),received=historicalText(r.raw,'recibida_en');if(!original||!received||!Number.isFinite(Date.parse(received)))throw Error('RECEPCION_ORIGINAL_REQUERIDA');
      const [person]=await tx`select identification from volunteers where id=${r.volunteer_id} for share`;if(person?.identification!==original)throw Error('IDENTIDAD_DIFIERE');
      const details:Record<string,string|boolean|number>={};
+     if(historicalText(r.original_raw,'estado_original').trim().toLowerCase()==='completada')details.historical_participation='completada';
      const transport=historicalText(r.raw,'transporte_propio'),interest=historicalText(r.raw,'interes_70'),seats=historicalText(r.raw,'espacios_ofrecidos');if(['si','no'].includes(transport))details.transporte=transport==='si';if(['si','no'].includes(interest))details.interes70=interest==='si';if(seats&&/^\d+$/.test(seats))details.ofreceTransporte=Number(seats);for(const[k,n]of [['restricciones_alimentarias','alimentacion'],['observaciones','otro']]as const){const v=historicalText(r.raw,k);if(v)details[n]=v;}
      const id=regularizationId(plan.key,'registration',r.id);await tx`insert into registrations(id,outing_id,volunteer_id,identification,received_at,starts,ends,status,details)values(${id},${outingId},${r.volunteer_id},${original},${received},${historicalText(r.raw,'llegada')},${historicalText(r.raw,'regreso')},'confirmada',${tx.json(details)})`;
      await tx`insert into asvo_history.operational_links(record_id,revision_id,run_key,registration_id)values(${r.id},${r.revision_id},${plan.key},${id})`;

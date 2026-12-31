@@ -382,3 +382,8 @@ Los pendientes de interfaz histórica, CI remota, infraestructura, accesibilidad
 
 - [x] **Publicar búsqueda inmediata y creación contextual de Lugares.** Commit `951c145`, Vercel `success`; sin migraciones ni cargas de datos. [Registro de publicación y verificación](docs/verificacion-produccion-selectores-lugares.md). No completa persistencia ni todos los consumidores en producción.
 - [x] **Verificar búsqueda y apertura contextual en producción, exclusivamente desde Nueva convocatoria y sin guardados.** `prusia`/`IRAZU`, rutas jerárquicas, Flecha abajo/Escape, Nombre precargado, guardado deshabilitado, cancelación y retorno del foco. Desktop 1366×900 y revisión DOM móvil 390×844 sin desbordamiento del diálogo. [Evidencia, método y límites](docs/verificacion-produccion-selectores-lugares.md). Sin altas, selección confirmada, fotos, mensajes ni publicación de convocatoria; no se repitió SQL remoto. Migración histórica y funcionarios/contactos en pausa.
+
+## Acceso operativo a salidas de diciembre
+
+- [x] **Habilitar las cinco salidas sin informe identificadas en el adjunto de diciembre.** Cinco salidas confirmadas/18 inscripciones vinculadas, respaldo previo, 73 tablas protegidas intactas y reconocimiento histórico conservado. Tipos/lint/build y pruebas acotadas correctos; sin migraciones ni correo. [Evidencia y límites](docs/salidas-diciembre-sin-informe.md).
+- [ ] **Resolver las cuatro solicitudes nuevas del adjunto.** Dos confirmadas de Junquillal 01–05/01/2027 sin alta, Junquillal 27–30/12 y Corcovado 04–09/01 sin estado. No inferir estado ni asociaciones.

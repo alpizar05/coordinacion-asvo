@@ -28,7 +28,7 @@ const normalize = (value: string) => value.toLowerCase().normalize('NFD').replac
 export function OutingsTable({ outings }: { outings: OutingRow[] }) {
   const criteria=useTableCriteria();
   const category=criteria.get('salidaCategoria');
-  const query=criteria.get('salidaBuscar'),unit=criteria.get('salidaUnidad'),status=criteria.get('salidaEstado','abierta'),access=criteria.get('salidaAcceso');
+  const query=criteria.get('salidaBuscar'),unit=criteria.get('salidaUnidad'),status=criteria.get('salidaEstado'),access=criteria.get('salidaAcceso');
   const setQuery=(value:string)=>criteria.set({salidaBuscar:value}),setUnit=(value:string)=>criteria.set({salidaUnidad:value}),setStatus=(value:string)=>criteria.set({salidaEstado:value}),setAccess=(value:string)=>criteria.set({salidaAcceso:value});
   const [column,direction]=criteria.get('salidaOrden','starts:desc').split(':');
   const sort={column:columns.some(([key])=>key===column)?column as Column:'starts' as Column,ascending:direction==='asc'};
@@ -81,8 +81,8 @@ export function OutingsTable({ outings }: { outings: OutingRow[] }) {
       ...(unit ? [{key:'unit',label:unit,description:'Unidad',remove:() => setUnit('')}] : []),
       ...(status ? [{key:'status',label:status,description:'Estado',remove:() => setStatus('')}] : []),
       ...(access ? [{key:'access',label:access,description:'Visibilidad',remove:() => setAccess('')}] : []),
-    ]} reset={category || query || unit || access || status !== 'abierta' ? () => {
-      criteria.set({salidaCategoria:''}); setQuery(''); setUnit(''); setAccess(''); setStatus('abierta');
+    ]} reset={category || query || unit || access || status ? () => {
+      criteria.set({salidaCategoria:''}); setQuery(''); setUnit(''); setAccess(''); setStatus('');
     } : undefined} />
     <div className="outings-scroll" tabIndex={0} role="region" aria-label="Tabla de convocatorias">
       <table className="outings-table coordination-compact-table compact-outings" data-navigation-list="outings">
