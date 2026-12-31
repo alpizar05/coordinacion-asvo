@@ -33,9 +33,10 @@ export function listPlaces(db:PlaceDb,user:StaffPrincipal,input:unknown={}):Prom
   const {query='',kind=null,active=null,parentId,page=1}=input;
   if(typeof query!=='string'||query.length>240||(kind!==null&&!isPlaceKind(kind))||(active!==null&&typeof active!=='boolean')||(parentId!==undefined&&parentId!==null&&(typeof parentId!=='string'||!uuid(parentId)))||typeof page!=='number'||!Number.isSafeInteger(page)||page<1||page>100000)placeFail('Revisá los filtros de Lugares.');
   const parentFilter=parentId===undefined?tx``:tx`and parent_id is not distinct from ${parentId}::uuid`;
-  const [count]=await tx<{total:number}[]>`select count(*)::int total from places where strpos(lower(name),lower(${query}))>0 and (${kind}::text is null or kind=${kind}) and (${active}::boolean is null or active=${active}) ${parentFilter}`;
+  const match=tx`strpos(lower(translate((with recursive ancestors as(select p0.id,p0.parent_id,p0.name,array[p0.id] visited from places p0 where p0.id=places.id union all select p1.id,p1.parent_id,p1.name,a.visited||p1.id from places p1 join ancestors a on p1.id=a.parent_id where not p1.id=any(a.visited))select string_agg(name,' › ') from ancestors),'ÁÉÍÓÚÜÑáéíóúüñ','AEIOUUNaeiouun')),lower(translate(${query},'ÁÉÍÓÚÜÑáéíóúüñ','AEIOUUNaeiouun')))>0`;
+  const [count]=await tx<{total:number}[]>`select count(*)::int total from places where ${match} and (${kind}::text is null or kind=${kind}) and (${active}::boolean is null or active=${active}) ${parentFilter}`;
   const validPage=Math.min(page,Math.max(1,Math.ceil(count.total/25)));
-  const rows=await tx<{id:string}[]>`select id from places where strpos(lower(name),lower(${query}))>0 and (${kind}::text is null or kind=${kind}) and (${active}::boolean is null or active=${active}) ${parentFilter} order by lower(name),id limit 25 offset ${(validPage-1)*25}`;
+  const rows=await tx<{id:string}[]>`select id from places where ${match} and (${kind}::text is null or kind=${kind}) and (${active}::boolean is null or active=${active}) ${parentFilter} order by case when lower(translate(name,'ÁÉÍÓÚÜÑáéíóúüñ','AEIOUUNaeiouun'))=lower(translate(${query},'ÁÉÍÓÚÜÑáéíóúüñ','AEIOUUNaeiouun')) then 0 when starts_with(lower(translate(name,'ÁÉÍÓÚÜÑáéíóúüñ','AEIOUUNaeiouun')),lower(translate(${query},'ÁÉÍÓÚÜÑáéíóúüñ','AEIOUUNaeiouun'))) then 1 else 2 end,lower(name),id limit 25 offset ${(validPage-1)*25}`;
   const items=[];for(const row of rows){const path=await placeChain(tx,row.id);if(path.length)items.push({...path[path.length-1],path,eligible:path.every(n=>n.active)});}
   return {items,total:count.total,page:validPage,pageSize:25};
  });
@@ -57,7 +58,7 @@ export async function authorizePlaceSelection(tx:Transaction,user:StaffPrincipal
   if(!rows.length||!rows.some(r=>outingIsEditable(r.status))||!allows(p,'series.common-edit',{units:rows.map(r=>r.unit)})||!rows.every(r=>allows(p,'places.select',{unit:r.unit})))placeFail('No tenés permiso para seleccionar datos comunes de esa convocatoria.');
  }else placeFail('El contexto de selección no es válido.');
 }
-async function authorizeMeetingPlaceSelection(tx:Transaction,user:StaffPrincipal,context:MeetingPlaceSelectionContext){
+export async function authorizeMeetingPlaceSelection(tx:Transaction,user:StaffPrincipal,context:MeetingPlaceSelectionContext){
  const p=await placePrincipal(tx,user);
  if(context.kind==='meeting-create'){
   if(Object.keys(context).some(k=>!['kind','unit'].includes(k))||typeof context.unit!=='string'||!allows(p,'meetings.create',{unit:context.unit})||!(await tx`select 1 from units where name=${context.unit}`).length)placeFail('No tenés permiso para seleccionar lugares de esa reunión.');
@@ -67,13 +68,13 @@ async function authorizeMeetingPlaceSelection(tx:Transaction,user:StaffPrincipal
   if(!meeting||!allows(p,'meetings.update',{unit:meeting.unit}))placeFail('No tenés permiso para seleccionar lugares de esa reunión.');
  }
 }
-export function selectPlaces(db:PlaceDb,user:StaffPrincipal,context:PlaceSelectionContext|MeetingPlaceSelectionContext,query=''):Promise<PlaceQueryResult<PlaceSelectionItem[]>>{
+export function selectPlaces(db:PlaceDb,user:StaffPrincipal,context:PlaceSelectionContext|MeetingPlaceSelectionContext,query='',page=1):Promise<PlaceQueryResult<PlaceSelectionItem[]>>{
  return read(db,user,async tx=>{
-  if(context.kind==='meeting-create'||context.kind==='meeting')await authorizeMeetingPlaceSelection(tx,user,context);else await authorizePlaceSelection(tx,user,context);if(typeof query!=='string'||query.length>240)placeFail('Usá hasta 240 caracteres para buscar.');
+  if(context.kind==='meeting-create'||context.kind==='meeting')await authorizeMeetingPlaceSelection(tx,user,context);else await authorizePlaceSelection(tx,user,context);if(!Number.isSafeInteger(page)||page<1||page>100000)placeFail('Página inválida.');if(typeof query!=='string'||query.length>240)placeFail('Usá hasta 240 caracteres para buscar.');
   const rows=await tx<{id:string}[]>`with recursive eligible as (
    select id,array[id] visited,name::text route from places where parent_id is null and active
    union all select p.id,e.visited||p.id,e.route||' › '||p.name from places p join eligible e on p.parent_id=e.id where p.active and not p.id=any(e.visited)
-  )select p.id from places p join eligible e on e.id=p.id where strpos(lower(e.route),lower(${query}))>0 order by lower(p.name),p.id limit 25`;
+  )select p.id from places p join eligible e on e.id=p.id where strpos(lower(translate(e.route,'ÁÉÍÓÚÜÑáéíóúüñ','AEIOUUNaeiouun')),lower(translate(${query},'ÁÉÍÓÚÜÑáéíóúüñ','AEIOUUNaeiouun')))>0 order by case when lower(translate(p.name,'ÁÉÍÓÚÜÑáéíóúüñ','AEIOUUNaeiouun'))=lower(translate(${query},'ÁÉÍÓÚÜÑáéíóúüñ','AEIOUUNaeiouun')) then 0 when starts_with(lower(translate(p.name,'ÁÉÍÓÚÜÑáéíóúüñ','AEIOUUNaeiouun')),lower(translate(${query},'ÁÉÍÓÚÜÑáéíóúüñ','AEIOUUNaeiouun'))) then 1 else 2 end,lower(p.name),p.id limit 25 offset ${(page-1)*25}`;
   const items:PlaceSelectionItem[]=[];for(const row of rows){const item=selectionItem(await placeChain(tx,row.id));if(item)items.push(item);}return items;
  });
 }

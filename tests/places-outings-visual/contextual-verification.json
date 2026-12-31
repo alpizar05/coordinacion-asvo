@@ -1,0 +1,77 @@
+{
+  "method": "SQL after real CUA against disposable PostgreSQL; only contextual places committed",
+  "node": "v26.13.1",
+  "postgres": "18.7",
+  "counts": {
+    "places": 34,
+    "changes": 6,
+    "outings": 3,
+    "requests": 2,
+    "meetings": 0,
+    "registrations": 0,
+    "mail": 0,
+    "demo_mail": 0,
+    "outing_photos": 3,
+    "request_photos": 1
+  },
+  "created": [
+    {
+      "name": "Destino contextual ficticio",
+      "parent_id": null
+    },
+    {
+      "name": "Destino de serie ficticio",
+      "parent_id": null
+    },
+    {
+      "name": "Recuperación confirmada ficticia",
+      "parent_id": null
+    },
+    {
+      "name": "Recuperación ficticia",
+      "parent_id": null
+    },
+    {
+      "name": "Sala contextual ficticia",
+      "parent_id": null
+    },
+    {
+      "name": "Superior contextual ficticio",
+      "parent_id": null
+    }
+  ],
+  "original": [
+    {
+      "title": "Convocatoria ficticia base",
+      "location": "Lugar textual ficticio",
+      "unit": "Voluntariado General",
+      "capacity": 5,
+      "status": "abierta",
+      "place_id": null,
+      "place_snapshot": null
+    },
+    {
+      "title": "Serie ficticia",
+      "location": "Lugar textual ficticio",
+      "unit": "Voluntariado General",
+      "capacity": 5,
+      "status": "abierta",
+      "place_id": null,
+      "place_snapshot": null
+    },
+    {
+      "title": "Serie ficticia",
+      "location": "Lugar textual ficticio",
+      "unit": "Voluntariado General",
+      "capacity": 5,
+      "status": "abierta",
+      "place_id": null,
+      "place_snapshot": null
+    }
+  ],
+  "limitations": [
+    "UI file retention not exercised",
+    "No spoken reader or physical devices",
+    "Fault injection is in the disposable action copy, not production code"
+  ]
+}

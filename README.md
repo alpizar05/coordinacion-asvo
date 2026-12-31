@@ -510,3 +510,7 @@ El [rediseño local del informe diario del 70](docs/rediseno-informe-diario-70.m
 El informe diario usa filas compactas con casilla de participación y 8 horas sugeridas editables, sin observación individual obligatoria. El [ajuste local](docs/rediseno-informe-diario-70.md#ajuste-posterior-filas-compactas-de-participación) requiere además la migración 0025; no aplicada a datos reales.
 La navegación por jornadas del informe utiliza el [índice abreviado](docs/rediseno-informe-diario-70.md#índice-abreviado-aplicado), con selector de cualquier fecha y conservación de datos al alternar días; verificado localmente con una gira ficticia de 15 días.
 La [precarga de participación diaria](docs/rediseno-informe-diario-70.md#precarga-según-fechas-individuales-y-mínimo-de-una-hora) propone 8 h solo en fechas individuales autorizadas y exige mínimo 1 h para nuevas duraciones; migración local 0026 conserva la evidencia histórica sin backfill.
+
+## Selectores de Lugares
+
+Búsqueda inmediata por nombre y jerarquía en convocatorias, reuniones y selección de superior. Coordinación general puede crear una ficha desde el selector, revisar coincidencias y recuperarla sin guardar el formulario original. No requiere migraciones ni carga de datos. [Búsqueda compartida](docs/selector-lugares-busqueda-inmediata.md) y [creación contextual, pruebas y límites](docs/selector-lugares-creacion-contextual.md). Funcionarios/contactos siguen en pausa; no se retoma la migración histórica.

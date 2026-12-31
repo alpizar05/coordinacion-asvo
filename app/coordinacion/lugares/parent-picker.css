@@ -1,0 +1,4 @@
+.coordination-content .place-parent-picker{border-block:1px solid var(--line);padding-block:1rem;margin-block:1rem}
+.coordination-content .place-parent-picker input[type=radio]{width:1.1rem;height:1.1rem;min-height:0;padding:0;margin:0 .5rem 0 0;vertical-align:middle}
+.coordination-content .place-parent-picker .place-parent-option{display:flex;flex-direction:row;align-items:center;gap:.3rem;margin-block:.5rem}
+.coordination-content .place-parent-option input[type=radio]{flex:0 0 1.1rem}

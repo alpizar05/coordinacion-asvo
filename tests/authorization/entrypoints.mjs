@@ -3,7 +3,7 @@ export const entrypoints={
  'app/actions/meetings.ts':{manageMeeting:'meetings.transition',saveMeetingEditor:'meetings.update',searchMeetingPeople:'meetings.select-volunteers',searchMeetingPlaces:'meetings.read'},
  'app/actions/place-photos.ts':{loadPlacePhotoGallery:'places.select',savePlacePhoto:'places.photos.manage'},
  'app/api/lugares/fotos/[id]/route.ts':{GET:'places.select'},
- 'app/actions/places.ts':{findOutingPlaces:'places.select',loadOutingPlaceInformation:'places.select',savePlace:'places.update',searchPlaceParents:'places.read',loadPlaceParent:'places.read',reviewPlaceStructure:'places.read'},
+ 'app/actions/places.ts':{canCreateContextualPlace:'places.create',reviewContextualPlaceForm:'places.create',saveContextualPlace:'places.create',recoverContextualPlace:'places.select',findOutingPlaces:'places.select',loadOutingPlaceInformation:'places.select',savePlace:'places.update',searchPlaceParents:'places.read',loadPlaceParent:'places.read',reviewPlaceStructure:'places.read'},
  'app/actions/historical-management.ts':{saveHistoricalManagement:'history.manage'},
  'app/actions/session.ts':{login:'session.login',logout:'session.logout'},
  'app/actions/administration.ts':{grant:'permissions.manage'},

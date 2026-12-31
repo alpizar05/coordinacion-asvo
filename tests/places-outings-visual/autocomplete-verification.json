@@ -1,0 +1,14 @@
+{
+  "runtime": "v26.13.1",
+  "postgres": "18.7",
+  "counts": {
+    "places": 28,
+    "outings": 3,
+    "requests": 2,
+    "meetings": 0,
+    "registrations": 0,
+    "place_changes": 0,
+    "mail": 0
+  },
+  "method": "SQL local después de seleccionar sin enviar formularios; CUA representativa, no matriz completa"
+}

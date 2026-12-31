@@ -54,7 +54,7 @@ export default async function AutomaticCollection({ params, searchParams }: {
   const editing = access.allowed && editar === '1';
   const editableBlocks = blocks.filter(block => outingIsEditable(block.status));
   const units = editing ? await sql`select name from units where ${general} or name=any(${scopes}::text[]) order by name` : [];
-  const photoSources = editing ? await sql`select o.id,o.title,o.starts::text
+  const photoSources = editing ? await sql`select o.id,o.title,o.starts::text,o.ends::text
     from outings o join outing_photos p on p.outing_id=o.id and p.position=1
     where o.request_id=${id} order by o.starts,o.id` : [];
   const [photos] = await sql`select count(*)::int as total from request_outing_photos where request_id=${id}`;

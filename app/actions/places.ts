@@ -1,4 +1,5 @@
 'use server';
+import {contextualPlaceCapability,reviewContextualPlace,createContextualPlace,resolveContextualPlace} from '../../lib/contextual-place';
 import {reviewPlaceInformation} from '../../lib/outing-place-information';
 import {revalidatePath} from 'next/cache';
 import {staff,allows} from '../../lib/auth';
@@ -28,8 +29,14 @@ export async function reviewPlaceStructure(id:string,parentId:string|null){
  return previewPlaceStructure(sql,user,id,parentId);
 }
 
-export async function findOutingPlaces(context:PlaceSelectionContext,query:string){
- const user=await staff();if(!user)return {error:'No tenés permiso para seleccionar lugares.'};return selectPlaces(sql,user,context,query);
+export async function findOutingPlaces(context:PlaceSelectionContext,query:string,page=1){
+ const user=await staff();if(!user)return {error:'No tenés permiso para seleccionar lugares.'};return selectPlaces(sql,user,context,query,page);
 }
 
 export async function loadOutingPlaceInformation(context:PlaceSelectionContext,id:string){const user=await staff();if(!user)return {error:'No tenés permiso para revisar información de Lugares.'};return reviewPlaceInformation(sql,user,context,id);}
+
+// Contextual creation deliberately does not refresh/navigate the prepared origin form.
+export async function canCreateContextualPlace(target:import('../../lib/contextual-place').ContextualPlaceTarget){return contextualPlaceCapability(sql,await staff(),target);}
+export async function reviewContextualPlaceForm(target:import('../../lib/contextual-place').ContextualPlaceTarget,form:FormData){const input=placeFormInput(form,'create');if(input.error)return {error:input.error};return reviewContextualPlace(sql,await staff(),target,input.command);}
+export async function saveContextualPlace(target:import('../../lib/contextual-place').ContextualPlaceTarget,form:FormData,token:string){const input=placeFormInput(form,'create');if(input.error)return {error:input.error};return createContextualPlace(sql,await staff(),target,input.command,token);}
+export async function recoverContextualPlace(target:import('../../lib/contextual-place').ContextualPlaceTarget,id:string){return resolveContextualPlace(sql,await staff(),target,id);}
