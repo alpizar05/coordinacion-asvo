@@ -1,6 +1,6 @@
 # Creación contextual de Lugares — etapa 2 local
 
-Implementación y verificación local con Node 26.13.1 y PostgreSQL 18.7 desechable. Sin datos reales, importación histórica, Graph, correo, publicación o infraestructura. Funcionarios y contactos siguen en pausa; retención institucional pendiente.
+Estado histórico de esta etapa: implementación y verificación local con Node 26.13.1 y PostgreSQL 18.7 desechable, sin datos reales, importación histórica, Graph, correo, publicación o cambios de infraestructura en esa ejecución. Posteriormente se publicó el código y se verificó únicamente apertura/cancelación desde Nueva convocatoria en producción, sin crear fichas: [registro y controles pendientes](verificacion-produccion-selectores-lugares.md). Migración histórica y funcionarios/contactos siguen en pausa; retención institucional pendiente.
 
 ## Alcance y composición
 

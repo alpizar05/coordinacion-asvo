@@ -1,6 +1,6 @@
 # Búsqueda inmediata compartida de Lugares — etapa 1 local
 
-Implementación local; sin publicación, migraciones ni cambios reales. La creación contextual corresponde a etapa 2. Funcionarios y contactos continúan en pausa.
+Estado histórico de esta etapa: implementación y verificación local, sin publicación, migraciones ni cambios reales en esa ejecución. Posteriormente se publicaron ambas etapas y se verificó búsqueda/apertura desde Nueva convocatoria en producción, sin guardados: [registro y controles pendientes](verificacion-produccion-selectores-lugares.md). La creación contextual se documenta en la etapa 2. Migración histórica y funcionarios/contactos continúan en pausa.
 
 ## Consumidores y contrato
 
@@ -24,7 +24,7 @@ Implementación local; sin publicación, migraciones ni cambios reales. La creac
 
 ## Límites y seguimiento
 
-La inspección de consumidores y la reutilización no completan su matriz visual. Pendientes: CUA específica de reuniones/series/alta/bloque; retrasos y fallos de red controlados, respuestas fuera de orden por UI, paginación por UI y conservación de archivos tras errores de guardado de cada consumidor. La invalidación tiene revisión estática; no se declara prueba visual exhaustiva. Lectores hablados, dispositivos físicos, otros motores/zoom y CI remota siguen separados. No se modificó creación contextual, fotografías, permisos, cupos, auditoría, notificaciones o herencia.
+La inspección de consumidores y la reutilización no completan su matriz visual. La etapa 2 aporta CUA local representativa de reuniones/series y la revisión remota posterior cubre Nueva convocatoria sin guardados; ver [alcance y límites](verificacion-produccion-selectores-lugares.md). Pendientes: variantes no cubiertas y matriz completa de reuniones/series/alta/bloque; retrasos y fallos de red controlados, respuestas fuera de orden por UI, paginación por UI y conservación de archivos tras errores de guardado de cada consumidor. La invalidación tiene revisión estática; no se declara prueba visual exhaustiva. Lectores hablados, dispositivos físicos, otros motores/zoom y CI remota siguen separados. No se modificó creación contextual, fotografías, permisos, cupos, auditoría, notificaciones o herencia.
 
 ## Repetición
 
