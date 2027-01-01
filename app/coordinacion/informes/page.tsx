@@ -1,3 +1,4 @@
+import {UnifiedWorkspace} from '../unified-workspace';
 import { NavigationResults } from '../navigation-context';
 import { randomUUID } from 'node:crypto';
 import { ContextDetailLink } from '../navigation-context';
@@ -9,8 +10,7 @@ import { date, displayDate } from '../../../lib/registration';
 import { compactParticipationDates } from '../../../lib/participation-dates';
 import CoordinationBreadcrumb from '../breadcrumb';
 import { StatusFilter } from '../inscripciones/status-filter';
-import {showHistoricalWorkspace} from '../../../lib/historical-reading';
-import {HistoryModeSwitch,HistoricalWorkspacePage} from '../history-integration';
+import {HistoryModeSwitch} from '../history-integration';
 
 const statuses = [['borrador','Borrador'],['finalizado','Finalizado']] as const;
 const timestamp = new Intl.DateTimeFormat('es-CR',{timeZone:'America/Costa_Rica',dateStyle:'short',timeStyle:'short'});
@@ -23,7 +23,7 @@ export default async function Reports({ searchParams }: { searchParams: Promise<
   const scopes = staffScope(user).units;
   if (!general && !scopes.length) notFound();
   const input = await searchParams;
-  if(general){const [current]=await sql<{present:boolean}[]>`select exists(select 1 from outing_reports) present`;if(showHistoricalWorkspace(input.vista,current.present?1:0,['estado','unidad','desde','hasta'].some(k=>input[k]!==undefined)))return <HistoricalWorkspacePage user={user} workspace="informes" query={input}/>;}
+  if(general)return <UnifiedWorkspace user={user} family="informes" query={input}/>;
   const text=(key:string)=>typeof input[key]==='string'?input[key]:undefined;
   const query={estado:text('estado'),unidad:text('unidad'),desde:text('desde'),hasta:text('hasta')};
   const status = statuses.some(([value])=>value===query.estado) ? query.estado! : 'todos';

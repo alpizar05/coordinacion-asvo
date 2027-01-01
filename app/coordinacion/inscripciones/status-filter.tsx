@@ -6,7 +6,8 @@ import {validateDateFilter} from '../../../lib/filter-validation';
 import {FormFeedbackProvider,FormField,FormErrorSummary,useFormFeedback} from '../../form-feedback/form-feedback';
 import { TableFilters } from '../table-filters';
 
-export function StatusFilter({ value, statuses, units, unit, from, to, path = '/coordinacion/inscripciones', title = 'Filtrar inscripciones' }: {
+export function StatusFilter({ value, statuses, units, unit, from, to, path = '/coordinacion/inscripciones', title = 'Filtrar inscripciones', preserveQuery = {} }: {
+  preserveQuery?:Record<string,string>;
   path?: string;
   title?: string;
   value: string;
@@ -26,7 +27,7 @@ export function StatusFilter({ value, statuses, units, unit, from, to, path = '/
   function update(key: keyof typeof selection, value: string) {
     const next = {...selection,[key]:value};
     setSelection(next);
-    const query = new URLSearchParams();
+    const query = new URLSearchParams(preserveQuery);
     for (const [name,field] of Object.entries(next)) if (field) query.set(name,field);
     router.replace(`${path}?${query}`,{scroll:false});
   }

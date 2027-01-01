@@ -13,7 +13,7 @@ import {HistoricalDates,HistoricalScopeBadge} from './archivo/table';
 import {HistoricalResults} from './history-integration';
 import './archivo/history.css';
 
-const labels:Record<HistoricalEntity,string>={convocatorias:'Convocatoria histórica',salidas:'Salida histórica',inscripciones:'Inscripción histórica',informes:'Informe histórico',revisiones:'Revisión histórica'};
+const labels:Record<HistoricalEntity,string>={convocatorias:'Convocatoria',salidas:'Salida',inscripciones:'Inscripción',informes:'Informe',revisiones:'Revisión histórica'};
 function list(entity:HistoricalEntity){return entity==='inscripciones'?historicalUrl({},'/coordinacion/inscripciones'):entity==='informes'?historicalUrl({},'/coordinacion/informes'):historicalUrl({tipo:entity},'/coordinacion/convocatorias');}
 export async function HistoricalRecordView({user,id,entity,query={}}:{user:StaffPrincipal|null;id:string;entity:HistoricalEntity;query?:Record<string,unknown>}){
  if(!user||!allows(user,'history.read')||!historicalId(id))notFound();
@@ -34,6 +34,6 @@ export async function HistoricalRecordView({user,id,entity,query={}}:{user:Staff
  <section className="card" id={`archivo-${id}`} data-navigation-item><h2>Relaciones conciliadas</h2>{d.parents.length?<ul>{d.parents.map(p=><li key={p.id}><ContextDetailLink anchor={`archivo-${id}`} href={historicalRecordUrl(p.entity,p.id)}>{labels[p.entity]} · {p.reference} · {p.title}</ContextDetailLink></li>)}</ul>:<p>{d.record.associatedOutingId?'La salida vinculada se muestra arriba; el lote original no se modifica.':d.record.scope==='reserva'?'Sin salida asociada; se conserva como documento de reserva.':'Sin documento padre asociado.'}</p>}<p className="muted">Estas relaciones provienen del lote. Compartir lugar o fechas no crea una serie.</p></section>
  <section className="card"><h2>Lugares asignados</h2>{d.places.length?<ul>{d.places.map(p=><li key={p.id}><ContextDetailLink anchor={`archivo-${id}`} href={`/coordinacion/lugares/${p.id}`}>{p.path.join(' › ')||'Consultar lugar vinculado'}</ContextDetailLink></li>)}</ul>:<p>Lugar no documentado o sin ficha vinculada. No se deducen destinos de hospedajes o relatos.</p>}</section>
  {d.children>0&&<section className="card"><h2>Salidas, inscripciones, informes y revisiones relacionados</h2><HistoricalResults user={user} criteria={criteria} path={path}/></section>}
- <section className="card"><h2>Originales conciliados y procedencia</h2><dl className="historical-fields">{d.originals.map(f=><div key={f.key}><dt>{f.key.replaceAll('_',' ')}</dt><dd>{f.value}{f.knowledge==='desconocido'&&<small>Desconocido histórico.</small>}</dd></div>)}</dl></section>
+ <details className="card"><summary>Original conciliado y procedencia</summary><p><ContextDetailLink anchor={`archivo-${id}`} href={`/coordinacion/archivo/${id}`}>Consultar original en Archivo histórico</ContextDetailLink></p><dl className="historical-fields">{d.originals.map(f=><div key={f.key}><dt>{f.key.replaceAll('_',' ')}</dt><dd>{f.value}{f.knowledge==='desconocido'&&<small>Desconocido histórico.</small>}</dd></div>)}</dl></details>
  </>;
 }

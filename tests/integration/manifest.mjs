@@ -15,6 +15,7 @@ export const integrationScripts=[
  {name:'historical-completion',file:'scripts/test-historical-completion.mjs',localOnly:true},
  {name:'historical-regularization',file:'scripts/test-historical-regularization.mjs',localOnly:true},
  {name:'historical-management',file:'scripts/test-historical-management.mjs',localOnly:true,ownsDatabase:true},
+ {name:'coordination-records',file:'scripts/test-coordination-records.mjs',localOnly:true},
  {name:'historical-reading',file:'scripts/test-historical-reading.mjs',localOnly:true},
  {name:'production-history-executor',file:'scripts/test-production-history-executor.mjs',localOnly:true},
  {name:'local-history-catalogue',file:'scripts/test-local-history-catalogue.mjs',localOnly:true},

@@ -392,3 +392,8 @@ Los pendientes de interfaz histórica, CI remota, infraestructura, accesibilidad
 
 - [x] Mostrar enlaces vigentes al cargar y compartir por WhatsApp con mensaje contextual; impedir reemplazo implícito y reutilizar por persona ante reintentos/concurrencia. Cifrado de nuevos enlaces, compatibilidad explícita con huellas anteriores y migración 0028 verificados localmente. [Evidencia y límites](docs/enlace-vigente-70-whatsapp.md).
 - [x] Aplicar migración 0028 con respaldo previo a la publicación autorizada: 80 tablas de datos y tres enlaces originales conservados; cero correo/generación/backfill. [Recibo y límites](docs/enlace-vigente-70-whatsapp.md#publicación-autorizada-y-migración-0028). Enlaces antiguos que solo conservan digest requieren el original o revocación explícita para reemplazarlos.
+
+### Listados unificados de Coordinación
+
+- [x] Integrar localmente salidas, convocatorias madre, solicitudes e informes conciliados en las vistas habituales de Coordinación general, sin selector de origen separado ni copia de datos. Relaciones explícitas, desconocidos y deduplicación por vínculo persistido; Archivo conserva originales y casos incompletos. Cuatro unitarias y 74 controles SQL/regresión; tipos/lint/contratos/build y CUA representativa. [Evidencia y límites](docs/coordinacion-registros-unificados.md).
+- [ ] Seguimiento: repetir regreso móvil desde Salidas tras cerrar filtros, ampliar matriz de consumidores y comprobar el balance real en solo lectura tras publicación autorizada. Filtros heredados cubiertos por unitarias/SQL. No requiere importar ni migrar el esquema. Publicación autorizada; controles visuales exhaustivos permanecen independientes.

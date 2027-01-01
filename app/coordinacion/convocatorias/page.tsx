@@ -1,3 +1,4 @@
+import {UnifiedWorkspace} from '../unified-workspace';
 import {collectionAccessCondition} from '../../../lib/authorization-sql';
 import {ContextReturnLink} from '../navigation-context';
 import { redirect } from 'next/navigation';
@@ -9,8 +10,7 @@ import Link from 'next/link';
 import { staff, staffScope } from '../../../lib/auth';
 import { registrationToday } from '../../../lib/outing-invitations';
 import { sql } from '../../../lib/db';
-import {showHistoricalWorkspace} from '../../../lib/historical-reading';
-import {HistoryModeSwitch,HistoricalWorkspacePage} from '../history-integration';
+import {HistoryModeSwitch} from '../history-integration';
 
 export default async function Page({ searchParams }: { searchParams: Promise<Record<string,string|string[]|undefined>> }) {
   const query=await searchParams;
@@ -28,7 +28,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   const available = units.filter(unit => general || scopes.includes(unit.name));
   const outings = await sql<OutingRow[]>`select id,title,location,unit,category,status,listed,starts::text,ends::text from outings
     where ${general} or unit=any(${scopes}::text[]) order by starts desc`;
-  if(general&&showHistoricalWorkspace(query.vista,outings.length,['salidaCategoria','salidaBuscar','salidaUnidad','salidaEstado','salidaAcceso','serieBuscar'].some(k=>query[k]!==undefined)))return <HistoricalWorkspacePage user={user} workspace="convocatorias" query={query}/>;
+  if(general)return <UnifiedWorkspace user={user} family="convocatorias" query={query}/>;
   const collections = operates ? await sql<CollectionRow[]>`
     with scoped_outings as (
       select id,request_id,title,starts,

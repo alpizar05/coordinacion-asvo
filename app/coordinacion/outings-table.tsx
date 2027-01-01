@@ -14,6 +14,8 @@ export type OutingRow = {
   starts: string; ends: string; status: string; listed: boolean;
 };
 
+type DisplayOutingRow=Omit<OutingRow,'starts'|'ends'|'listed'>&{starts:string|null;ends:string|null;listed:boolean|null;origin?:'operativo'|'conciliado'};
+
 const columns = [
   ['title','Convocatoria'], ['location','Lugar'], ['unit','Unidad'], ['starts','Inicio'],
   ['ends','Fin'], ['status','Estado'], ['listed','Visibilidad'],
@@ -21,11 +23,11 @@ const columns = [
 
 type Column = typeof columns[number][0];
 const collator = new Intl.Collator('es-CR', { sensitivity: 'base', numeric: true });
-const visibility = (listed: boolean) => listed ? 'Pública' : 'Privada por enlace';
-const date = (value: string) => value.split('-').reverse().join('/');
+const visibility = (listed: boolean|null) => listed===null?'Sin visibilidad documentada':listed ? 'Pública' : 'Privada por enlace';
+const date = (value: string|null) => value?value.split('-').reverse().join('/'):'Sin fecha documentada';
 const normalize = (value: string) => value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
 
-export function OutingsTable({ outings }: { outings: OutingRow[] }) {
+export function OutingsTable({ outings }: { outings: DisplayOutingRow[] }) {
   const criteria=useTableCriteria();
   const category=criteria.get('salidaCategoria');
   const query=criteria.get('salidaBuscar'),unit=criteria.get('salidaUnidad'),status=criteria.get('salidaEstado'),access=criteria.get('salidaAcceso');
@@ -60,7 +62,7 @@ export function OutingsTable({ outings }: { outings: OutingRow[] }) {
         <option value="">Todos</option>{statuses.map(value => <option key={value}>{value}</option>)}
       </select></label>
       <label>Visibilidad<select value={access} onChange={event => setAccess(event.target.value)}>
-        <option value="">Todas</option><option>Pública</option><option>Privada por enlace</option>
+        <option value="">Todas</option><option>Pública</option><option>Privada por enlace</option><option>Sin visibilidad documentada</option>
       </select></label>
     </div>
     <label className="coordination-mobile-sort">Ordenar por
@@ -92,9 +94,9 @@ export function OutingsTable({ outings }: { outings: OutingRow[] }) {
             <button type="button" onClick={() => setSort({column,ascending:sort.column===column?!sort.ascending:true})}>{label} <span aria-hidden="true">{active ? sort.ascending ? '↑' : '↓' : '↕'}</span></button>
           </th>;
         })}</tr></thead>
-        <tbody>{rows.map(row => <tr id={`salida-${row.id}`} key={row.id}>
-          <th scope="row"><ContextDetailLink anchor={`salida-${row.id}`} href={`/coordinacion/salidas/${row.id}`}>{row.title}</ContextDetailLink>{row.category&&<small>{activityCategoryLabel(row.category)}</small>}</th>
-          <td data-label="Lugar" className={row.location === row.title ? 'compact-duplicate-location' : undefined}>{row.location}</td><td data-label="Unidad">{row.unit||'Unidad no documentada'}</td><td data-label="Inicio" className="table-date"><span className="compact-desktop-only">{date(row.starts)}</span><span className="compact-mobile-only">{compactParticipationDates(row.starts,row.ends)}</span></td><td data-label="Fin" className="table-date">{date(row.ends)}</td>
+        <tbody>{rows.map(row => <tr id={row.origin==='conciliado'?`archivo-${row.id}`:`salida-${row.id}`} key={row.id}>
+          <th scope="row"><ContextDetailLink anchor={row.origin==='conciliado'?`archivo-${row.id}`:`salida-${row.id}`} href={`/coordinacion/salidas/${row.id}`}>{row.title}</ContextDetailLink>{row.origin==='conciliado'&&<small>Procedencia conciliada</small>}{row.category&&<small>{activityCategoryLabel(row.category)}</small>}</th>
+          <td data-label="Lugar" className={row.location === row.title ? 'compact-duplicate-location' : undefined}>{row.location}</td><td data-label="Unidad">{row.unit||'Unidad no documentada'}</td><td data-label="Inicio" className="table-date"><span className="compact-desktop-only">{date(row.starts)}</span><span className="compact-mobile-only">{row.starts&&row.ends?compactParticipationDates(row.starts,row.ends):'Fechas no documentadas'}</span></td><td data-label="Fin" className="table-date">{date(row.ends)}</td>
           <td data-label="Estado"><span className="pill" data-status={row.status}>{row.status}</span></td><td data-label="Visibilidad">{visibility(row.listed)}</td>
         </tr>)}
         {!rows.length && <tr><td colSpan={columns.length}>{outings.length ? 'Ninguna convocatoria coincide con los filtros.' : 'Todavía no hay convocatorias.'}</td></tr>}

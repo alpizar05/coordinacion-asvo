@@ -1,3 +1,4 @@
+import {UnifiedWorkspace} from '../unified-workspace';
 import {ContextReturnLink} from '../navigation-context';
 import { NavigationResults } from '../navigation-context';
 import { randomUUID } from 'node:crypto';
@@ -13,8 +14,7 @@ import { notFound, redirect } from 'next/navigation';
 import { staff, staffScope } from '../../../lib/auth';
 import { sql } from '../../../lib/db';
 import { date, displayDate, outingIsEditable, uuid } from '../../../lib/registration';
-import {showHistoricalWorkspace} from '../../../lib/historical-reading';
-import {HistoryModeSwitch,HistoricalWorkspacePage} from '../history-integration';
+import {HistoryModeSwitch} from '../history-integration';
 
 const receivedFormat = new Intl.DateTimeFormat('es-CR', {
   timeZone: 'America/Costa_Rica', dateStyle: 'short', timeStyle: 'short',
@@ -30,7 +30,7 @@ export default async function Registrations({ searchParams }: {
   if (!general && !scopes.length) notFound();
 
   const query=await searchParams;
-  if(general){const [current]=await sql<{present:boolean}[]>`select exists(select 1 from registrations) present`;if(showHistoricalWorkspace(query.vista,current.present?1:0,['estado','unidad','desde','hasta'].some(k=>query[k]!==undefined)))return <HistoricalWorkspacePage user={user} workspace="inscripciones" query={query}/>;}
+  if(general)return <UnifiedWorkspace user={user} family="inscripciones" query={query}/>;
   const text=(key:string)=>typeof query[key]==='string'?query[key]:undefined;
   const estado=text('estado'),unidad=text('unidad'),desde=text('desde'),hasta=text('hasta'),error=text('error'),inscripcion=text('inscripcion'),gestionada=text('gestionada');
   const filter = estado === 'todos' || (typeof estado === 'string' && statusLabels.has(estado)) ? estado : 'revisión';
