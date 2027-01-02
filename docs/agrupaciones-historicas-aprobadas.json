@@ -1,0 +1,58 @@
+{
+  "at": "2027-01-02T16:12:33.045Z",
+  "planHash": "57c87daa5c7d36462f7da662a4b483e91c964de2a078415cf67d7fea27ee157b",
+  "migration": "0029_approved_historical_groups",
+  "backupSha256": "39be0e53fd6fe467f7a06e3bd16a01e984e8ee2ebb52900e53103f0c6be94a13",
+  "backupBytes": 6639049,
+  "backupRestoreExecuted": false,
+  "replayed": false,
+  "groups": 82,
+  "members": 263,
+  "unique_members": 263,
+  "remainingPending": 47,
+  "protectedTablesUnchanged": 79,
+  "originalsAndIndividualStatesUnchanged": true,
+  "recognitionCountsUnchanged": true,
+  "beforeLists": {
+    "outings": {
+      "rows": 183,
+      "incomplete": 0
+    },
+    "calls": {
+      "rows": 176,
+      "incomplete": 0
+    },
+    "registrations": {
+      "rows": 615,
+      "incomplete": 310
+    },
+    "reports": {
+      "rows": 139,
+      "incomplete": 0
+    }
+  },
+  "lists": {
+    "outings": {
+      "rows": 265,
+      "incomplete": 0
+    },
+    "calls": {
+      "rows": 258,
+      "incomplete": 0
+    },
+    "registrations": {
+      "rows": 878,
+      "incomplete": 47
+    },
+    "reports": {
+      "rows": 139,
+      "incomplete": 0
+    }
+  },
+  "courseStates": {
+    "completada": 16,
+    "cancelada por voluntariado": 1
+  },
+  "noReimport": true,
+  "noMail": true
+}

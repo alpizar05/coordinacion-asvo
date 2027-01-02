@@ -12,7 +12,7 @@ type Source={id:string;revision:string;version:string;starts:string;ends:string;
 export type RegularizationGroup={key:string;title:string;location:string;unit:string;starts:string;ends:string;capacity:number;flexible:boolean;status:'confirmada'|'completada';sources:Source[]};
 export type RegularizationPlan={key:string;reason:string;groups:RegularizationGroup[]};
 type Receipt={outings:{key:string;id:string;status:string;capacity:number;registrations:string[]}[];registrations:number};
-type SourceRow={id:string;revision_id:string;management_version:string;management_conflict:boolean;scope:string;entity:string;raw:unknown;original_raw:unknown;batch_id:string;volunteer_id:string|null};
+type SourceRow={associated_outing_id:string|null;id:string;revision_id:string;management_version:string;management_conflict:boolean;scope:string;entity:string;raw:unknown;original_raw:unknown;batch_id:string;volunteer_id:string|null};
 const hash=(v:unknown)=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
 export function regularizationId(key:string,entity:string,reference:string){const h=hash(['historical-regularization-v1',key,entity,reference]);return `${h.slice(0,8)}-${h.slice(8,12)}-5${h.slice(13,16)}-a${h.slice(17,20)}-${h.slice(20,32)}`;}
 /** Explicit groups; never infer a grouping from a date/location overlap. */
@@ -46,7 +46,7 @@ export async function regularizeHistorical(db:postgres.Sql,user:StaffPrincipal,p
      await tx`select id from asvo_history.records where id=${s.id} for update`;
      const [r]=await tx<SourceRow[]>`${historicalDocumentsQuery(tx,'management')} select * from visible where id=${s.id}`;
      if(!r||r.entity!=='inscripciones'||r.scope!=='reserva'||r.management_conflict||r.revision_id!==s.revision||r.management_version!==s.version||historicalText(r.raw,'estado')!=='confirmada'||historicalText(r.original_raw,'estado_original').trim().toLowerCase()!==(s.originalStatus??'confirmada')||historicalText(r.raw,'llegada')!==s.starts||historicalText(r.raw,'regreso')!==s.ends||!r.volunteer_id)throw Error('ORIGEN_CAMBIO_O_NO_ADMISIBLE');
-     if((await tx`select 1 from asvo_history.operational_links where record_id=${s.id}`).length)throw Error('ORIGEN_YA_VINCULADO');
+     if(r.associated_outing_id||(await tx`select 1 from asvo_history.operational_links where record_id=${s.id}`).length)throw Error('ORIGEN_YA_VINCULADO');
      sourceRows.push(r);
     }
     const people=sourceRows.map(r=>r.volunteer_id);if(new Set(people).size!==people.length)throw Error('PERSONA_REPETIDA_EN_SALIDA');

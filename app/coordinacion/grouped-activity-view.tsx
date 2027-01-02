@@ -1,0 +1,13 @@
+import Link from 'next/link';
+import type {readHistoricalActivityGroup} from '../../lib/historical-activity-groups';
+import {ContextDetailLink,ContextReturnLink} from './navigation-context';
+import CoordinationBreadcrumb from './breadcrumb';
+import {displayDate} from '../../lib/registration';
+export function GroupedActivityView({data,entity}:{data:NonNullable<Awaited<ReturnType<typeof readHistoricalActivityGroup>>>;entity:'salidas'|'convocatorias'}){
+ const {group,members}=data,anchor=`archivo-${entity==='salidas'?group.id:group.call_id}`;
+ return <><ContextReturnLink/><CoordinationBreadcrumb current={group.title} parent={{href:'/coordinacion/convocatorias',label:'Convocatorias de salida'}}/>
+ <header className="card"><span className="pill">Agrupación histórica aprobada</span><h1>{group.title}</h1><p>{displayDate(group.starts)} al {displayDate(group.ends)}</p><p>{group.category==='curso'?'Curso':'Categoría no documentada'} · Unidad no documentada</p><p>Se conservan las fechas y los estados de cada inscripción. Esta agrupación no crea otra participación, asistencia u horas y no completa campos históricos desconocidos.</p><div className="actions"><Link href={`/coordinacion/convocatorias/${group.call_id}`}>Convocatoria madre</Link><Link href={`/coordinacion/salidas/${group.id}`}>Salida o actividad agrupada</Link></div></header>
+ <section className="card"><h2>Lugares asignados</h2><ul>{group.places.map(p=><li key={p.id}><Link href={`/coordinacion/lugares/${p.id}`}>{p.path.map(n=>n.name).join(' › ')}</Link></li>)}</ul></section>
+ <section className="card" id={anchor} data-navigation-item><h2>Inscripciones vinculadas</h2><p role="status">{members.length} inscripciones · {new Set(members.map(m=>m.personId)).size} personas</p><div className="outings-scroll" role="region" tabIndex={0} aria-label="Inscripciones de la actividad histórica agrupada"><table className="outings-table coordination-compact-table"><thead><tr><th scope="col">Persona</th><th scope="col">Fechas individuales</th><th scope="col">Estado</th><th scope="col">Acciones</th></tr></thead><tbody>{members.map(m=><tr key={m.id} id={`archivo-${m.id}`}><th scope="row"><ContextDetailLink anchor={`archivo-${m.id}`} href={`/coordinacion/registro/${m.personId}`}>{m.name}</ContextDetailLink></th><td data-label="Fechas individuales">{displayDate(m.starts)} al {displayDate(m.ends)}</td><td data-label="Estado"><span className="pill" data-status={m.state}>{m.state}</span></td><td data-label="Acciones"><ContextDetailLink anchor={`archivo-${m.id}`} href={`/coordinacion/inscripciones/${m.id}`}>Gestionar inscripción</ContextDetailLink><br/><Link href={`/coordinacion/archivo/${m.id}`}>Original conciliado</Link></td></tr>)}</tbody></table></div></section>
+ </>;
+}

@@ -1,3 +1,5 @@
+import {readHistoricalActivityGroup} from '../../lib/historical-activity-groups';
+import {GroupedActivityView} from './grouped-activity-view';
 import {activityCategoryLabel} from '../../lib/activity-category';
 import {notFound} from 'next/navigation';
 import type {StaffPrincipal} from '../../lib/authorization';
@@ -17,6 +19,8 @@ const labels:Record<HistoricalEntity,string>={convocatorias:'Convocatoria',salid
 function list(entity:HistoricalEntity){return entity==='inscripciones'?historicalUrl({},'/coordinacion/inscripciones'):entity==='informes'?historicalUrl({},'/coordinacion/informes'):historicalUrl({tipo:entity},'/coordinacion/convocatorias');}
 export async function HistoricalRecordView({user,id,entity,query={}}:{user:StaffPrincipal|null;id:string;entity:HistoricalEntity;query?:Record<string,unknown>}){
  if(!user||!allows(user,'history.read')||!historicalId(id))notFound();
+ const grouped=['salidas','convocatorias'].includes(entity)?await readHistoricalActivityGroup(sql,user,id):null;
+ if(grouped)return <GroupedActivityView data={grouped} entity={entity==='convocatorias'?'convocatorias':'salidas'}/>;
  const result=await historicalDocument(sql,user,id,'management');
  if(result.data===null||(result.data&&result.data.record.entity!==entity))notFound();
  if(!result.data)return <><ContextReturnLink/><h1>{labels[entity]}</h1><p role="alert">{result.error}</p></>;
@@ -28,7 +32,7 @@ export async function HistoricalRecordView({user,id,entity,query={}}:{user:Staff
  {d.record.historicalCompleted&&<p className="note">Participación histórica completada según el estado original. Se contabiliza una sola vez, conservando el documento conciliado.</p>}
  {d.record.personId&&<p>{entity==='informes'?'Responsable (70) vinculado':'Persona vinculada'}: <ContextDetailLink anchor={`archivo-${id}`} href={`/coordinacion/registro/${d.record.personId}?seccion=participations`}>{d.record.personName||'Consultar ficha actual'}</ContextDetailLink></p>}
  </header>
- {d.record.associatedOutingId&&<section className="card"><h2>Salida vinculada</h2><p>Asociación de gestión autorizada. Se conservan la cancelación y los originales conciliados; no ocupa cupo ni acredita asistencia.</p><ContextDetailLink anchor={`archivo-${id}`} href={`/coordinacion/salidas/${d.record.associatedOutingId}`}>Consultar salida vinculada</ContextDetailLink></section>}
+ {d.record.associatedOutingId&&<section className="card"><h2>Salida vinculada</h2><p>Asociación de gestión autorizada. Se conservan las fechas, los estados individuales y los originales conciliados; el vínculo no crea otra participación ni acredita asistencia nueva.</p><ContextDetailLink anchor={`archivo-${id}`} href={`/coordinacion/salidas/${d.record.associatedOutingId}`}>Consultar salida vinculada</ContextDetailLink></section>}
  {d.record.operationalOutingId&&<section className="card"><h2>Inscripción vinculada a una salida</h2><p>El documento original se conserva. La participación se cuenta una sola vez en la salida operativa.</p><ContextDetailLink anchor={`archivo-${id}`} href={`/coordinacion/salidas/${d.record.operationalOutingId}?seccion=inscripciones`}>Gestionar inscripción en su salida</ContextDetailLink></section>}
  {management&&(management.data?<HistoricalManagement view={management.data}/>:<p role="alert">{management.error}</p>)}
  <section className="card" id={`archivo-${id}`} data-navigation-item><h2>Relaciones conciliadas</h2>{d.parents.length?<ul>{d.parents.map(p=><li key={p.id}><ContextDetailLink anchor={`archivo-${id}`} href={historicalRecordUrl(p.entity,p.id)}>{labels[p.entity]} · {p.reference} · {p.title}</ContextDetailLink></li>)}</ul>:<p>{d.record.associatedOutingId?'La salida vinculada se muestra arriba; el lote original no se modifica.':d.record.scope==='reserva'?'Sin salida asociada; se conserva como documento de reserva.':'Sin documento padre asociado.'}</p>}<p className="muted">Estas relaciones provienen del lote. Compartir lugar o fechas no crea una serie.</p></section>

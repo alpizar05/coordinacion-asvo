@@ -522,3 +522,5 @@ Búsqueda inmediata por nombre y jerarquía en convocatorias, reuniones y selecc
 - [Enlace vigente del 70 y WhatsApp](docs/enlace-vigente-70-whatsapp.md): recuperación al cargar, generación solo cuando no existe enlace vigente y mensaje preparado; migración 0028 aplicada con respaldo previo para la publicación autorizada; enlaces originales conservados y sin correo.
 
 - [Listados unificados de Coordinación](docs/coordinacion-registros-unificados.md): registros actuales y conciliados en las mismas vistas, con gestión existente, originales y cómputo único. Publicación autorizada sin importaciones ni migraciones.
+
+- [Agrupaciones históricas aprobadas y Curso de Pico Blanco: alcance, aplicación y evidencia](docs/agrupaciones-historicas-aprobadas.md).

@@ -36,6 +36,10 @@ export async function coordinationRecords(db:postgres.Sql,user:StaffPrincipal,fa
  const live=await tx<{id:string;title:string;unit:string;starts:string|null;ends:string|null;status:string|null;category:string|null}[]>`select q.id,coalesce(q.outing_defaults->>'title',min(o.title),q.activity) title,min(o.unit) unit,min(o.starts)::text starts,max(o.ends)::text ends,null::text status,null::text category from requests q join outings o on o.request_id=q.id group by q.id`;
  rows.push(...live.map(row=>({...row,status:'Estado según sus salidas',person:null,personId:null,href:`/coordinacion/colecciones/automaticas/${row.id}`,outingHref:null,origin:'operativo' as const})));
  }
+ if(kind==='salidas'||kind==='convocatorias'){
+ const groups=await tx<{id:string;call_id:string;title:string;starts:string;ends:string;category:string|null;places:{path:{name:string}[]}[]}[]>`select id,call_id,title,starts::text,ends::text,category,places from asvo_history.activity_groups order by starts,id`;
+ rows.push(...groups.map(g=>({id:kind==='salidas'?g.id:g.call_id,title:g.title,location:g.places.map(p=>p.path.map(n=>n.name).join(' › ')).join(' / '),listed:null,person:null,personId:null,unit:'',starts:g.starts,ends:g.ends,status:'Estado de actividad no documentado',href:historicalRecordUrl(kind,kind==='salidas'?g.id:g.call_id),outingHref:kind==='convocatorias'?historicalRecordUrl('salidas',g.id):null,origin:'conciliado' as const,category:g.category})));
+ }
  return {rows,incomplete:history.filter(row=>!row.operational_registration_id&&!reconciledRecordReady(historicalReadiness(row))).length};
  });}catch{return {error:'No se pudieron consultar los registros. Volvé a intentarlo.'};}
 }
